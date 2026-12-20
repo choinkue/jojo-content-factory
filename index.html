@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>조조 컨텐츠 공장 — Jojo Content Factory</title>
+  <meta name="description" content="조조 컨텐츠 공장(Jojo Content Factory) — 티스토리 2블로그·계산기 위젯·수익화 자동화 봇·설치파일·운영 앱을 한 곳에서 원클릭으로 여는 5D 통합 관제 포털.">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#0a1024">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="조조공장">
+  <meta name="application-name" content="조조공장">
+  <meta name="format-detection" content="telephone=no">
+
+  <meta property="og:title" content="조조 컨텐츠 공장 — Jojo Content Factory">
+  <meta property="og:description" content="블로그·계산기·자동화 봇·설치파일을 한 곳에서 — 원클릭 통합 관제 포털">
+  <meta property="og:type" content="website">
+
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" type="image/svg+xml" href="icons/icon.svg">
+  <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="icons/icon-180.png">
+  <link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+  <canvas id="space" aria-hidden="true"></canvas>
+  <div class="aurora aurora-a" aria-hidden="true"></div>
+  <div class="aurora aurora-b" aria-hidden="true"></div>
+  <div class="aurora aurora-c" aria-hidden="true"></div>
+  <div class="bg-grid" aria-hidden="true"></div>
+
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 48 48" width="34" height="34">
+          <defs>
+            <linearGradient id="bmBg" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#18235a"/><stop offset="1" stop-color="#0a1024"/>
+            </linearGradient>
+            <linearGradient id="bmBolt" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#ffe29a"/><stop offset="1" stop-color="#ffb84d"/>
+            </linearGradient>
+          </defs>
+          <rect x="1.5" y="1.5" width="45" height="45" rx="14" fill="url(#bmBg)" stroke="rgba(46,230,197,.55)" stroke-width="1.4"/>
+          <circle cx="24" cy="24" r="15" fill="none" stroke="rgba(46,230,197,.35)" stroke-width="1.2" stroke-dasharray="3 4"/>
+          <path d="M26.5 9.5 L14 26.5 h8.2 L19.5 38.5 L34 21.5 h-8.4 Z" fill="url(#bmBolt)" stroke="#fff4d6" stroke-width=".7" stroke-linejoin="round"/>
+        </svg>
+      </div>
+      <div class="brand-text">
+        <p class="eyebrow">JOJO CONTENT FACTORY</p>
+        <h1>조조 컨텐츠 공장</h1>
+      </div>
+    </div>
+    <div class="top-meta">
+      <span class="chip" id="updated-chip">업데이트 —</span>
+      <a class="chip chip-link" id="repo-link" href="#" target="_blank" rel="noopener">GitHub ↗</a>
+      <button class="chip chip-install" id="install-btn" type="button" hidden>📲 홈 화면 추가</button>
+    </div>
+  </header>
+
+  <main id="app">
+    <!-- 5D PORTAL HERO with original mascot -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="portal" aria-hidden="true">
+        <div class="portal-3d">
+          <span class="ring ring-1"></span>
+          <span class="ring ring-2"></span>
+          <span class="ring ring-3"></span>
+          <span class="ring ring-4"></span>
+          <span class="ring ring-5"></span>
+          <span class="ring-core"></span>
+          <span class="portal-spark ps1"></span>
+          <span class="portal-spark ps2"></span>
+          <span class="portal-spark ps3"></span>
+          <span class="portal-spark ps4"></span>
+          <span class="portal-spark ps5"></span>
+        </div>
+      </div>
+
+      <div class="hero-inner">
+        <div class="mascot-wrap" aria-hidden="true">
+          <div class="mascot-halo"></div>
+          <div class="mascot-float">
+            <svg class="mascot" viewBox="0 0 260 260" role="img" aria-label="공장 안전모를 쓴 조조공장 마스코트">
+              <defs>
+                <radialGradient id="mBody" cx="38%" cy="30%" r="80%">
+                  <stop offset="0" stop-color="#ffffff"/><stop offset=".55" stop-color="#f2f5ff"/><stop offset="1" stop-color="#cfd8f2"/>
+                </radialGradient>
+                <radialGradient id="mHead" cx="40%" cy="28%" r="82%">
+                  <stop offset="0" stop-color="#ffffff"/><stop offset=".6" stop-color="#f4f6ff"/><stop offset="1" stop-color="#d3dbf3"/>
+                </radialGradient>
+                <linearGradient id="mHelmet" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0" stop-color="#2b3f8f"/><stop offset="1" stop-color="#111a44"/>
+                </linearGradient>
+                <linearGradient id="mGold" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0" stop-color="#ffe6a8"/><stop offset=".55" stop-color="#ffc45c"/><stop offset="1" stop-color="#ff8f3d"/>
+                </linearGradient>
+                <linearGradient id="mMint" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0" stop-color="#7ff7e2"/><stop offset="1" stop-color="#2b9bff"/>
+                </linearGradient>
+                <linearGradient id="mSteel" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0" stop-color="#eef2ff"/><stop offset="1" stop-color="#8f9cc4"/>
+                </linearGradient>
+                <radialGradient id="mLamp" cx="50%" cy="50%" r="50%">
+                  <stop offset="0" stop-color="#c9fff4"/><stop offset="1" stop-color="#2ee6c5"/>
+                </radialGradient>
+              </defs>
+
+              <!-- ground shadow -->
+              <ellipse class="m-shadow" cx="130" cy="236" rx="58" ry="9" fill="#050812" opacity=".55"/>
+
+              <g class="mascot-body">
+                <!-- feet -->
+                <ellipse cx="108" cy="222" rx="17" ry="9" fill="url(#mBody)" stroke="rgba(26,34,56,.14)" stroke-width="1.5"/>
+                <ellipse cx="152" cy="222" rx="17" ry="9" fill="url(#mBody)" stroke="rgba(26,34,56,.14)" stroke-width="1.5"/>
+                <!-- body -->
+                <ellipse cx="130" cy="185" rx="46" ry="40" fill="url(#mBody)" stroke="rgba(26,34,56,.12)" stroke-width="1.5"/>
+                <!-- left arm -->
+                <ellipse cx="82" cy="184" rx="13" ry="18" fill="url(#mBody)" stroke="rgba(26,34,56,.12)" stroke-width="1.5" transform="rotate(18 82 184)"/>
+                <!-- right arm + wrench -->
+                <g class="m-wrench-arm">
+                  <ellipse cx="178" cy="182" rx="13" ry="18" fill="url(#mBody)" stroke="rgba(26,34,56,.12)" stroke-width="1.5" transform="rotate(-22 178 182)"/>
+                  <g transform="translate(190 172) rotate(30)">
+                    <rect x="-4.5" y="-26" width="9" height="50" rx="4.5" fill="url(#mSteel)" stroke="rgba(26,34,56,.25)" stroke-width="1.2"/>
+                    <circle cx="0" cy="-27" r="11" fill="url(#mSteel)" stroke="rgba(26,34,56,.25)" stroke-width="1.2"/>
+                    <rect x="-3.4" y="-37" width="6.8" height="13" rx="2" fill="#111a44"/>
+                  </g>
+                </g>
+                <!-- scarf / ribbon -->
+                <g class="m-scarf">
+                  <path d="M84 150 Q130 172 176 150 L180 163 Q130 187 80 163 Z" fill="url(#mMint)"/>
+                  <path class="m-ribbon" d="M96 168 Q78 186 70 204 L92 196 Q96 184 104 174 Z" fill="url(#mMint)" opacity=".92"/>
+                  <path d="M130 170 l-7 11 h6 l-3 11 11 -13 h-6 l4 -9 Z" fill="#0a1024" opacity=".5"/>
+                </g>
+                <!-- ears -->
+                <circle cx="76" cy="72" r="14" fill="url(#mHead)" stroke="rgba(26,34,56,.12)" stroke-width="1.5"/>
+                <circle cx="184" cy="72" r="14" fill="url(#mHead)" stroke="rgba(26,34,56,.12)" stroke-width="1.5"/>
+                <circle cx="76" cy="72" r="6" fill="#ffc2d4" opacity=".7"/>
+                <circle cx="184" cy="72" r="6" fill="#ffc2d4" opacity=".7"/>
+                <!-- head -->
+                <circle cx="130" cy="120" r="66" fill="url(#mHead)" stroke="rgba(26,34,56,.12)" stroke-width="1.5"/>
+                <!-- helmet -->
+                <path d="M68 108 Q68 42 130 40 Q192 42 192 108 Q130 94 68 108 Z" fill="url(#mHelmet)"/>
+                <path d="M64 104 Q130 88 196 104 L196 114 Q130 98 64 114 Z" fill="url(#mGold)"/>
+                <path d="M118 42 Q130 40 142 42 L140 48 Q130 46 120 48 Z" fill="rgba(255,255,255,.35)"/>
+                <!-- helmet bolt emblem -->
+                <g transform="translate(130 76) scale(.95)">
+                  <path d="M2.5 -20 L-11 2 L-1.5 2 L-5 20 L11 -4 L1.5 -4 Z" fill="url(#mGold)" stroke="#fff3d0" stroke-width=".8" stroke-linejoin="round"/>
+                </g>
+                <!-- helmet lamp -->
+                <circle class="m-lamp" cx="170" cy="86" r="5.5" fill="url(#mLamp)"/>
+                <circle cx="170" cy="86" r="10" fill="none" stroke="rgba(46,230,197,.35)" stroke-width="1.4"/>
+                <!-- face -->
+                <g class="m-eyes">
+                  <ellipse cx="104" cy="128" rx="7" ry="9.5" fill="#18203c"/>
+                  <ellipse cx="156" cy="128" rx="7" ry="9.5" fill="#18203c"/>
+                  <circle cx="101.5" cy="124" r="2.4" fill="#fff"/>
+                  <circle cx="153.5" cy="124" r="2.4" fill="#fff"/>
+                </g>
+                <ellipse cx="88" cy="146" rx="10" ry="5.5" fill="#ffb3c7" opacity=".6"/>
+                <ellipse cx="172" cy="146" rx="10" ry="5.5" fill="#ffb3c7" opacity=".6"/>
+                <path d="M118 144 q6 7 12 0 q6 7 12 0" fill="none" stroke="#18203c" stroke-width="3" stroke-linecap="round"/>
+                <!-- sparkle stars -->
+                <g class="m-sparkles" fill="#ffe29a">
+                  <path class="sp sp1" d="M40 78 l3 7 7 3 -7 3 -3 7 -3 -7 -7 -3 7 -3 Z"/>
+                  <path class="sp sp2" d="M224 112 l2.5 6 6 2.5 -6 2.5 -2.5 6 -2.5 -6 -6 -2.5 6 -2.5 Z"/>
+                  <path class="sp sp3" d="M52 172 l2 4.5 4.5 2 -4.5 2 -2 4.5 -2 -4.5 -4.5 -2 4.5 -2 Z"/>
+                  <path class="sp sp4" d="M216 190 l2 4.5 4.5 2 -4.5 2 -2 4.5 -2 -4.5 -4.5 -2 4.5 -2 Z"/>
+                </g>
+              </g>
+            </svg>
+          </div>
+        </div>
+
+        <div class="hero-copy">
+          <p class="eyebrow">5D CONTENT PORTAL · ALL-IN-ONE</p>
+          <h2 class="hero-title" id="hero-title">조조 컨텐츠 <span class="grad-text">공장</span></h2>
+          <p class="hero-sub">블로그 · 계산기 · 자동화 봇 · 설치파일을 한 곳에서<br class="br-d"> 누르면 바로 열리는 통합 관제 포털</p>
+          <div class="hero-actions">
+            <a class="mini-cta" href="#grid" data-jump="widget">🧮 계산기·위젯</a>
+            <a class="mini-cta" href="#grid" data-jump="bot">⚙️ 자동화·봇</a>
+            <a class="mini-cta" href="#grid" data-jump="blog">🎯 블로그·지휘소</a>
+          </div>
+        </div>
+      </div>
+      <div class="energy-stream" aria-hidden="true"><span></span><span></span><span></span></div>
+    </section>
+
+    <!-- KPI -->
+    <section class="kpi" id="kpi" aria-label="공장 요약 지표"></section>
+
+    <!-- CONTROLS -->
+    <section class="controls glass" aria-label="검색 및 분류">
+      <div class="search-box">
+        <span class="search-ico" aria-hidden="true">⌕</span>
+        <input id="search" type="search" inputmode="search" autocomplete="off" placeholder="검색: 티스토리, 절세, 공모전, 쇼츠…" aria-label="프로젝트 검색">
+        <button class="search-clear" id="search-clear" type="button" aria-label="검색어 지우기" hidden>×</button>
+      </div>
+      <div class="tabs" id="tabs" role="tablist" aria-label="카테고리"></div>
+    </section>
+
+    <div class="result-bar">
+      <p class="result-note" id="result-note" aria-live="polite"></p>
+      <button class="collapse-all" id="collapse-all" type="button" hidden>모두 접기</button>
+    </div>
+
+    <section class="grid" id="grid" aria-live="polite"></section>
+    <div class="empty glass" id="empty" hidden>
+      <p class="empty-ico">🛰️</p>
+      <p>검색 결과가 없습니다. 다른 키워드나 카테고리를 눌러 보세요.</p>
+    </div>
+
+    <footer class="footer">
+      <p>🏭 <strong>조조 컨텐츠 공장</strong> · 데이터 기준 <span id="foot-date">—</span> · 새 프로젝트는 <code>factory_data.json</code>에 항목 1개만 추가하면 자동 반영</p>
+      <p class="footer-links">
+        <a href="https://choinkue.github.io/tistory-command-center/" target="_blank" rel="noopener">3D 지휘소</a>
+        <span aria-hidden="true">·</span>
+        <a href="https://drive.google.com/drive/folders/1ShhfrjsJGRdiHsNzuGboO5R2VZq9-xiN" target="_blank" rel="noopener">드라이브 설치파일</a>
+        <span aria-hidden="true">·</span>
+        <a id="foot-repo" href="#" target="_blank" rel="noopener">GitHub 저장소</a>
+      </p>
+    </footer>
+  </main>
+
+  <!-- iOS / PWA install tip -->
+  <div class="tip-backdrop" id="tip-backdrop" hidden>
+    <div class="tip-sheet glass" role="dialog" aria-modal="true" aria-labelledby="tip-title">
+      <button class="tip-close" id="tip-close" type="button" aria-label="닫기">×</button>
+      <p class="eyebrow">INSTALL APP · HOME SCREEN</p>
+      <h3 id="tip-title">아이폰 홈 화면에 「조조공장」으로 딱 하나만 깔기</h3>
+      <ol class="tip-steps">
+        <li><span class="tip-n">1</span><span class="tip-text">Safari 하단의 <strong>공유</strong> 버튼(<span class="inline-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3m0 0L8 7m4-4l4 4"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg></span>)을 누릅니다.</span></li>
+        <li><span class="tip-n">2</span><span class="tip-text">목록에서 <strong>홈 화면에 추가</strong>를 선택합니다.</span></li>
+        <li><span class="tip-n">3</span><span class="tip-text">이름이 <strong>조조공장</strong>인지 확인하고 오른쪽 위 <strong>추가</strong>를 누릅니다.</span></li>
+      </ol>
+      <p class="tip-note">홈 화면 아이콘으로 열면 주소창 없는 전체 화면 앱처럼 동작합니다. Android Chrome은 자동으로 설치 버튼이 나타납니다.</p>
+      <button class="tip-ok" id="tip-ok" type="button">확인</button>
+    </div>
+  </div>
+
+  <script src="assets/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,535 @@
+{
+  "meta": {
+    "title": "조조 컨텐츠 공장",
+    "subtitle": "Jojo Content Factory — 블로그·계산기·자동화 봇·설치파일 통합 관제 포털",
+    "version": "1.0.0",
+    "updatedAt": "2026-12-20T16:40:00+09:00",
+    "dataAsOf": "2026-12-20",
+    "author": "소라게 (@parkeunhye71)",
+    "repo": "https://github.com/choinkue/jojo-content-factory",
+    "pagesUrl": "https://choinkue.github.io/jojo-content-factory/",
+    "driveFolder": "https://drive.google.com/drive/folders/1ShhfrjsJGRdiHsNzuGboO5R2VZq9-xiN",
+    "principle": "실제 존재하는 저장소·라이브 URL·드라이브 파일만 등재 — 추측 URL 0. 새 프로젝트는 projects 배열에 항목 1개만 추가하면 포털에 자동 반영된다."
+  },
+  "statuses": {
+    "live": { "emoji": "🟢", "label": "라이브 가동", "tone": "live" },
+    "auto": { "emoji": "⚙️", "label": "자동화·PC 설치", "tone": "auto" },
+    "repo": { "emoji": "📦", "label": "원고·도구 저장소", "tone": "repo" }
+  },
+  "categories": [
+    { "id": "all", "label": "전체", "icon": "✦" },
+    { "id": "blog", "label": "블로그·지휘소", "icon": "🎯" },
+    { "id": "widget", "label": "계산기·위젯", "icon": "🧮" },
+    { "id": "bot", "label": "자동화·봇", "icon": "⚙️" },
+    { "id": "app", "label": "운영·학습 앱", "icon": "📚" }
+  ],
+  "projects": [
+    {
+      "id": "tistory-command-center",
+      "category": "blog",
+      "status": "live",
+      "emoji": "🎯",
+      "name": "티스토리 수익화 지휘소 (3D)",
+      "summary": "내과 건강노트 × 투자탐험가 2블로그의 수익 퍼널·사일로·벤치마크·피드를 3D로 보는 통합 지휘소. dashboard_data.json 하나만 바꾸면 자동 최신화.",
+      "tags": ["티스토리", "3D 대시보드", "수익화"],
+      "updated": "2026-12-20",
+      "pipeline": [
+        { "label": "트리거", "title": "실측 데이터 갱신", "desc": "21시 일간 보고·전수 점검 결과를 dashboard_data.json에 반영" },
+        { "label": "처리", "title": "GitHub Pages 자동 서빙", "desc": "main 브랜치에 push하면 Pages가 즉시 배포(빌드·외부 CDN 0)" },
+        { "label": "결과", "title": "4화면 3D 대시보드", "desc": "계정 2종 퍼널·사일로·벤치마크·오픈소스 피드를 3D 카드로 전환하며 확인" }
+      ],
+      "howTo": [
+        "라이브 열기 → 상단 계정 카드(내과 건강노트 ⇄ 투자탐험가)를 클릭해 전환",
+        "데이터만 바꿀 때는 dashboard_data.json 수정 후 push 한 번이면 끝",
+        "PC 설치용 ZIP·README는 구글 드라이브 00_클로드코드_설치파일 폴더에 있음"
+      ],
+      "links": [
+        { "label": "라이브 열기", "kind": "live", "url": "https://choinkue.github.io/tistory-command-center/" },
+        { "label": "GitHub 코드", "kind": "github", "url": "https://github.com/choinkue/tistory-command-center" },
+        { "label": "설치 ZIP (54 KB)", "kind": "drive", "url": "https://drive.google.com/file/d/1rZXBFQu3LJFk4cTLxKHkObfBVZKWOWYH/view" }
+      ]
+    },
+    {
+      "id": "health-liver",
+      "category": "blog",
+      "status": "live",
+      "emoji": "🩺",
+      "name": "내과 건강노트",
+      "summary": "검진 결과지·수치 해석 중심의 YMYL 건강 블로그. 하루 1편(비코인 예외 시 2편) 예약 발행하고 21시에 실측 일간 보고를 받습니다.",
+      "tags": ["티스토리", "건강", "YMYL"],
+      "updated": "2026-12-20",
+      "pipeline": [
+        { "label": "트리거", "title": "매일 13시 소재 스캔", "desc": "후보 주제 채점 → 100점 제목 점수표 통과분만 선택" },
+        { "label": "처리", "title": "원고·이미지·위젯 생성 + 검수", "desc": "1,800~2,300자 원고, 고위험군 수치 재확인, 계산기 위젯 iframe 임베드 후 1회 로그인 묶음으로 예약 발행" },
+        { "label": "결과", "title": "발행 + 21시 분석 보고", "desc": "GSC·색인·PV·애드센스 실측과 다음날 대응안을 텔레그램으로 보고" }
+      ],
+      "howTo": [
+        "라이브 열기 → 티스토리 「내과 건강노트」",
+        "수익화 현황은 「티스토리 수익화 지휘소」의 내과 계정에서 확인",
+        "오늘 발행·예약 현황은 '발행보고'로 요청하면 상태표로 확인"
+      ],
+      "links": [
+        { "label": "라이브 열기", "kind": "live", "url": "https://health-liver.tistory.com" },
+        { "label": "지휘소에서 보기", "kind": "dashboard", "url": "https://choinkue.github.io/tistory-command-center/" }
+      ]
+    },
+    {
+      "id": "invest-join",
+      "category": "blog",
+      "status": "live",
+      "emoji": "🪙",
+      "name": "투자탐험가",
+      "summary": "절세·세금·ETF 중심 투자 블로그(구 코인탐험가). 비코인 전환 구간은 기존 1편 + 신규 1편, 일 2발행을 허용합니다.",
+      "tags": ["티스토리", "투자", "절세"],
+      "updated": "2026-12-20",
+      "pipeline": [
+        { "label": "트리거", "title": "매일 13시 소재 스캔", "desc": "코인→비코인 전환 주제를 포함해 후보 주제 채점" },
+        { "label": "처리", "title": "원고 생성·검증 + 예약 발행", "desc": "세법 기준일 대조, 금·연금·해외주식 위젯 임베드, 1회 로그인 묶음으로 예약 발행" },
+        { "label": "결과", "title": "발행 + 21시 분석 보고", "desc": "색인·예약 편수·PV·애드센스를 실측 추적해 다음 대응안 보고" }
+      ],
+      "howTo": [
+        "라이브 열기 → 티스토리 「투자탐험가」",
+        "1월 신규 원고 5편 초안은 「투자탐험가 1월 신규 원고」 저장소에 있음",
+        "수익화 현황은 「티스토리 수익화 지휘소」의 투자탐험가 계정에서 확인"
+      ],
+      "links": [
+        { "label": "라이브 열기", "kind": "live", "url": "https://invest-join.tistory.com" },
+        { "label": "지휘소에서 보기", "kind": "dashboard", "url": "https://choinkue.github.io/tistory-command-center/" }
+      ]
+    },
+    {
+      "id": "studio-kit",
+      "category": "blog",
+      "status": "auto",
+      "emoji": "🎬",
+      "name": "studio-kit 제작·QA 키트",
+      "summary": "인스타 @a.jo_c·블로그 5채널 운영용 로컬 실무 키트. 릴스 템플릿·나레이션 합성·1초 QA·블로그 통합 규격 SSOT·성장 OS를 한 폴더에.",
+      "tags": ["PC 설치", "릴스", "블로그 QA"],
+      "updated": "2026-12-19",
+      "pipeline": [
+        { "label": "트리거", "title": "PC에 키트 설치", "desc": "드라이브의 install_studio_kit.bat 실행(또는 setup_pc.ps1)" },
+        { "label": "처리", "title": "제작·검수 자동화", "desc": "reels_template 7컷 20초 조립 → add_narration.py 나레이션 합성 → qc_reels.py 1초 QA, blog_qa로 발행 전 점검" },
+        { "label": "결과", "title": "규격에 맞는 릴스·원고", "desc": "BLOG_UNIFIED_GUIDE·INSTAGRAM_GROWTH_OS·AGENT_GROWTH_TEAM이 단일 기준" }
+      ],
+      "howTo": [
+        "드라이브에서 install_studio_kit.bat 다운로드 후 더블클릭",
+        "GitHub 저장소 코드 보기(비공개 — choinkue 계정 로그인 필요)",
+        "기준 문서: BLOG_UNIFIED_GUIDE.md · INSTAGRAM_GROWTH_OS.md"
+      ],
+      "links": [
+        { "label": "GitHub 코드", "kind": "github", "url": "https://github.com/choinkue/studio-kit" },
+        { "label": "설치 BAT", "kind": "drive", "url": "https://drive.google.com/file/d/1hUx5_CkNwlTj-UAd9mmcjWGgKd8nqEGC/view" },
+        { "label": "설치 README", "kind": "drive", "url": "https://drive.google.com/file/d/17HjxDgQh6yzsjLIITMOHI-mEplIMjmHE/view" }
+      ]
+    },
+    {
+      "id": "calculator-hub",
+      "category": "widget",
+      "status": "live",
+      "emoji": "🧮",
+      "name": "계산기 허브",
+      "summary": "절세·건강·생활 계산기 10종을 한곳에 모은 정적 웹앱. 허브와 위젯이 같은 오리진이라 iframe 높이가 자동으로 맞춰집니다.",
+      "tags": ["계산기", "허브", "GitHub Actions"],
+      "updated": "2026-12-20",
+      "pipeline": [
+        { "label": "트리거", "title": "data/calculators.json 수정 후 push", "desc": "계산기 10종의 단일 데이터 소스" },
+        { "label": "처리", "title": "GitHub Actions: npm test", "desc": "정적 SEO·링크 검증 + Playwright E2E 통과 시 Pages 배포" },
+        { "label": "결과", "title": "허브 + 10개 독립 페이지", "desc": "robots·llms.txt·sitemap·JSON-LD 자동 생성, 위젯 Pages가 켜지면 자동 iframe 전환" }
+      ],
+      "howTo": [
+        "라이브 열기 → 상단 탭·해시(#gold-tax 등)로 계산기 이동",
+        "새 계산기 추가: data/calculators.json에 항목 추가 → npm run build",
+        "라이브 링크 일괄 점검: npm run check:live"
+      ],
+      "links": [
+        { "label": "라이브 열기", "kind": "live", "url": "https://choinkue.github.io/calculator-hub/" },
+        { "label": "GitHub 코드", "kind": "github", "url": "https://github.com/choinkue/calculator-hub" }
+      ]
+    },
+    {
+      "id": "gold-tax-widget",
+      "category": "widget",
+      "status": "live",
+      "emoji": "🥇",
+      "name": "금 투자 세후 수익 비교 위젯",
+      "summary": "KRX 금현물 vs 금 ETF vs 골드뱅킹 세후 수익을 즉시 비교하는 티스토리 임베드 위젯(투자탐험가).",
+      "tags": ["투자탐험가", "위젯", "절세"],
+      "updated": "2026-12-19",
+      "pipeline": [
+        { "label": "트리거", "title": "티스토리 본문 iframe 임베드", "desc": "embed_snippet.html 5줄 이하 코드" },
+        { "label": "처리", "title": "클라이언트 JS 즉시 계산", "desc": "외부 API·라이브러리·폰트 요청 0, 2026년 세법·KRX 종가 기준" },
+        { "label": "결과", "title": "세후 수익 비교 결과", "desc": "결과 카드 + 투자탐험가 관련 글로 이어지는 CTA" }
+      ],
+      "howTo": [
+        "라이브 열기로 위젯 단독 확인",
+        "임베드 코드는 저장소 embed_snippet.html",
+        "세율·기준가 갱신 시 config.js와 README 기준일을 함께 수정"
+      ],
+      "links": [
+        { "label": "라이브 열기", "kind": "live", "url": "https://choinkue.github.io/gold-tax-widget/" },
+        { "label": "GitHub 코드", "kind": "github", "url": "https://github.com/choinkue/gold-tax-widget" }
+      ]
+    },
+    {
+      "id": "tax-saver-widget",
+      "category": "widget",
+      "status": "live",
+      "emoji": "🧾",
+      "name": "연금저축·IRP·ISA 절세 계산기",
+      "summary": "연금저축·IRP 세액공제와 ISA 절세효과를 계산하는 투자탐험가 임베드 위젯.",
+      "tags": ["투자탐험가", "위젯", "연금"],
+      "updated": "2026-12-19",
+      "pipeline": [
+        { "label": "트리거", "title": "티스토리 본문 iframe 임베드", "desc": "embed_snippet.html 3줄 코드" },
+        { "label": "처리", "title": "클라이언트 JS 즉시 계산", "desc": "2026년 현행 소득세법 제59조의3·조특법 제91조의18 기준" },
+        { "label": "결과", "title": "세액공제·절세효과 결과", "desc": "결과 카드 + 투자탐험가 관련 글로 CTA" }
+      ],
+      "howTo": [
+        "라이브 열기로 위젯 단독 확인",
+        "임베드 코드는 저장소 embed_snippet.html",
+        "한도·세율 변경 시 config.js 갱신"
+      ],
+      "links": [
+        { "label": "라이브 열기", "kind": "live", "url": "https://choinkue.github.io/tax-saver-widget/" },
+        { "label": "GitHub 코드", "kind": "github", "url": "https://github.com/choinkue/tax-saver-widget" }
+      ]
+    },
+    {
+      "id": "us-stock-tax-widget",
+      "category": "widget",
+      "status": "live",
+      "emoji": "📈",
+      "name": "해외주식 양도세·손익통산 계산기",
+      "summary": "해외주식 양도소득세와 손익통산 절세 효과를 계산하는 투자탐험가 임베드 위젯.",
+      "tags": ["투자탐험가", "위젯", "해외주식"],
+      "updated": "2026-12-19",
+      "pipeline": [
+        { "label": "트리거", "title": "티스토리 본문 iframe 임베드", "desc": "embed_snippet.html 3줄 코드" },
+        { "label": "처리", "title": "클라이언트 JS 즉시 계산", "desc": "2026년 현행 소득세법(해외주식 양도소득세) 기준" },
+        { "label": "결과", "title": "양도세·절세 결과", "desc": "결과 카드 + 투자탐험가 관련 글로 CTA" }
+      ],
+      "howTo": [
+        "라이브 열기로 위젯 단독 확인",
+        "임베드 코드는 저장소 embed_snippet.html",
+        "기본공제·세율 변경 시 config.js 갱신"
+      ],
+      "links": [
+        { "label": "라이브 열기", "kind": "live", "url": "https://choinkue.github.io/us-stock-tax-widget/" },
+        { "label": "GitHub 코드", "kind": "github", "url": "https://github.com/choinkue/us-stock-tax-widget" }
+      ]
+    },
+    {
+      "id": "health-checkup-widget",
+      "category": "widget",
+      "status": "live",
+      "emoji": "🩻",
+      "name": "국가건강검진 5대 수치 자가판독기",
+      "summary": "혈색소·공복혈당·LDL·AST/ALT·eGFR를 넣으면 정상A·정상B·질환의심으로 즉시 판정하고 관련 글을 추천하는 내과 건강노트 위젯.",
+      "tags": ["내과 건강노트", "위젯", "건강검진"],
+      "updated": "2026-12-19",
+      "pipeline": [
+        { "label": "트리거", "title": "티스토리 본문 iframe 임베드", "desc": "embed_snippet.html 3줄 코드" },
+        { "label": "처리", "title": "5대 수치 판정 로직", "desc": "국가건강검진 판정 기준으로 클라이언트 JS 즉시 판정" },
+        { "label": "결과", "title": "판정 + 맞춤 글 링크", "desc": "정상A/B/질환의심 결과와 내과 건강노트 공개 글 안내" }
+      ],
+      "howTo": [
+        "라이브 열기로 위젯 단독 확인",
+        "임베드 코드는 저장소 embed_snippet.html",
+        "판정 기준 변경 시 config.js 갱신"
+      ],
+      "links": [
+        { "label": "라이브 열기", "kind": "live", "url": "https://choinkue.github.io/health-checkup-widget/" },
+        { "label": "GitHub 코드", "kind": "github", "url": "https://github.com/choinkue/health-checkup-widget" }
+      ]
+    },
+    {
+      "id": "medical-cost-widget",
+      "category": "widget",
+      "status": "live",
+      "emoji": "🏥",
+      "name": "실손보험·의료비 세액공제 계산기",
+      "summary": "실손보험 환급과 의료비 세액공제를 반영한 실부담 의료비를 계산하는 내과 건강노트 임베드 위젯.",
+      "tags": ["내과 건강노트", "위젯", "의료비"],
+      "updated": "2026-12-19",
+      "pipeline": [
+        { "label": "트리거", "title": "티스토리 본문 iframe 임베드", "desc": "embed_snippet.html 3줄 코드" },
+        { "label": "처리", "title": "실손 환급·세액공제 계산", "desc": "2026년 귀속 연말정산·실손보험 표준약관 기준 클라이언트 JS 계산" },
+        { "label": "결과", "title": "실부담 의료비 결과", "desc": "결과 카드 + 내과 건강노트 관련 글로 CTA" }
+      ],
+      "howTo": [
+        "라이브 열기로 위젯 단독 확인",
+        "임베드 코드는 저장소 embed_snippet.html",
+        "공제 한도·요율 변경 시 config.js 갱신"
+      ],
+      "links": [
+        { "label": "라이브 열기", "kind": "live", "url": "https://choinkue.github.io/medical-cost-widget/" },
+        { "label": "GitHub 코드", "kind": "github", "url": "https://github.com/choinkue/medical-cost-widget" }
+      ]
+    },
+    {
+      "id": "hira-price-widget",
+      "category": "widget",
+      "status": "live",
+      "emoji": "💊",
+      "name": "내과 비급여 시세 조회 위젯",
+      "summary": "내과 비급여 시세를 보여주는 초경량 위젯. 현재는 샘플(추정) 데이터 모드 — 심평원 CSV/API 적재 시 실측으로 전환됩니다.",
+      "tags": ["내과 건강노트", "위젯", "비급여"],
+      "updated": "2026-12-19",
+      "pipeline": [
+        { "label": "트리거", "title": "심평원 CSV/API 또는 샘플 데이터", "desc": "data/csv/에 CSV를 두거나 scripts/build_prices.py --mode auto 실행" },
+        { "label": "처리", "title": "data/prices.json 생성", "desc": "GitHub Actions가 데이터 생성 후 Pages 배포" },
+        { "label": "결과", "title": "비급여 시세 위젯", "desc": "모바일 320px~ 대응, 티스토리 iframe 삽입" }
+      ],
+      "howTo": [
+        "라이브 열기로 위젯 단독 확인",
+        "허브에는 '준비 중'으로 표시 — data/calculators.json의 hira-price status를 live로 바꾸면 정식 편입",
+        "샘플 데이터임을 화면에 명시(실측 수집값 아님)"
+      ],
+      "links": [
+        { "label": "라이브 열기", "kind": "live", "url": "https://choinkue.github.io/hira-price-widget/" },
+        { "label": "GitHub 코드", "kind": "github", "url": "https://github.com/choinkue/hira-price-widget" }
+      ]
+    },
+    {
+      "id": "deal-shorts-pipeline",
+      "category": "bot",
+      "status": "auto",
+      "emoji": "🛒",
+      "name": "특가 쇼츠 파이프라인",
+      "summary": "핫딜 게시판·검증 특가에서 알짜만 골라 쿠팡 파트너스 딥링크·3줄 요약 → 15초 9:16 쇼츠 MP4 → 텔레그램·유튜브 예약까지 잇는 파이프라인.",
+      "tags": ["PC 설치", "쿠팡파트너스", "쇼츠"],
+      "updated": "2026-12-20",
+      "pipeline": [
+        { "label": "트리거", "title": "핫딜 크롤링 또는 검증 특가 JSON", "desc": "아카라이브·클리앙·뽐뿌 등 크롤러 또는 price-compare-radar의 verified_deals.json" },
+        { "label": "처리", "title": "3중 필터·100점 스코어링 → 쇼츠 제작", "desc": "쿠파스 딥링크·공정위 고지 생성, edge-tts 나레이션 + 5컷 모션 MP4" },
+        { "label": "결과", "title": "15초 쇼츠 MP4 + 업로드", "desc": "제목·설명·고정댓글 생성, --publish 시 텔레그램 발송·유튜브 예약 업로드(기본 dry-run)" }
+      ],
+      "howTo": [
+        "드라이브에서 install_revenue_suite.bat 다운로드 후 더블클릭 → 바탕화면 「수익화 자동화 스위트」 실행",
+        "API 키가 없어도 데모·시뮬레이션으로 동작, 키가 있는 항목만 --publish",
+        "로컬 폴더: work/deal_shorts_pipeline (README에 STEP 1~3 상세)"
+      ],
+      "links": [
+        { "label": "설치 BAT", "kind": "drive", "url": "https://drive.google.com/file/d/1kj9adhMgn2n08qWRAwZ1cAa2cl_UU40k/view" },
+        { "label": "스위트 ZIP (320 KB)", "kind": "drive", "url": "https://drive.google.com/file/d/149MYGAQ88TxuY48O3oVIsXC_i2Jvz1Cm/view" },
+        { "label": "설치 README", "kind": "drive", "url": "https://drive.google.com/file/d/1QZMxz4fnuNouOSKnBR3gdn8adRGdczvN/view" }
+      ]
+    },
+    {
+      "id": "price-compare-radar",
+      "category": "bot",
+      "status": "auto",
+      "emoji": "📡",
+      "name": "최저가 비교 스나이퍼 레이더",
+      "summary": "관심 상품의 쿠팡·네이버·11번가·아마존 현재가를 90일 평균·역대 최저가·할인율과 비교하고 목표가 급락 시 알림. verified_deals.json으로 특가 쇼츠와 연동.",
+      "tags": ["PC 설치", "가격비교", "특가"],
+      "updated": "2026-12-20",
+      "pipeline": [
+        { "label": "트리거", "title": "관심 상품 목록 (또는 --demo)", "desc": "관심 상품 스냅샷 수집, --demo는 내장 데모로 즉시 시연" },
+        { "label": "처리", "title": "가격 비교·매수 적기 점수", "desc": "90일 평균·역대 최저가·할인율, 미끼 옵션 필터, 배송비 포함 실체감가, 0~100 점수" },
+        { "label": "결과", "title": "대시보드 + 알림 + 내보내기", "desc": "report.html, 목표가 알림, --export-deals로 verified_deals.json 생성" }
+      ],
+      "howTo": [
+        "install_revenue_suite.bat 설치 후 스위트 메뉴에서 실행",
+        "python main.py --demo → report.html / python main.py serve --demo",
+        "GitHub 저장소는 비공개(choinkue 계정 로그인 필요)"
+      ],
+      "links": [
+        { "label": "GitHub 코드", "kind": "github", "url": "https://github.com/choinkue/price-compare-radar" },
+        { "label": "설치 BAT", "kind": "drive", "url": "https://drive.google.com/file/d/1kj9adhMgn2n08qWRAwZ1cAa2cl_UU40k/view" },
+        { "label": "스위트 ZIP", "kind": "drive", "url": "https://drive.google.com/file/d/149MYGAQ88TxuY48O3oVIsXC_i2Jvz1Cm/view" }
+      ]
+    },
+    {
+      "id": "onbid-auction-radar",
+      "category": "bot",
+      "status": "auto",
+      "emoji": "🏛️",
+      "name": "온비드 반값 급매 레이더",
+      "summary": "온비드 공매 물건 중 감정가 대비 반값 이하 유찰 물건을 골라 예상 마진·손익분기 낙찰가·리스크 체크리스트·마감 임박 알림·HTML 리포트를 만드는 CLI.",
+      "tags": ["PC 설치", "공매", "부동산"],
+      "updated": "2026-12-20",
+      "pipeline": [
+        { "label": "트리거", "title": "온비드 공매 공고 수집", "desc": "분류(부동산/차량/기계장비/물품)·지역·예산 필터" },
+        { "label": "처리", "title": "반값 필터 + 마진 계산", "desc": "감정가 대비 ≤55%·유찰 ≥2회 필터, 취득세·명도·수리비 반영, 유치권 등 키워드 리스크 탐지" },
+        { "label": "결과", "title": "비교 리포트 + D-3 알림", "desc": "report.html 마감 임박 알림, 참고용 계산(실제 입찰 전 공고문·등기·현장 확인 필수)" }
+      ],
+      "howTo": [
+        "install_revenue_suite.bat 설치 후 스위트 메뉴에서 실행",
+        "결과는 투자·법률 자문이 아닌 참고용 계산 — 실제 입찰 전 공고문·등기부등본·현장 확인 필수",
+        "GitHub 저장소는 비공개(choinkue 계정 로그인 필요)"
+      ],
+      "links": [
+        { "label": "GitHub 코드", "kind": "github", "url": "https://github.com/choinkue/onbid-auction-radar" },
+        { "label": "설치 BAT", "kind": "drive", "url": "https://drive.google.com/file/d/1kj9adhMgn2n08qWRAwZ1cAa2cl_UU40k/view" },
+        { "label": "스위트 ZIP", "kind": "drive", "url": "https://drive.google.com/file/d/149MYGAQ88TxuY48O3oVIsXC_i2Jvz1Cm/view" }
+      ]
+    },
+    {
+      "id": "crypto-arb-radar",
+      "category": "bot",
+      "status": "auto",
+      "emoji": "🪙",
+      "name": "코인 차익 레이더",
+      "summary": "업비트↔바이낸스 김치프리미엄과 바이낸스·바이비트 펀딩비 APY 랭킹을 모니터링하고 '현물 매수+선물 1배 숏' 모의매매를 기록하는 봇(API 키 불필요).",
+      "tags": ["PC 설치", "김프", "펀딩비"],
+      "updated": "2026-12-20",
+      "pipeline": [
+        { "label": "트리거", "title": "공개 시세 API 호출", "desc": "--once 1회 또는 --interval 60으로 60초 간격 모니터링" },
+        { "label": "처리", "title": "김프·펀딩비 계산 + 모의매매", "desc": "김치프리미엄 표, 펀딩비 델타뉴트럴 랭킹(APY 환산), SQLite·JSON 기록" },
+        { "label": "결과", "title": "터미널 리포트·JSON·텔레그램", "desc": "텔레그램 환경변수가 없으면 터미널 리포트/JSON으로 출력" }
+      ],
+      "howTo": [
+        "install_revenue_suite.bat 설치 후 스위트 메뉴에서 실행",
+        "python main.py --dry-run → 네트워크 없이 전체 흐름 확인",
+        "실주문을 내지 않는 모의매매·모니터링 도구(투자 자문 아님)"
+      ],
+      "links": [
+        { "label": "GitHub 코드", "kind": "github", "url": "https://github.com/choinkue/crypto-arb-radar" },
+        { "label": "설치 BAT", "kind": "drive", "url": "https://drive.google.com/file/d/1kj9adhMgn2n08qWRAwZ1cAa2cl_UU40k/view" },
+        { "label": "스위트 ZIP", "kind": "drive", "url": "https://drive.google.com/file/d/149MYGAQ88TxuY48O3oVIsXC_i2Jvz1Cm/view" }
+      ]
+    },
+    {
+      "id": "contest-studio-v2",
+      "category": "bot",
+      "status": "auto",
+      "emoji": "🏆",
+      "name": "공모전 자동 스튜디오 v2",
+      "summary": "공고 분석부터 차별화·초안(HWPX/PDF 서명 삽입)·85점 자체 검수 루프·웹폼 반자동 입력까지 4단계로 돕는 로컬 대시보드(127.0.0.1:8787).",
+      "tags": ["PC 설치", "공모전", "HWPX"],
+      "updated": "2026-12-19",
+      "pipeline": [
+        { "label": "트리거", "title": "바탕화면 「공모전 자동 스튜디오 v2」 실행", "desc": "install_contest_studio.bat → 로컬 서버 127.0.0.1:8787" },
+        { "label": "처리", "title": "4단계 워크플로우", "desc": "① 공고 분석·차별화 → ② 초안+HWPX/PDF·서명 → ③ 85점 자체 검수(미달 시 최대 2회 보완) → ④ Playwright 반자동 웹폼" },
+        { "label": "결과", "title": "접수 직전까지 준비된 응모 서류", "desc": "캡차·본인인증·최종 제출 직전에 멈춤 — 제출은 직접 확인 후 진행" }
+      ],
+      "howTo": [
+        "드라이브에서 install_contest_studio.bat 다운로드 후 더블클릭(패키지 내장)",
+        "바탕화면 바로가기 또는 start_contest_studio.bat → http://127.0.0.1:8787/",
+        "로컬 폴더: work/contest_studio_v2"
+      ],
+      "links": [
+        { "label": "설치 BAT", "kind": "drive", "url": "https://drive.google.com/file/d/1L7o180HVu5V86QiENNYArYwqGiUhnWj3/view" },
+        { "label": "스튜디오 ZIP (53 KB)", "kind": "drive", "url": "https://drive.google.com/file/d/17wH7nMfHsDZ6AC3uv69qezsCQH5-Al6e/view" },
+        { "label": "설치 README", "kind": "drive", "url": "https://drive.google.com/file/d/1WSQBVEp50THPb7tVl1QpN8r9EPHgSfli/view" }
+      ]
+    },
+    {
+      "id": "invest-jan-drafts",
+      "category": "app",
+      "status": "repo",
+      "emoji": "📝",
+      "name": "투자탐험가 1월 신규 원고 5편",
+      "summary": "투자탐험가 1월 신규 원고 5편의 마크다운 원본·티스토리 붙여넣기용 HTML·검증 도구 저장소(기준일 2026-12-19).",
+      "tags": ["원고", "투자탐험가", "검증 도구"],
+      "updated": "2026-12-19",
+      "pipeline": [
+        { "label": "트리거", "title": "posts/*.md 원고 작성·수정", "desc": "원고 md 머리말의 verify 항목에 공식 원문 대조가 필요한 수치 표시" },
+        { "label": "처리", "title": "md → html 변환 + 자동 검증", "desc": "tools/build_posts.py, tools/verify_posts.py가 글자수·패턴·금칙어·계산식·요일 검증" },
+        { "label": "결과", "title": "발행 대기 HTML 5편", "desc": "검증 통과 후 티스토리 예약 발행으로 연결" }
+      ],
+      "howTo": [
+        "python3 tools/build_posts.py && python3 tools/verify_posts.py",
+        "md 머리말 verify 항목은 발행 전 공식 원문 대조",
+        "비공개 저장소(choinkue 계정 로그인 필요)"
+      ],
+      "links": [
+        { "label": "GitHub 코드", "kind": "github", "url": "https://github.com/choinkue/invest-jan-drafts" }
+      ]
+    },
+    {
+      "id": "seola-quiz",
+      "category": "app",
+      "status": "live",
+      "emoji": "🎓",
+      "name": "설아의 공부 일과 노트",
+      "summary": "설아(초5)의 공부 일과·문제 풀이·보상(생선)·일정·급식을 한 화면에 모은 정적 학습 웹앱. 조펭솜 성장 도감과 설훈 학습 페이지도 함께.",
+      "tags": ["아이들 공부", "학습 앱", "GitHub Pages"],
+      "updated": "2026-12-19",
+      "pipeline": [
+        { "label": "트리거", "title": "저장소 push", "desc": "index.html·study-data.js·q1~q10 문제 페이지 정적 파일" },
+        { "label": "처리", "title": "GitHub Pages 즉시 배포", "desc": "서버 없이 브라우저 저장소(localStorage)에 기록 저장" },
+        { "label": "결과", "title": "설아·설훈 공부 화면", "desc": "약점 집중 10문제, 영어 단어시험 10회차, 급식·시간표, 생선 보상" }
+      ],
+      "howTo": [
+        "라이브 열기 → 상단 '📚 공부'·'🎁 보상'·'🗓️ 일정' 탭",
+        "관리자(아빠 전용) 메뉴에서 학교·시간표·단어 데이터 입력",
+        "개선 지시서는 GitHub 저장소 코드 기준으로 작성"
+      ],
+      "links": [
+        { "label": "라이브 열기", "kind": "live", "url": "https://choinkue.github.io/seola-quiz/" },
+        { "label": "GitHub 코드", "kind": "github", "url": "https://github.com/choinkue/seola-quiz" }
+      ]
+    },
+    {
+      "id": "running-page",
+      "category": "app",
+      "status": "live",
+      "emoji": "🏃",
+      "name": "러닝 기록 페이지",
+      "summary": "러닝 활동·경로·통계를 보여주는 개인 Running Page(GitHub Pages). 러닝 데이터를 올리면 자동으로 갱신됩니다.",
+      "tags": ["러닝", "기록", "GitHub Pages"],
+      "updated": "2026-12-20",
+      "pipeline": [
+        { "label": "트리거", "title": "러닝 데이터(GPX/TCX/FIT) 추가", "desc": "GPX_OUT·TCX_OUT·FIT_OUT·activities 폴더와 imported.json" },
+        { "label": "처리", "title": "GitHub Actions 빌드", "desc": "데이터 파싱 후 정적 사이트 생성" },
+        { "label": "결과", "title": "개인 러닝 대시보드", "desc": "활동 지도·기록·통계를 GitHub Pages로 서빙" }
+      ],
+      "howTo": [
+        "라이브 열기로 러닝 페이지 확인",
+        "데이터 갱신: 활동 파일 추가 후 push",
+        "GitHub 코드에서 config.yml·데이터 구조 확인"
+      ],
+      "links": [
+        { "label": "라이브 열기", "kind": "live", "url": "https://choinkue.github.io/running_page/" },
+        { "label": "GitHub 코드", "kind": "github", "url": "https://github.com/choinkue/running_page" }
+      ]
+    },
+    {
+      "id": "4060-shorts-hub",
+      "category": "app",
+      "status": "repo",
+      "emoji": "🎞️",
+      "name": "4060 쇼츠 대본 허브",
+      "summary": "4060 머니랩 쇼츠(9:16·1080×1920·30fps) 대본 JSON과 조조라이프 가이드라인을 모아 둔 저장소. Pages 미배포(코드 저장소).",
+      "tags": ["쇼츠", "대본", "조조라이프"],
+      "updated": "2026-11-14",
+      "pipeline": [
+        { "label": "트리거", "title": "script.json 대본 작성", "desc": "에피소드별 대본(예: 01_health_insurance_defense)" },
+        { "label": "처리", "title": "가이드라인 대조", "desc": "GUIDELINES.md·JOJOLIFE_GUIDELINES.md 기준으로 톤·구성 점검" },
+        { "label": "결과", "title": "쇼츠 제작용 대본 소스", "desc": "릴스·쇼츠 렌더 파이프라인의 입력으로 사용" }
+      ],
+      "howTo": [
+        "GitHub 코드에서 script.json·GUIDELINES.md 확인",
+        "GitHub Pages는 켜져 있지 않음 — Pages 없이 저장소로만 운영"
+      ],
+      "links": [
+        { "label": "GitHub 코드", "kind": "github", "url": "https://github.com/choinkue/4060_shorts_hub" }
+      ]
+    },
+    {
+      "id": "referee-notebook",
+      "category": "app",
+      "status": "repo",
+      "emoji": "⚽",
+      "name": "심판 수첩 (referee-notebook)",
+      "summary": "한국 축구 심판용 모바일 웹앱. 경기규칙 요약·승급 문제·경기 기록지·배정 기록·승급 체크를 한 파일 HTML + localStorage로 제공(PWA 구성 포함).",
+      "tags": ["심판", "모바일 웹앱", "비공개"],
+      "updated": "2026-12-18",
+      "pipeline": [
+        { "label": "트리거", "title": "로컬 서버 실행", "desc": "python -m http.server 8765 --directory referee-app" },
+        { "label": "처리", "title": "브라우저 저장소에 기록", "desc": "서버 없이 localStorage로 경기 기록·배정·승급 체크 저장" },
+        { "label": "결과", "title": "심판 수첩 앱", "desc": "규칙 요약·승급 문제·기록지, 관리자 모드는 주소에 ?admin" }
+      ],
+      "howTo": [
+        "로컬: python -m http.server 8765 --directory referee-app → http://localhost:8765",
+        "관리자 모드: http://localhost:8765/?admin",
+        "비공개 저장소(choinkue 계정 로그인 필요) · 목표는 구글 플레이 공개(iPhone은 PWA)"
+      ],
+      "links": [
+        { "label": "GitHub 코드", "kind": "github", "url": "https://github.com/choinkue/referee-notebook" }
+      ]
+    }
+  ]
+}

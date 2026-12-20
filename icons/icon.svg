@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#1b2a66"/>
+      <stop offset=".55" stop-color="#0b1230"/>
+      <stop offset="1" stop-color="#050812"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="50%" cy="46%" r="52%">
+      <stop offset="0" stop-color="#2ee6c5" stop-opacity=".45"/>
+      <stop offset=".5" stop-color="#2b9bff" stop-opacity=".18"/>
+      <stop offset="1" stop-color="#2b9bff" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="head" cx="40%" cy="28%" r="82%">
+      <stop offset="0" stop-color="#ffffff"/><stop offset=".6" stop-color="#f4f6ff"/><stop offset="1" stop-color="#d3dbf3"/>
+    </radialGradient>
+    <linearGradient id="helmet" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#2b3f8f"/><stop offset="1" stop-color="#111a44"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffe6a8"/><stop offset=".55" stop-color="#ffc45c"/><stop offset="1" stop-color="#ff8f3d"/>
+    </linearGradient>
+    <linearGradient id="mint" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#7ff7e2"/><stop offset="1" stop-color="#2b9bff"/>
+    </linearGradient>
+    <radialGradient id="lamp" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#c9fff4"/><stop offset="1" stop-color="#2ee6c5"/>
+    </radialGradient>
+  </defs>
+
+  <!-- full-bleed dark navy background -->
+  <rect width="512" height="512" fill="url(#bg)"/>
+  <rect width="512" height="512" fill="url(#glow)"/>
+
+  <!-- portal rings -->
+  <g transform="translate(256 262)" fill="none" stroke-linecap="round">
+    <circle r="212" stroke="#2ee6c5" stroke-opacity=".55" stroke-width="5" stroke-dasharray="240 1092" transform="rotate(-30)"/>
+    <circle r="184" stroke="#ffb84d" stroke-opacity=".5" stroke-width="4" stroke-dasharray="140 1016" transform="rotate(110)"/>
+    <circle r="232" stroke="#8a8cff" stroke-opacity=".42" stroke-width="3" stroke-dasharray="90 1368" transform="rotate(200)"/>
+    <circle r="156" stroke="#2b9bff" stroke-opacity=".5" stroke-width="4" stroke-dasharray="180 800" transform="rotate(40)"/>
+  </g>
+  <!-- sparkles -->
+  <g fill="#ffe29a">
+    <path d="M92 112 l5 12 12 5 -12 5 -5 12 -5 -12 -12 -5 12 -5 Z"/>
+    <path d="M424 156 l4 9 9 4 -9 4 -4 9 -4 -9 -9 -4 9 -4 Z" opacity=".9"/>
+    <path d="M408 372 l3.5 8 8 3.5 -8 3.5 -3.5 8 -3.5 -8 -8 -3.5 8 -3.5 Z" opacity=".8"/>
+  </g>
+
+  <!-- original mascot: white round chibi with navy safety helmet + bolt + mint scarf -->
+  <g transform="translate(2.5 36) scale(1.95)">
+    <!-- body hint -->
+    <ellipse cx="130" cy="188" rx="46" ry="42" fill="url(#head)" stroke="rgba(26,34,56,.14)" stroke-width="1.4"/>
+    <!-- ears -->
+    <circle cx="76" cy="72" r="14" fill="url(#head)" stroke="rgba(26,34,56,.14)" stroke-width="1.4"/>
+    <circle cx="184" cy="72" r="14" fill="url(#head)" stroke="rgba(26,34,56,.14)" stroke-width="1.4"/>
+    <circle cx="76" cy="72" r="6" fill="#ffc2d4" opacity=".7"/>
+    <circle cx="184" cy="72" r="6" fill="#ffc2d4" opacity=".7"/>
+    <!-- scarf -->
+    <path d="M84 150 Q130 172 176 150 L180 163 Q130 187 80 163 Z" fill="url(#mint)"/>
+    <!-- head -->
+    <circle cx="130" cy="120" r="66" fill="url(#head)" stroke="rgba(26,34,56,.14)" stroke-width="1.4"/>
+    <!-- helmet -->
+    <path d="M68 108 Q68 42 130 40 Q192 42 192 108 Q130 94 68 108 Z" fill="url(#helmet)"/>
+    <path d="M64 104 Q130 88 196 104 L196 114 Q130 98 64 114 Z" fill="url(#gold)"/>
+    <g transform="translate(130 76) scale(.95)">
+      <path d="M2.5 -20 L-11 2 L-1.5 2 L-5 20 L11 -4 L1.5 -4 Z" fill="url(#gold)" stroke="#fff3d0" stroke-width=".8" stroke-linejoin="round"/>
+    </g>
+    <circle cx="170" cy="86" r="5.5" fill="url(#lamp)"/>
+    <!-- face -->
+    <ellipse cx="104" cy="128" rx="7" ry="9.5" fill="#18203c"/>
+    <ellipse cx="156" cy="128" rx="7" ry="9.5" fill="#18203c"/>
+    <circle cx="101.5" cy="124" r="2.4" fill="#fff"/>
+    <circle cx="153.5" cy="125" r="2.4" fill="#fff"/>
+    <ellipse cx="88" cy="146" rx="10" ry="5.5" fill="#ffb3c7" opacity=".6"/>
+    <ellipse cx="172" cy="146" rx="10" ry="5.5" fill="#ffb3c7" opacity=".6"/>
+    <path d="M118 144 q6 7 12 0 q6 7 12 0" fill="none" stroke="#18203c" stroke-width="3" stroke-linecap="round"/>
+  </g>
+</svg>
