@@ -3,7 +3,7 @@
     "title": "조조 컨텐츠 공장",
     "subtitle": "Jojo Content Factory — 블로그·계산기·자동화 봇·설치파일 통합 관제 포털",
     "version": "1.0.0",
-    "updatedAt": "2026-12-21T00:30:00+09:00",
+    "updatedAt": "2026-12-21T00:42:49+09:00",
     "dataAsOf": "2026-12-21",
     "author": "소라게 (@parkeunhye71)",
     "repo": "https://github.com/choinkue/jojo-content-factory",
@@ -653,6 +653,122 @@
       "links": [
         { "label": "라이브 열기", "kind": "live", "url": "https://choinkue.github.io/saengche-master/" },
         { "label": "GitHub 코드", "kind": "github", "url": "https://github.com/choinkue/saengche-master" }
+      ]
+    },
+    {
+      "id": "moneylab-blog",
+      "category": "blog",
+      "status": "live",
+      "emoji": "📘",
+      "name": "행정머니 (네이버 블로그)",
+      "summary": "40·50·60을 위한 연말정산·국민연금·정부지원금을 공식 자료 중심으로 쉽게 풀어 쓰는 「4060 돈이되는 행정」 네이버 블로그. 멍게성게 팀이 운영하며 정부·공공기관과 무관한 개인 운영 블로그입니다.",
+      "tags": ["멍게성게 팀", "행정머니", "네이버 블로그"],
+      "updated": "2026-12-21",
+      "pipeline": [
+        { "label": "트리거", "title": "공식 자료 기반 소재 선정", "desc": "정부·공공기관 공식 자료에서 연말정산·국민연금·정부지원금 등 40·50·60 생활행정 주제를 고름" },
+        { "label": "처리", "title": "쉬운 말로 원고·표 정리", "desc": "「팩트는 공식 자료에서, 설명은 가장 쉽게」 기준으로 제도를 풀어 쓰고 표를 붙임" },
+        { "label": "결과", "title": "네이버 블로그 발행", "desc": "유튜브·스레드·인포크링크가 가리키는 공통 원문 역할 · 개별 자격 판정은 해당 기관 확인 안내" }
+      ],
+      "howTo": [
+        "라이브 열기 → blog.naver.com/moneylab4050 · 최신 글은 RSS 피드로 확인",
+        "멍게성게(@meonggeseongge6) 팀 담당 — 내용 수정·보완은 멍게성게 팀에 전달",
+        "정부·공공기관과 무관한 개인 운영 블로그 · 개별 자격 판정은 해당 기관에서 확인"
+      ],
+      "links": [
+        { "label": "네이버 블로그 열기", "kind": "live", "url": "https://blog.naver.com/moneylab4050" },
+        { "label": "RSS 피드", "kind": "live", "url": "https://rss.blog.naver.com/moneylab4050.xml" }
+      ]
+    },
+    {
+      "id": "moneylab-youtube",
+      "category": "blog",
+      "status": "live",
+      "emoji": "▶️",
+      "name": "행정머니 (유튜브)",
+      "summary": "국민연금·건강보험·연말정산을 매일 1편, 10초로 정리하는 「돈이되는 행정」 유튜브 채널. 자세한 표는 네이버 블로그에서 보도록 안내하며 멍게성게 팀이 운영합니다.",
+      "tags": ["멍게성게 팀", "행정머니", "유튜브"],
+      "updated": "2026-12-21",
+      "pipeline": [
+        { "label": "트리거", "title": "국민연금·건강보험·연말정산 소재 선정", "desc": "40·50·60이 매일 확인할 생활행정 주제를 골라 10초 요약으로 구성" },
+        { "label": "처리", "title": "10초 요약 영상 제작", "desc": "채널 소개 기준 매일 1편, 10초 안에 핵심만 정리하고 자세한 표는 블로그로 안내" },
+        { "label": "결과", "title": "「돈이되는 행정」 유튜브 업로드", "desc": "정부·공공기관과 무관한 개인 운영 채널 · 개별 자격 판정은 해당 기관 확인 안내" }
+      ],
+      "howTo": [
+        "라이브 열기 → youtube.com/@moneylab4050",
+        "영상에서 다룬 자세한 표는 네이버 블로그(blog.naver.com/moneylab4050)에서 확인",
+        "멍게성게(@meonggeseongge6) 팀 담당"
+      ],
+      "links": [
+        { "label": "유튜브 채널 열기", "kind": "live", "url": "https://www.youtube.com/@moneylab4050" }
+      ]
+    },
+    {
+      "id": "moneylab-threads",
+      "category": "blog",
+      "status": "live",
+      "emoji": "🧵",
+      "name": "행정머니 (스레드)",
+      "summary": "「돈이되는 행정」 스레드 계정. 나도 챙기고 부모님께 보내드리는 1분 생활행정 형식으로 통장에 돈이 되는 공공행정을 쉽게 풀고 네이버 블로그 글로 연결합니다(멍게성게 팀 운영).",
+      "tags": ["멍게성게 팀", "행정머니", "스레드"],
+      "updated": "2026-12-21",
+      "pipeline": [
+        { "label": "트리거", "title": "생활행정 제도·블로그 글", "desc": "알아두면 통장에 돈이 되는 공공행정 소식을 골라 1분 생활행정 형식으로 정리" },
+        { "label": "처리", "title": "1분 생활행정 카드 글 작성", "desc": "핵심 숫자와 기준일을 짧게 끊어 쓰고 원문 링크를 붙임" },
+        { "label": "결과", "title": "스레드 게시 + 블로그 연결", "desc": "게시글에서 blog.naver.com/moneylab4050 원문으로 이동" }
+      ],
+      "howTo": [
+        "라이브 열기 → threads.com/@moneylab4050",
+        "원문 전문은 프로필에 연결된 네이버 블로그에서 확인",
+        "멍게성게(@meonggeseongge6) 팀 담당"
+      ],
+      "links": [
+        { "label": "스레드 열기", "kind": "live", "url": "https://www.threads.com/@moneylab4050" }
+      ]
+    },
+    {
+      "id": "moneylab-inpock",
+      "category": "blog",
+      "status": "live",
+      "emoji": "🔗",
+      "name": "행정머니 (인포크링크)",
+      "summary": "행정머니의 공개 링크 페이지. 「무료 생활행정 정리 모음(블로그)」과 「생활행정 가이드 허브」로 연결하는 인포크링크입니다(멍게성게 팀 운영).",
+      "tags": ["멍게성게 팀", "행정머니", "인포크링크"],
+      "updated": "2026-12-21",
+      "pipeline": [
+        { "label": "트리거", "title": "멍게성게 팀 링크 페이지 관리", "desc": "행정머니 공개 채널과 정리 모음을 한 페이지로 안내" },
+        { "label": "처리", "title": "대표 링크 2개 정리", "desc": "「📌 무료 생활행정 정리 모음 (블로그)」과 「🔎 생활행정 가이드 허브」를 배치" },
+        { "label": "결과", "title": "프로필 링크 허브", "desc": "인포크링크 한 주소에서 블로그와 가이드 허브로 이동" }
+      ],
+      "howTo": [
+        "라이브 열기 → link.inpock.co.kr/moneylab4050",
+        "첫 번째 버튼은 네이버 블로그, 두 번째 버튼은 생활행정 가이드 허브로 연결",
+        "멍게성게(@meonggeseongge6) 팀 담당"
+      ],
+      "links": [
+        { "label": "인포크링크 열기", "kind": "live", "url": "https://link.inpock.co.kr/moneylab4050" }
+      ]
+    },
+    {
+      "id": "instagram-8bit",
+      "category": "blog",
+      "status": "live",
+      "emoji": "🔬",
+      "name": "인스타그램 @8bit.kr",
+      "summary": "몸·운동·일상 속 과학 팩트체크를 1편=1질문·15초 8bit 픽셀 형식으로 다루는 인스타그램 계정(8bit 과학 · 몸과 일상). 멍게성게 팀이 운영하며 의학적 조언이 아님을 명시합니다.",
+      "tags": ["멍게성게 팀", "인스타그램", "8bit.kr", "과학"],
+      "updated": "2026-12-21",
+      "pipeline": [
+        { "label": "트리거", "title": "몸·운동·일상 속 과학 질문 1개 선정", "desc": "1편=1질문 원칙으로 궁금증 하나를 골라 소재로 삼음" },
+        { "label": "처리", "title": "15초 8bit 픽셀 콘텐츠 제작", "desc": "픽셀 그래픽과 짧은 설명으로 팩트체크를 구성하고 의학적 조언이 아님을 표기" },
+        { "label": "결과", "title": "인스타그램 게시", "desc": "EP 번호를 붙인 시리즈로 업로드(채널 소개: 🧪 몸·운동·일상 과학 팩트체크)" }
+      ],
+      "howTo": [
+        "라이브 열기 → instagram.com/8bit.kr",
+        "게시물 그리드의 EP 번호로 시리즈 확인",
+        "멍게성게(@meonggeseongge6) 팀 담당 · 의학적 조언 아님"
+      ],
+      "links": [
+        { "label": "인스타 열기", "kind": "live", "url": "https://www.instagram.com/8bit.kr/" }
       ]
     }
   ]
