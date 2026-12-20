@@ -3,7 +3,7 @@
     "title": "조조 컨텐츠 공장",
     "subtitle": "Jojo Content Factory — 블로그·계산기·자동화 봇·설치파일 통합 관제 포털",
     "version": "1.0.0",
-    "updatedAt": "2026-12-20T16:40:00+09:00",
+    "updatedAt": "2026-12-20T22:46:00+09:00",
     "dataAsOf": "2026-12-20",
     "author": "소라게 (@parkeunhye71)",
     "repo": "https://github.com/choinkue/jojo-content-factory",
@@ -529,6 +529,104 @@
       ],
       "links": [
         { "label": "GitHub 코드", "kind": "github", "url": "https://github.com/choinkue/referee-notebook" }
+      ]
+    },
+    {
+      "id": "jojolife-blog",
+      "category": "blog",
+      "status": "live",
+      "emoji": "🏃",
+      "name": "조조라이프 (네이버 블로그)",
+      "summary": "러닝 일지·마라톤 대회·장비 실사용 중심의 네이버 본진 블로그. 드라이브 조조라이프 폴더(카테고리 1:1)에 검수본을 올리면 Aside가 임시저장을 채우고 본인이 발행합니다.",
+      "tags": ["네이버 블로그", "러닝", "마라톤"],
+      "updated": "2026-12-20",
+      "pipeline": [
+        { "label": "트리거", "title": "작업번호 폴더 업로드", "desc": "검수 승인된 원고·사진·태그와 작업지시.md를 드라이브 조조라이프/{카테고리}/{작업번호}에 올림" },
+        { "label": "처리", "title": "Aside 임시저장 → 본인 발행", "desc": "Aside가 폴더를 읽어 네이버 임시저장을 채우고, 사용자가 확인 후 직접 발행(피클은 네이버 로그인 안 함)" },
+        { "label": "결과", "title": "공개 발행 글", "desc": "마라톤 대회 정보는 2주 선행, 글마다 사진형 인포그래픽·가민 실측을 붙이고 기본 1,200~1,500자(러닝 일지 800~1,100자)" }
+      ],
+      "howTo": [
+        "라이브 열기 → blog.naver.com/jojo__o · 최신 글은 RSS 피드로 확인",
+        "새 글: 드라이브 조조라이프의 카테고리 폴더에 작업번호 폴더와 작업지시.md를 만들어 추가",
+        "발행 전 검수 승인 필수 · 발행 후에는 사실 오류만 수정"
+      ],
+      "links": [
+        { "label": "라이브 열기", "kind": "live", "url": "https://blog.naver.com/jojo__o" },
+        { "label": "RSS 피드", "kind": "live", "url": "https://rss.blog.naver.com/jojo__o.xml" }
+      ]
+    },
+    {
+      "id": "instagram-ajo-c",
+      "category": "blog",
+      "status": "live",
+      "emoji": "📸",
+      "name": "인스타그램 @a.jo_c",
+      "summary": "실전 러닝·장비·기록·생활스포츠지도사 2급 릴스 중심의 메인 인스타그램 계정. 대회 정보 전용 @jojo.__.life와 역할을 분리하고, 2급 릴스의 엔딩과 비콘 DM은 이 계정에 걸립니다.",
+      "tags": ["인스타그램", "릴스", "러닝"],
+      "updated": "2026-12-20",
+      "pipeline": [
+        { "label": "트리거", "title": "G0~G5 게이트 통과 콘티", "desc": "목적·타깃·3초 훅·CTA를 정하고 G2 스틸 승인 전에는 렌더하지 않음" },
+        { "label": "처리", "title": "클린본 + supertonic M1 강약 나레이션", "desc": "1080×1920 풀블리드·30fps, 컷별 hook/punch/explain 톤 태그로 강약 나레이션을 입히고 캡션·DM 키워드를 붙임" },
+        { "label": "결과", "title": "릴스 게시 + 비콘 자동 DM", "desc": "댓글 키워드(보디·빌딩 / 신청·ㅅㅊ+축구)가 공개 노션 합격 가이드로 자동 연결" }
+      ],
+      "howTo": [
+        "라이브 열기 → instagram.com/a.jo_c (에디츠 편집·업로드는 본인 몫)",
+        "규격 단일 원본은 비공개 studio-kit 저장소(R22 2계정 분리 · R01~R24 · G0~G5 게이트)",
+        "성과 지표는 Meta 공식 인사이트로 확인(릴스 업로드 자동화는 IG 토큰 대기)"
+      ],
+      "links": [
+        { "label": "인스타 열기", "kind": "live", "url": "https://www.instagram.com/a.jo_c/" },
+        { "label": "규격 키트 (studio-kit)", "kind": "github", "url": "https://github.com/choinkue/studio-kit" }
+      ]
+    },
+    {
+      "id": "instagram-jojolife-race",
+      "category": "blog",
+      "status": "live",
+      "emoji": "🏁",
+      "name": "인스타그램 @jojo.__.life",
+      "summary": "전국 마라톤 대회 일정·접수·마감·교통·원정 코스를 다루는 대회 정보 전용 인스타그램 계정. 공식 대회 페이지만 근거로 07:00 속보와 21:00 저장형 캐러셀을 발행합니다.",
+      "tags": ["인스타그램", "마라톤 대회", "대회 정보"],
+      "updated": "2026-12-20",
+      "pipeline": [
+        { "label": "트리거", "title": "공식 대회 페이지 확인", "desc": "접수 기간·마감·참가비·코스를 공식 페이지만 근거로 확인하고 확인일·출처를 붙임" },
+        { "label": "처리", "title": "R21-RACE 대회 캐러셀 렌더", "desc": "1080×1350 실사 풀블리드 + 얇은 4색 테두리, 표지 큰 제목 2줄 + D-12 배지, 본문은 일시·장소·접수·참가비 2~3줄" },
+        { "label": "결과", "title": "07:00 속보 · 21:00 저장형 게시", "desc": "대회 전후 원정 데이트·맛집·주차 코스를 2×2 실사 콜라주 CTA로 묶어 발행" }
+      ],
+      "howTo": [
+        "라이브 열기 → instagram.com/jojo.__.life",
+        "근거 없는 수치는 금지 — 공식 확인이 안 되면 '공식 확인 필요'로 표기",
+        "발행은 '올리자' 지시 전까지 보류 · 렌더 템플릿은 studio-kit R21-RACE"
+      ],
+      "links": [
+        { "label": "인스타 열기", "kind": "live", "url": "https://www.instagram.com/jojo.__.life/" },
+        { "label": "규격 키트 (studio-kit)", "kind": "github", "url": "https://github.com/choinkue/studio-kit" }
+      ]
+    },
+    {
+      "id": "sports-instructor-2-funnel",
+      "category": "app",
+      "status": "live",
+      "emoji": "🏋️",
+      "name": "생활스포츠지도사 2급 합격 가이드·릴스 퍼널",
+      "summary": "인스타 릴스 → 비콘 자동 DM → 노션 합격 가이드(보디빌딩·축구)로 이어지는 생활스포츠지도사 2급 합격 노트 퍼널. 2027 일정이 공개되면 크몽 전자책으로 잇습니다.",
+      "tags": ["생체 2급", "인스타 릴스", "비콘 DM"],
+      "updated": "2026-12-20",
+      "pipeline": [
+        { "label": "트리거", "title": "릴스 댓글 키워드", "desc": "캡션 안내에 따라 신청·ㅅㅊ+축구, 보디·빌딩 댓글이 달리면 비콘 자동 DM이 깨어남" },
+        { "label": "처리", "title": "비콘 자동 DM → 공개 노션 가이드", "desc": "종목별 합격전략 가이드라인으로 연결하고, 인스타 인앱 브라우저면 Safari/Chrome으로 열기 안내 한 줄을 함께 보냄" },
+        { "label": "결과", "title": "저장·팔로우 → 전자책 퍼널", "desc": "릴스 마지막 컷은 노션 대제목·소제목을 선명하게, 본문만 블러로 보여 주고, 2027 시행계획 공개 뒤 크몽 전자책으로 연결" }
+      ],
+      "howTo": [
+        "공개 노션 가이드 2종: 보디빌딩 · 축구(아래 링크) — 전체 허브는 비공개 운영",
+        "릴스 규격: studio-kit G0~G5 게이트 · supertonic M1 강약 나레이션 · 마지막 컷 노션 목차 공개",
+        "대외 표기는 공개 가능한 정보만 사용(개인정보·소속 표기 금지)",
+        "남은 일: 2027 시행계획 공고 확인 · 크몽 전자책 등록 · 추가취득 2편 릴스 마감"
+      ],
+      "links": [
+        { "label": "노션 가이드 · 보디빌딩", "kind": "live", "url": "https://www.notion.so/436beb80746a81fea348dc178b428c6a" },
+        { "label": "노션 가이드 · 축구", "kind": "live", "url": "https://www.notion.so/436beb80746a81cc842ef01d08eda676" },
+        { "label": "규격 키트 (studio-kit)", "kind": "github", "url": "https://github.com/choinkue/studio-kit" }
       ]
     }
   ]
