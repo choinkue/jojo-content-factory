@@ -3,8 +3,8 @@
     "title": "조조 컨텐츠 공장",
     "subtitle": "Jojo Content Factory — 블로그·계산기·자동화 봇·설치파일 통합 관제 포털",
     "version": "1.0.0",
-    "updatedAt": "2026-12-20T22:46:00+09:00",
-    "dataAsOf": "2026-12-20",
+    "updatedAt": "2026-12-21T00:30:00+09:00",
+    "dataAsOf": "2026-12-21",
     "author": "소라게 (@parkeunhye71)",
     "repo": "https://github.com/choinkue/jojo-content-factory",
     "pagesUrl": "https://choinkue.github.io/jojo-content-factory/",
@@ -627,6 +627,32 @@
         { "label": "노션 가이드 · 보디빌딩", "kind": "live", "url": "https://www.notion.so/436beb80746a81fea348dc178b428c6a" },
         { "label": "노션 가이드 · 축구", "kind": "live", "url": "https://www.notion.so/436beb80746a81cc842ef01d08eda676" },
         { "label": "규격 키트 (studio-kit)", "kind": "github", "url": "https://github.com/choinkue/studio-kit" }
+      ]
+    },
+    {
+      "id": "saengche-master",
+      "category": "app",
+      "status": "live",
+      "emoji": "🧭",
+      "name": "생체마스터 — 2027 생활스포츠지도사 2급 합격 로드맵",
+      "summary": "첫 취득·추가취득, 비전공·전공 스위치를 누르면 2027 생활스포츠지도사 2급 합격 로드맵이 바뀌는 모바일 웹앱. 예상 타임라인·D-Day, 7과목 필기 전략과 O/X 10문제, 공단 기준 66개 전 종목 도감, 60초 구술 랜덤 통에 크몽 전략집·쿠팡 교재 CTA 자리를 탑재했습니다.",
+      "tags": ["생체 2급", "2027 합격 로드맵", "모바일 웹앱"],
+      "updated": "2026-12-21",
+      "pipeline": [
+        { "label": "트리거", "title": "js/data.js 한 곳만 수정", "desc": "2027 시행계획·일정·수수료·종목·문제 문구와 CTA 링크 상태를 data.js에서 갱신" },
+        { "label": "처리", "title": "GitHub Pages 즉시 배포", "desc": "빌드·서버 없이 정적 HTML·CSS·JS를 그대로 서빙하고 설치 없이 여는 PWA로 동작" },
+        { "label": "결과", "title": "4탭 합격 로드맵 앱", "desc": "01 일정·로드맵 → 02 필기 전략 → 03 종목 도감 → 04 구술 통, 탭 끝마다 무료 가이드·수익화 CTA" }
+      ],
+      "howTo": [
+        "라이브 열기 → 상단 [첫 취득/추가취득] 토글과 [비전공·직장인/체육 전공·현업] 칩으로 맞춤 로드맵 전환",
+        "02 필기 전략: 7과목 난이도·추천 5과목 조합, O/X 10문제 즉시 해설 후 결과 카드에서 크몽 전략집 CTA",
+        "03 종목 도감: 공단 기준 66개 종목 실시간 검색, 보디빌딩·축구는 실전 검증 상세 모달",
+        "04 구술 통: 5문항 랜덤 뽑기 + 60초 카운트다운 + 핵심 키워드 토글",
+        "수익화 개통: js/data.js의 ebook · oralUpgrade · partner URL을 넣고 status를 \"open\"으로 바꾸면 '준비 중' 버튼이 실제 링크로 교체"
+      ],
+      "links": [
+        { "label": "라이브 열기", "kind": "live", "url": "https://choinkue.github.io/saengche-master/" },
+        { "label": "GitHub 코드", "kind": "github", "url": "https://github.com/choinkue/saengche-master" }
       ]
     }
   ]
