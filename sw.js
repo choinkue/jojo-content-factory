@@ -1,21 +1,32 @@
-/* 조조 컨텐츠 공장 — Service Worker (offline shell + network-first data) */
-var CACHE = "jojo-factory-v1";
+/* 조조 컨텐츠 공장 — Service Worker v2 (offline shell + network-first data) */
+var CACHE = "jojo-factory-v2";
 var SHELL = [
   "./",
   "./index.html",
   "./assets/styles.css",
+  "./assets/qr.js",
   "./assets/app.js",
   "./factory_data.json",
   "./manifest.webmanifest",
   "./icons/icon.svg",
   "./icons/icon-180.png",
   "./icons/icon-192.png",
-  "./icons/icon-512.png"
+  "./icons/icon-512.png",
+  "./icons/icon-maskable-512.png"
 ];
 
 self.addEventListener("install", function (event) {
   event.waitUntil(
-    caches.open(CACHE).then(function (c) { return c.addAll(SHELL); }).then(function () { return self.skipWaiting(); })
+    caches.open(CACHE).then(function (c) {
+      // HTTP 캐시를 건너뛰고 새 셸 파일을 받아 캐시 갱신
+      return Promise.all(SHELL.map(function (u) {
+        var href = new URL(u, self.location.href).href;
+        return fetch(new Request(href, { cache: "reload" })).then(function (res) {
+          if (res && res.ok) return c.put(u, res);
+          return null;
+        }).catch(function () { return null; });
+      }));
+    }).then(function () { return self.skipWaiting(); })
   );
 });
 
