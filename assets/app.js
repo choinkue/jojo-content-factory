@@ -1,6 +1,8 @@
 /* ==========================================================================
-   조조 컨텐츠 공장 (Jojo Content Factory) — app.js
-   - factory_data.json 단일 데이터 소스 렌더러
+   조조 컨텐츠 공장 (Jojo Content Factory) — app.js  v2.0
+   - factory_data.json 단일 데이터 소스 렌더러 (카테고리·팀 자동 분류)
+   - 실시간 신호등 상태 배너 · 최근 반영 타임라인
+   - 카드: 링크 복사(토스트) · 오프라인 QR 모달 · 📌 고정(localStorage)
    - 5D starfield canvas / 카드 틸트·시머 / 파이프라인 펼침 / 검색·필터
    - PWA 설치(홈 화면 추가) · Service Worker 등록
    ========================================================================== */
@@ -10,22 +12,26 @@
   var $ = function (sel, root) { return (root || document).querySelector(sel); };
   var $$ = function (sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); };
 
-  var state = { cat: "all", q: "", open: Object.create(null) };
+  var state = { cat: "all", team: "all", q: "", open: Object.create(null), pinnedOnly: false };
   var DATA = null;
   var REDUCE = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var FINE = window.matchMedia && window.matchMedia("(hover: hover) and (pointer: fine)").matches;
 
   var LINK_ICON = { live: "↗", github: "⌘", drive: "⬇", dashboard: "◈" };
   var LINK_CLASS = { live: "btn-live", dashboard: "btn-dashboard", drive: "btn-drive", github: "btn-ghost" };
+  var STATE_GLYPH = { green: "🟢", yellow: "🟡", red: "🔴" };
+  var STATE_LABEL = { green: "정상", yellow: "대기", red: "점검 필요" };
+  var PIN_KEY = "jojo-factory-pins";
+
+  var pins = loadPins();
 
   function esc(s) {
     return String(s == null ? "" : s)
       .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
       .replace(/"/g, "&quot;").replace(/'/g, "&#39;");
   }
-
   function fmtShort(iso) {
-    // 2026-12-20T16:40:00+09:00 -> "12-20 16:40"
+    // 2026-12-21T21:00:00+09:00 -> "12-21 21:00"
     var m = /^(\d{4})-(\d{2})-(\d{2})(?:T(\d{2}):(\d{2}))?/.exec(iso || "");
     if (!m) return iso || "—";
     return m[4] ? m[2] + "-" + m[3] + " " + m[4] + ":" + m[5] : m[2] + "-" + m[3];
@@ -34,10 +40,102 @@
     var m = /^(\d{4})-(\d{2})-(\d{2})/.exec(iso || "");
     return m ? m[2] + "-" + m[3] : (iso || "—");
   }
-
   function catMeta(id) {
-    for (var i = 0; i < DATA.categories.length; i++) if (DATA.categories[i].id === id) return DATA.categories[i];
+    var cs = (DATA && DATA.categories) || [];
+    for (var i = 0; i < cs.length; i++) if (cs[i].id === id) return cs[i];
     return { id: id, label: id, icon: "•" };
+  }
+  function teamList() { return (DATA && DATA.teams) || []; }
+  function effTeam(p) { return p.team || (teamList()[0] ? teamList()[0].id : "sorage"); }
+  function teamMeta(id) {
+    var ts = teamList();
+    for (var i = 0; i < ts.length; i++) if (ts[i].id === id) return ts[i];
+    return { id: id, label: id, emoji: "•", desc: "" };
+  }
+
+  /* ------------------------- PINS (localStorage) ------------------------- */
+  function loadPins() {
+    try {
+      var a = JSON.parse(localStorage.getItem(PIN_KEY) || "[]");
+      return Array.isArray(a) ? a.filter(function (x) { return typeof x === "string"; }) : [];
+    } catch (e) { return []; }
+  }
+  function isPinned(id) { return pins.indexOf(id) !== -1; }
+  function savePins() { try { localStorage.setItem(PIN_KEY, JSON.stringify(pins)); } catch (e) { /* private mode */ } }
+
+  /* ------------------------- TOAST ------------------------- */
+  var toastTimer = 0;
+  function showToast(msg, ok) {
+    var t = $("#toast");
+    if (!t) return;
+    t.textContent = msg;
+    t.hidden = false;
+    t.className = "toast show " + (ok === false ? "is-err" : "is-ok");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { t.classList.remove("show"); t.hidden = true; }, 2400);
+  }
+
+  /* ------------------------- COPY ------------------------- */
+  function legacyCopy(text) {
+    try {
+      var ta = document.createElement("textarea");
+      ta.value = text; ta.setAttribute("readonly", "");
+      ta.style.position = "fixed"; ta.style.top = "0"; ta.style.opacity = "0";
+      document.body.appendChild(ta); ta.select();
+      var ok = document.execCommand("copy");
+      document.body.removeChild(ta);
+      return ok;
+    } catch (e) { return false; }
+  }
+  function copyText(text, okMsg) {
+    if (!text) return;
+    var shown = text.length > 52 ? text.slice(0, 50) + "…" : text;
+    function done(ok) { showToast(ok ? "⧉ " + (okMsg || "복사했어요") + " · " + shown : "복사에 실패했어요. 링크를 길게 눌러 직접 복사해 주세요.", ok); }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () { done(true); }, function () { done(legacyCopy(text)); });
+    } else {
+      done(legacyCopy(text));
+    }
+  }
+
+  /* ------------------------- SIGNALS (실시간 신호등) ------------------------- */
+  function renderSignals() {
+    var box = $("#signals"), el = $("#sig-scroll");
+    if (!box || !el) return;
+    var s = DATA.signals;
+    if (!s || !s.items || !s.items.length) { box.hidden = true; return; }
+    box.hidden = false;
+    var timeEl = $("#sig-time");
+    if (timeEl) timeEl.textContent = "갱신 " + fmtShort(s.updatedAt);
+    box.setAttribute("data-note", s.note || "");
+    el.innerHTML = s.items.map(function (it) {
+      var st = STATE_GLYPH[it.state] ? it.state : "green";
+      var ext = /^https?:/i.test(it.href || "");
+      var attrs = 'class="sig-item sig-' + st + '" href="' + esc(it.href || "#grid") + '" role="listitem"';
+      if (ext) attrs += ' target="_blank" rel="noopener"';
+      if (it.jump) attrs += ' data-jump="' + esc(it.jump) + '"';
+      var detail = it.detail || "";
+      return '<a ' + attrs + ' title="' + esc(detail) + '">' +
+        '<span class="sig-top"><span class="sig-label">' + esc((it.emoji || "") + " " + (it.label || "")) + '</span>' +
+        '<span class="sig-state">' + STATE_GLYPH[st] + " " + esc(it.stateLabel || STATE_LABEL[st]) + '</span></span>' +
+        '<strong class="sig-value">' + esc(it.value || "") + '</strong>' +
+        '<span class="sig-detail">' + esc(detail) + '</span>' +
+        '</a>';
+    }).join("");
+  }
+
+  function renderChangelog() {
+    var el = $("#changelog");
+    if (!el) return;
+    var items = (DATA.changelog || []).slice(0, 5);
+    if (!items.length) { el.hidden = true; return; }
+    el.hidden = false;
+    el.innerHTML = '<span class="cl-label">최근 반영</span>' + items.map(function (c) {
+      var inner = '<span class="cl-date">' + esc(fmtDate(c.date)) + '</span><span class="cl-text">' + esc(c.text || "") + '</span>';
+      return c.id
+        ? '<a class="cl-item" href="#p=' + encodeURIComponent(c.id) + '" data-cl-id="' + esc(c.id) + '">' + inner + '</a>'
+        : '<span class="cl-item">' + inner + '</span>';
+    }).join("");
   }
 
   /* ------------------------- KPI ------------------------- */
@@ -45,7 +143,6 @@
     var ps = DATA.projects;
     var live = ps.filter(function (p) { return p.status === "live"; }).length;
     var auto = ps.filter(function (p) { return p.status === "auto"; }).length;
-    var repo = ps.filter(function (p) { return p.status === "repo"; }).length;
     var full = fmtShort(DATA.meta.updatedAt);
     var parts = full.split(" ");
     var tiles = [
@@ -65,7 +162,6 @@
         valHtml + '</p>' +
         '</div>';
     }).join("");
-    if (tiles[0].count) { /* fill note: repo count lives in result note */ }
     // count-up
     if (!REDUCE) {
       $$(".kpi-value[data-count]", el).forEach(function (node) {
@@ -84,34 +180,42 @@
         requestAnimationFrame(tick);
       });
     }
-    // header + footer meta
     var chip = $("#updated-chip");
     if (chip) chip.textContent = "🕒 " + fmtShort(DATA.meta.updatedAt);
     var fd = $("#foot-date"); if (fd) fd.textContent = DATA.meta.dataAsOf || "";
   }
 
-  /* ------------------------- TABS ------------------------- */
+  /* ------------------------- TABS / TEAMS ------------------------- */
   function renderTabs() {
     var tabs = $("#tabs");
+    if (!tabs) return;
     tabs.innerHTML = DATA.categories.map(function (c) {
       var n = c.id === "all" ? DATA.projects.length : DATA.projects.filter(function (p) { return p.category === c.id; }).length;
       return '<button class="tab-btn" role="tab" type="button" data-cat="' + esc(c.id) + '" aria-selected="' + (state.cat === c.id) + '">' +
         '<span aria-hidden="true">' + esc(c.icon) + '</span>' + esc(c.label) +
         '<span class="tab-count">' + n + '</span></button>';
     }).join("");
-    tabs.addEventListener("click", function (e) {
-      var b = e.target.closest(".tab-btn");
-      if (!b) return;
-      state.cat = b.getAttribute("data-cat");
-      $$(".tab-btn", tabs).forEach(function (x) { x.setAttribute("aria-selected", x === b ? "true" : "false"); });
-      renderGrid();
-      if (FINE) b.blur();
-    });
   }
   function setCat(cat) {
     state.cat = cat;
     $$(".tab-btn").forEach(function (b) { b.setAttribute("aria-selected", b.getAttribute("data-cat") === cat ? "true" : "false"); });
     renderGrid();
+  }
+  function renderTeams() {
+    var el = $("#teams");
+    if (!el) return;
+    var html = '';
+    var pinnedCount = DATA.projects.filter(function (p) { return isPinned(p.id); }).length;
+    html += '<button class="team-btn" type="button" data-team="all" aria-pressed="' + (state.team === "all") + '">' +
+      '<span aria-hidden="true">👥</span>전체 팀<span class="team-count">' + DATA.projects.length + '</span></button>';
+    teamList().forEach(function (t) {
+      var n = DATA.projects.filter(function (p) { return effTeam(p) === t.id; }).length;
+      html += '<button class="team-btn" type="button" data-team="' + esc(t.id) + '" aria-pressed="' + (state.team === t.id) + '" title="' + esc(t.desc || "") + '">' +
+        esc(t.emoji + " " + t.label) + '<span class="team-count">' + n + '</span></button>';
+    });
+    html += '<button class="team-btn pin-filter" type="button" data-pin-filter="1" aria-pressed="' + (state.pinnedOnly ? "true" : "false") + '">' +
+      '📌 고정만<span class="team-count">' + pinnedCount + '</span></button>';
+    el.innerHTML = html;
   }
 
   /* ------------------------- FILTER ------------------------- */
@@ -119,6 +223,7 @@
     if (!q) return true;
     var hay = [
       p.name, p.summary, (p.tags || []).join(" "), catMeta(p.category).label,
+      teamMeta(effTeam(p)).label + " " + teamMeta(effTeam(p)).emoji,
       (DATA.statuses[p.status] || {}).label || "", (p.howTo || []).join(" "),
       (p.pipeline || []).map(function (s) { return s.label + " " + s.title + " " + s.desc; }).join(" "),
       (p.links || []).map(function (l) { return l.label; }).join(" ")
@@ -126,16 +231,22 @@
     return q.toLowerCase().split(/\s+/).every(function (w) { return !w || hay.indexOf(w) !== -1; });
   }
   function filtered() {
-    return DATA.projects.filter(function (p) {
-      return (state.cat === "all" || p.category === state.cat) && matches(p, state.q.trim());
+    var q = state.q.trim();
+    var list = DATA.projects.filter(function (p) {
+      if (state.team !== "all" && effTeam(p) !== state.team) return false;
+      if (state.pinnedOnly && !isPinned(p.id)) return false;
+      return (state.cat === "all" || p.category === state.cat) && matches(p, q);
     });
+    if (!q) {
+      list = list.slice().sort(function (a, b) { return (isPinned(b.id) ? 1 : 0) - (isPinned(a.id) ? 1 : 0); });
+    }
+    return list;
   }
 
   /* ------------------------- CARD ------------------------- */
-  function linkBtn(l, small) {
+  function linkBtn(l) {
     var cls = LINK_CLASS[l.kind] || "btn-ghost";
     var ico = LINK_ICON[l.kind] || "↗";
-    var ext = l.kind === "github" ? " GitHub" : "";
     return '<a class="btn ' + cls + '" href="' + esc(l.url) + '" target="_blank" rel="noopener" data-link="' + esc(l.kind) + '">' +
       '<span aria-hidden="true">' + ico + '</span>' + esc(l.label) + '</a>';
   }
@@ -143,6 +254,7 @@
   function cardHtml(p, idx) {
     var st = DATA.statuses[p.status] || { emoji: "•", label: p.status, tone: "repo" };
     var cat = catMeta(p.category);
+    var tm = teamMeta(effTeam(p));
     var links = p.links || [];
     var primary = links[0];
     var github = links.filter(function (l) { return l.kind === "github"; })[0];
@@ -150,6 +262,8 @@
     if (primary) face.push(primary);
     if (github && github !== primary) face.push(github);
     var isOpen = !!state.open[p.id];
+    var pinned = isPinned(p.id);
+    var pUrl = primary ? primary.url : "";
 
     var pipeline = (p.pipeline || []).map(function (s, i, arr) {
       return '<div class="pipe-step" style="--s:' + i + '">' +
@@ -161,13 +275,15 @@
     var howto = (p.howTo || []).map(function (h) { return '<li>' + esc(h) + '</li>'; }).join("");
     var allLinks = links.map(function (l) { return linkBtn(l); }).join("");
 
-    return '<article class="card' + (isOpen ? " is-open" : "") + '" id="card-' + esc(p.id) + '" data-id="' + esc(p.id) + '" data-status="' + esc(p.status) + '" data-cat="' + esc(p.category) + '" style="--i:' + idx + '">' +
+    return '<article class="card' + (isOpen ? " is-open" : "") + (pinned ? " is-pinned" : "") + '" id="card-' + esc(p.id) + '" data-id="' + esc(p.id) + '" data-status="' + esc(p.status) + '" data-cat="' + esc(p.category) + '" data-team="' + esc(effTeam(p)) + '" style="--i:' + idx + '">' +
       '<div class="card-shine" aria-hidden="true"></div>' +
       '<button class="card-head" type="button" aria-expanded="' + isOpen + '" aria-controls="detail-' + esc(p.id) + '" data-action="toggle">' +
         '<div class="card-top">' +
           '<span class="card-emoji" aria-hidden="true">' + esc(p.emoji || cat.icon) + '</span>' +
           '<span class="status-pill tone-' + esc(st.tone) + '">' + esc(st.emoji + " " + st.label) + '</span>' +
+          '<span class="team-badge team-' + esc(effTeam(p)) + '" title="담당: ' + esc(tm.label + " — " + (tm.desc || "")) + '">' + esc(tm.emoji + " " + tm.label) + '</span>' +
           '<span class="card-upd" title="마지막 업데이트 ' + esc(p.updated || "") + '">' + esc(fmtDate(p.updated)) + '</span>' +
+          '<span class="pin-btn' + (pinned ? " is-on" : "") + '" role="button" tabindex="0" data-action="pin" aria-pressed="' + pinned + '" aria-label="' + (pinned ? "고정 해제" : "카드 고정") + '" title="' + (pinned ? "📌 고정 해제" : "📌 고정(맨 앞에 배치)") + '">📌</span>' +
         '</div>' +
         '<h3 class="card-name">' + esc(p.name) + '</h3>' +
         '<p class="card-summary">' + esc(p.summary) + '</p>' +
@@ -175,6 +291,8 @@
       '</button>' +
       '<div class="card-cta">' +
         face.map(function (l) { return linkBtn(l); }).join("") +
+        '<button class="icon-btn copy-btn" type="button" data-action="copy" data-url="' + esc(pUrl) + '" aria-label="링크 복사" title="링크 복사"><span aria-hidden="true">⧉</span><span class="ib-lbl">복사</span></button>' +
+        '<button class="icon-btn qr-btn" type="button" data-action="qr" data-url="' + esc(pUrl) + '" data-title="' + esc(p.name) + '" aria-label="QR 코드 보기" title="QR 코드 보기"><span aria-hidden="true">▦</span><span class="ib-lbl">QR</span></button>' +
         '<button class="expand-btn" type="button" aria-expanded="' + isOpen + '" aria-controls="detail-' + esc(p.id) + '" data-action="toggle"><span class="lbl">' + (isOpen ? "접기" : "파이프라인") + '</span><span class="arrow" aria-hidden="true">▾</span></button>' +
       '</div>' +
       '<div class="detail-wrap" id="detail-' + esc(p.id) + '">' +
@@ -197,8 +315,10 @@
   }
 
   function renderGrid() {
+    if (!DATA) return;
     var list = filtered();
     var grid = $("#grid");
+    if (!grid) return;
     grid.innerHTML = list.map(cardHtml).join("");
     var empty = $("#empty");
     if (empty) empty.hidden = list.length !== 0;
@@ -206,14 +326,18 @@
     var q = state.q.trim();
     var note = $("#result-note");
     var catLabel = state.cat === "all" ? "전체" : catMeta(state.cat).label;
+    var bits = [];
+    if (state.team !== "all") bits.push(teamMeta(state.team).emoji + " " + teamMeta(state.team).label + " 팀");
+    if (state.pinnedOnly) bits.push("📌 고정");
+    var scoped = bits.length ? " · " + bits.join(" · ") : "";
     if (note) {
       if (q) {
-        note.innerHTML = '<strong>' + esc(q) + '</strong> 검색 결과 <strong>' + list.length + '</strong>개 · ' + esc(catLabel);
+        note.innerHTML = '<strong>' + esc(q) + '</strong> 검색 결과 <strong>' + list.length + '</strong>개 · ' + esc(catLabel + scoped);
       } else {
         var liveN = list.filter(function (p) { return p.status === "live"; }).length;
         var autoN = list.filter(function (p) { return p.status === "auto"; }).length;
         var repoN = list.filter(function (p) { return p.status === "repo"; }).length;
-        note.innerHTML = esc(catLabel) + ' <strong>' + list.length + '</strong>개 자산 · 🟢 라이브 ' + liveN + ' · ⚙️ 자동화 ' + autoN + ' · 📦 저장소 ' + repoN;
+        note.innerHTML = esc(catLabel + scoped) + ' <strong>' + list.length + '</strong>개 자산 · 🟢 라이브 ' + liveN + ' · ⚙️ 자동화 ' + autoN + ' · 📦 저장소 ' + repoN;
       }
     }
     var opened = list.filter(function (p) { return state.open[p.id]; }).length;
@@ -223,9 +347,8 @@
     $$(".card", grid).forEach(function (card) { bindCard(card); });
   }
 
-  function toggleCard(card, forceOpen) {
+  function setOpen(card, open) {
     var id = card.getAttribute("data-id");
-    var open = typeof forceOpen === "boolean" ? forceOpen : !state.open[id];
     if (open) state.open[id] = true; else delete state.open[id];
     card.classList.toggle("is-open", open);
     card.style.setProperty("--rx", "0deg");
@@ -234,10 +357,13 @@
     var lbl = $(".expand-btn .lbl", card);
     if (lbl) lbl.textContent = open ? "접기" : "파이프라인";
     var ca = $("#collapse-all");
-    if (ca) {
-      var any = Object.keys(state.open).length > 0;
-      ca.hidden = !any;
-    }
+    if (ca) ca.hidden = Object.keys(state.open).length === 0;
+  }
+
+  function toggleCard(card) {
+    var id = card.getAttribute("data-id");
+    var open = !state.open[id];
+    setOpen(card, open);
     if (open && window.innerWidth <= 640) {
       setTimeout(function () { card.scrollIntoView({ behavior: REDUCE ? "auto" : "smooth", block: "start" }); }, 120);
     }
@@ -247,13 +373,29 @@
     } catch (e) { /* noop */ }
   }
 
-  function bindCard(card) {
-    card.addEventListener("click", function (e) {
-      if (e.target.closest("a")) return; // links navigate
-      var t = e.target.closest('[data-action="toggle"]');
-      if (t) { toggleCard(card); }
-    });
+  function focusCard(id) {
+    if (!DATA || !DATA.projects.some(function (p) { return p.id === id; })) return;
+    state.cat = "all"; state.team = "all"; state.pinnedOnly = false; state.q = "";
+    var input = $("#search"); if (input) input.value = "";
+    var clear = $("#search-clear"); if (clear) clear.hidden = true;
+    renderTabs(); renderTeams(); renderGrid();
+    var card = document.getElementById("card-" + id);
+    if (!card) return;
+    setOpen(card, true);
+    try { history.replaceState(null, "", location.pathname + location.search + "#p=" + encodeURIComponent(id)); } catch (e) { /* noop */ }
+    setTimeout(function () { card.scrollIntoView({ behavior: REDUCE ? "auto" : "smooth", block: "start" }); }, 80);
+  }
 
+  function togglePin(id) {
+    var i = pins.indexOf(id);
+    if (i === -1) { pins.push(id); showToast("📌 고정했어요 · 고정 카드는 맨 앞에 배치됩니다", true); }
+    else { pins.splice(i, 1); showToast("📌 고정을 풀었어요", true); }
+    savePins();
+    renderTeams();
+    renderGrid();
+  }
+
+  function bindCard(card) {
     if (!FINE) {
       // touch: shimmer follows tap point
       card.addEventListener("pointerdown", function (e) {
@@ -270,7 +412,6 @@
       });
       return;
     }
-
     // desktop: 3D tilt + shine
     var raf = 0, tx = 0, ty = 0;
     card.addEventListener("pointermove", function (e) {
@@ -278,8 +419,8 @@
       var r = card.getBoundingClientRect();
       var px = (e.clientX - r.left) / r.width;
       var py = (e.clientY - r.top) / r.height;
-      tx = (py - 0.5) * -7; // rotateX
-      ty = (px - 0.5) * 9;  // rotateY
+      tx = (py - 0.5) * -7;
+      ty = (px - 0.5) * 9;
       card.style.setProperty("--mx", (px * 100).toFixed(1) + "%");
       card.style.setProperty("--my", (py * 100).toFixed(1) + "%");
       if (!raf) {
@@ -298,6 +439,51 @@
     });
   }
 
+  /* ------------------------- QR MODAL ------------------------- */
+  var lastFocus = null;
+  function openQr(url, title) {
+    if (!url) return;
+    var backdrop = $("#qr-backdrop");
+    if (!backdrop) return;
+    var stage = $("#qr-stage");
+    try {
+      stage.innerHTML = (window.JOJO_QR && window.JOJO_QR.svg) ? window.JOJO_QR.svg(url, { px: 260, border: 4 }) : "";
+    } catch (e) {
+      stage.textContent = "QR을 만들지 못했어요: " + e.message;
+    }
+    var tt = $("#qr-title");
+    if (tt) tt.textContent = title ? title + " · QR 코드" : "QR 코드로 폰에서 바로 열기";
+    var u = $("#qr-url"); if (u) u.textContent = url;
+    var open = $("#qr-open"); if (open) open.href = url;
+    var cp = $("#qr-copy"); if (cp) cp.setAttribute("data-url", url);
+    lastFocus = document.activeElement;
+    backdrop.hidden = false;
+    document.body.classList.add("modal-open");
+    setTimeout(function () { var c = $("#qr-close"); if (c) c.focus(); }, 30);
+  }
+  function closeQr() {
+    var backdrop = $("#qr-backdrop");
+    if (!backdrop || backdrop.hidden) return;
+    backdrop.hidden = true;
+    document.body.classList.remove("modal-open");
+    if (lastFocus && lastFocus.focus) { try { lastFocus.focus(); } catch (e) { /* noop */ } }
+  }
+  function openPortalQr() {
+    var url = (DATA && DATA.meta && DATA.meta.pagesUrl) ? DATA.meta.pagesUrl : (location.origin + location.pathname);
+    openQr(url, "조조 컨텐츠 공장 포털");
+  }
+
+  /* ------------------------- REFRESH ------------------------- */
+  function refreshData(btn) {
+    var old = btn ? btn.textContent : "";
+    if (btn) { btn.disabled = true; btn.textContent = "↻ 갱신 중…"; }
+    fetch("factory_data.json", { cache: "no-store" })
+      .then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
+      .then(function (d) { DATA = d; renderAll(); showToast("↻ 최신 데이터로 갱신했어요 · " + fmtShort(d.meta.updatedAt), true); })
+      .catch(function (err) { showToast("새로고침 실패: " + err.message + " — 마지막으로 불러온 데이터를 유지합니다", false); })
+      .then(function () { if (btn) { btn.disabled = false; btn.textContent = old || "↻ 새로고침"; } });
+  }
+
   /* ------------------------- 5D STARFIELD CANVAS ------------------------- */
   function initSpace() {
     var canvas = $("#space");
@@ -314,16 +500,12 @@
       if (REDUCE) n = 40;
       stars = [];
       for (var i = 0; i < n; i++) {
-        var z = Math.pow(Math.random(), 1.4) * 0.92 + 0.08; // 0.08 near .. 1 far
+        var z = Math.pow(Math.random(), 1.4) * 0.92 + 0.08;
         stars.push({
-          x: (Math.random() * 2 - 1),
-          y: (Math.random() * 2 - 1),
-          z: z,
-          r: (1 - z) * 1.9 + 0.35,
-          a: (1 - z) * 0.75 + 0.12,
+          x: (Math.random() * 2 - 1), y: (Math.random() * 2 - 1), z: z,
+          r: (1 - z) * 1.9 + 0.35, a: (1 - z) * 0.75 + 0.12,
           c: colors[(Math.random() * colors.length) | 0],
-          ph: Math.random() * Math.PI * 2,
-          sp: 0.4 + Math.random() * 1.2
+          ph: Math.random() * Math.PI * 2, sp: 0.4 + Math.random() * 1.2
         });
       }
       orbs = [];
@@ -332,9 +514,7 @@
         orbs.push({
           x: Math.random(), y: Math.random(),
           vx: (Math.random() - 0.5) * 0.00022, vy: -(0.00012 + Math.random() * 0.00022),
-          size: 60 + Math.random() * 110,
-          c: oc[j % oc.length],
-          a: 0.05 + Math.random() * 0.07
+          size: 60 + Math.random() * 110, c: oc[j % oc.length], a: 0.05 + Math.random() * 0.07
         });
       }
     }
@@ -357,7 +537,6 @@
       var rot = t * 0.00006;
       var cos = Math.cos(rot), sin = Math.sin(rot);
 
-      // soft energy orbs drifting
       for (var o = 0; o < orbs.length; o++) {
         var ob = orbs[o];
         if (dt) {
@@ -373,7 +552,6 @@
         ctx.beginPath(); ctx.arc(ox, oy, ob.size, 0, Math.PI * 2); ctx.fill();
       }
 
-      // 3D star sphere
       for (var i = 0; i < stars.length; i++) {
         var s = stars[i];
         var rx = s.x * cos - s.y * sin;
@@ -438,9 +616,11 @@
   }
   function initPWA() {
     if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost" || location.hostname === "127.0.0.1")) {
-      window.addEventListener("load", function () {
-        navigator.serviceWorker.register("sw.js").catch(function () { /* offline shell is optional */ });
-      });
+      var doReg = function () {
+        navigator.serviceWorker.register("sw.js", { updateViaCache: "none" }).catch(function () { /* offline shell is optional */ });
+      };
+      if (document.readyState === "complete") doReg();
+      else window.addEventListener("load", doReg);
     }
     var btn = $("#install-btn");
     var tip = $("#tip-backdrop");
@@ -471,74 +651,163 @@
       tip.addEventListener("click", function (e) { if (e.target === tip) closeTip(); });
       var c = $("#tip-close"); if (c) c.addEventListener("click", closeTip);
       var ok = $("#tip-ok"); if (ok) ok.addEventListener("click", closeTip);
-      document.addEventListener("keydown", function (e) { if (e.key === "Escape") closeTip(); });
     }
   }
 
+  /* ------------------------- STATIC EVENTS (1회만) ------------------------- */
+  var bound = false;
+  function bindStatic() {
+    if (bound) return;
+    bound = true;
+
+    var tabs = $("#tabs");
+    if (tabs) tabs.addEventListener("click", function (e) {
+      var b = e.target.closest(".tab-btn");
+      if (!b) return;
+      setCat(b.getAttribute("data-cat"));
+      if (FINE) b.blur();
+    });
+
+    var teams = $("#teams");
+    if (teams) teams.addEventListener("click", function (e) {
+      var b = e.target.closest(".team-btn");
+      if (!b) return;
+      if (b.hasAttribute("data-pin-filter")) {
+        state.pinnedOnly = !state.pinnedOnly;
+      } else {
+        state.team = b.getAttribute("data-team") || "all";
+      }
+      renderTeams();
+      renderGrid();
+      if (FINE) b.blur();
+    });
+
+    var grid = $("#grid");
+    if (grid) grid.addEventListener("click", function (e) {
+      if (e.target.closest("a")) return; // 링크 이동
+      var act = e.target.closest("[data-action]");
+      if (!act) return;
+      var card = act.closest(".card");
+      var id = card && card.getAttribute("data-id");
+      var action = act.getAttribute("data-action");
+      if (action === "toggle") { if (card) toggleCard(card); }
+      else if (action === "copy") copyText(act.getAttribute("data-url"), "링크를 복사했어요");
+      else if (action === "qr") openQr(act.getAttribute("data-url"), act.getAttribute("data-title"));
+      else if (action === "pin") { if (id) togglePin(id); }
+    });
+    if (grid) grid.addEventListener("keydown", function (e) {
+      if (e.key !== "Enter" && e.key !== " ") return;
+      var act = e.target.closest('[data-action="pin"]');
+      if (act) { e.preventDefault(); var c = act.closest(".card"); if (c) togglePin(c.getAttribute("data-id")); }
+    });
+
+    var sig = $("#sig-scroll");
+    if (sig) sig.addEventListener("click", function (e) {
+      var j = e.target.closest("[data-jump]");
+      if (!j) return;
+      e.preventDefault();
+      setCat(j.getAttribute("data-jump"));
+      var g = $("#grid");
+      if (g) g.scrollIntoView({ behavior: REDUCE ? "auto" : "smooth", block: "start" });
+    });
+
+    var cl = $("#changelog");
+    if (cl) cl.addEventListener("click", function (e) {
+      var item = e.target.closest("[data-cl-id]");
+      if (!item) return;
+      e.preventDefault();
+      focusCard(item.getAttribute("data-cl-id"));
+    });
+
+    var input = $("#search");
+    var clear = $("#search-clear");
+    if (input) {
+      input.addEventListener("input", function () {
+        state.q = input.value;
+        if (clear) clear.hidden = !input.value;
+        renderGrid();
+      });
+      if (clear) clear.addEventListener("click", function () { input.value = ""; state.q = ""; clear.hidden = true; renderGrid(); input.focus(); });
+      document.addEventListener("keydown", function (e) {
+        if (e.key === "/" && document.activeElement !== input && !/input|textarea/i.test((document.activeElement || {}).tagName || "")) {
+          e.preventDefault(); input.focus();
+        }
+      });
+    }
+
+    var ca = $("#collapse-all");
+    if (ca) {
+      ca.addEventListener("click", function () {
+        state.open = Object.create(null);
+        try { history.replaceState(null, "", location.pathname + location.search); } catch (e) { /* noop */ }
+        renderGrid();
+      });
+    }
+
+    // hero quick category jumps
+    $$("[data-jump]").forEach(function (a) {
+      if (a.closest("#sig-scroll")) return;
+      a.addEventListener("click", function (e) {
+        e.preventDefault();
+        setCat(a.getAttribute("data-jump"));
+        var g = $("#grid");
+        if (g) g.scrollIntoView({ behavior: REDUCE ? "auto" : "smooth", block: "start" });
+      });
+    });
+
+    // 신호등 새로고침 · QR
+    var refresh = $("#sig-refresh");
+    if (refresh) refresh.addEventListener("click", function () { refreshData(refresh); });
+    var sigQr = $("#sig-qr"); if (sigQr) sigQr.addEventListener("click", openPortalQr);
+    var topQr = $("#qr-top-btn"); if (topQr) topQr.addEventListener("click", openPortalQr);
+
+    // QR 모달
+    var backdrop = $("#qr-backdrop");
+    if (backdrop) {
+      backdrop.addEventListener("click", function (e) { if (e.target === backdrop) closeQr(); });
+      var qc = $("#qr-close"); if (qc) qc.addEventListener("click", closeQr);
+      var qcp = $("#qr-copy"); if (qcp) qcp.addEventListener("click", function () { copyText(qcp.getAttribute("data-url"), "링크를 복사했어요"); });
+    }
+    // 팁 시트 닫기 + Esc
+    var tip = $("#tip-backdrop");
+    if (tip) tip.addEventListener("click", function (e) { if (e.target === tip) tip.hidden = true; });
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape") {
+        closeQr();
+        if (tip) tip.hidden = true;
+      }
+    });
+  }
+
   /* ------------------------- BOOT ------------------------- */
-  function boot(data) {
-    DATA = data;
+  function renderAll() {
+    renderSignals();
+    renderChangelog();
     renderKpi();
     renderTabs();
+    renderTeams();
     renderGrid();
+  }
 
+  function openFromHash() {
+    var m = /[#&]p=([^&]+)/.exec(location.hash || "");
+    if (!m) return;
+    focusCard(decodeURIComponent(m[1]));
+  }
+
+  function boot(data) {
+    DATA = data;
+    renderAll();
     var repo = DATA.meta.repo;
     var rl = $("#repo-link"), fr = $("#foot-repo");
     if (rl) { rl.href = repo; rl.textContent = "GitHub ↗"; }
     if (fr) fr.href = repo;
-
-    var input = $("#search");
-    var clear = $("#search-clear");
-    function onSearch() {
-      state.q = input.value;
-      if (clear) clear.hidden = !input.value;
-      renderGrid();
+    if (!bound) {
+      bindStatic();
+      openFromHash();
+      window.addEventListener("hashchange", openFromHash);
+      initPWA();
     }
-    input.addEventListener("input", onSearch);
-    if (clear) clear.addEventListener("click", function () { input.value = ""; onSearch(); input.focus(); });
-    document.addEventListener("keydown", function (e) {
-      if (e.key === "/" && document.activeElement !== input && !/input|textarea/i.test((document.activeElement || {}).tagName || "")) {
-        e.preventDefault(); input.focus();
-      }
-    });
-
-    var ca = $("#collapse-all");
-    if (ca) ca.addEventListener("click", function () {
-      state.open = Object.create(null);
-      try { history.replaceState(null, "", location.pathname + location.search); } catch (e) { /* noop */ }
-      renderGrid();
-    });
-
-    // hero quick category jumps
-    $$("[data-jump]").forEach(function (a) {
-      a.addEventListener("click", function (e) {
-        e.preventDefault();
-        var c = a.getAttribute("data-jump");
-        setCat(c);
-        var grid = $("#grid");
-        if (grid) grid.scrollIntoView({ behavior: REDUCE ? "auto" : "smooth", block: "start" });
-      });
-    });
-
-    // deep link #p=<id>
-    function openFromHash() {
-      var m = /[#&]p=([^&]+)/.exec(location.hash || "");
-      if (!m) return;
-      var id = decodeURIComponent(m[1]);
-      var card = document.getElementById("card-" + id);
-      if (!card) return;
-      // make sure visible
-      if (state.cat !== "all" && card.getAttribute("data-cat") !== state.cat) setCat("all");
-      state.open[id] = true;
-      card.classList.add("is-open");
-      $$('[aria-expanded]', card).forEach(function (b) { b.setAttribute("aria-expanded", "true"); });
-      var lbl = $(".expand-btn .lbl", card); if (lbl) lbl.textContent = "접기";
-      setTimeout(function () { card.scrollIntoView({ behavior: "auto", block: "start" }); }, 60);
-    }
-    openFromHash();
-    window.addEventListener("hashchange", openFromHash);
-
-    initPWA();
   }
 
   initSpace();

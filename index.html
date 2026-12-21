@@ -55,6 +55,7 @@
     </div>
     <div class="top-meta">
       <span class="chip" id="updated-chip">업데이트 —</span>
+      <button class="chip chip-qr" id="qr-top-btn" type="button" aria-label="포털 QR 코드 보기" title="포털 QR 코드 보기">▦ QR</button>
       <a class="chip chip-link" id="repo-link" href="#" target="_blank" rel="noopener">GitHub ↗</a>
       <button class="chip chip-install" id="install-btn" type="button" hidden>📲 홈 화면 추가</button>
     </div>
@@ -188,6 +189,26 @@
       <div class="energy-stream" aria-hidden="true"><span></span><span></span><span></span></div>
     </section>
 
+    <!-- 실시간 신호등 상태 배너 (히어로 바로 아래) -->
+    <section class="signals glass" id="signals" aria-label="실시간 상태 신호등">
+      <div class="sig-head">
+        <div class="sig-title-wrap">
+          <p class="sig-title">🚦 <strong>실시간 신호등</strong><span class="sig-time" id="sig-time">갱신 —</span></p>
+          <p class="sig-legend" aria-label="상태 표기">
+            <span class="sig-key sig-green"><i aria-hidden="true"></i>🟢 정상</span>
+            <span class="sig-key sig-yellow"><i aria-hidden="true"></i>🟡 대기</span>
+            <span class="sig-key sig-red"><i aria-hidden="true"></i>🔴 점검 필요</span>
+          </p>
+        </div>
+        <div class="sig-tools">
+          <button class="sig-btn" id="sig-refresh" type="button" aria-label="최신 데이터로 새로고침" title="최신 데이터로 새로고침">↻ 새로고침</button>
+          <button class="sig-btn" id="sig-qr" type="button" aria-label="이 포털 QR 코드 보기" title="이 포털 QR 코드 보기">▦ 포털 QR</button>
+        </div>
+      </div>
+      <div class="sig-scroll" id="sig-scroll" role="list" aria-live="polite"></div>
+      <div class="changelog" id="changelog" aria-label="최근 반영 내역"></div>
+    </section>
+
     <!-- KPI -->
     <section class="kpi" id="kpi" aria-label="공장 요약 지표"></section>
 
@@ -199,6 +220,7 @@
         <button class="search-clear" id="search-clear" type="button" aria-label="검색어 지우기" hidden>×</button>
       </div>
       <div class="tabs" id="tabs" role="tablist" aria-label="카테고리"></div>
+      <div class="teams" id="teams" role="group" aria-label="팀 필터"></div>
     </section>
 
     <div class="result-bar">
@@ -240,6 +262,27 @@
     </div>
   </div>
 
+  <!-- QR 코드 모달 (오프라인 SVG · 외부 API 0) -->
+  <div class="qr-backdrop" id="qr-backdrop" hidden>
+    <div class="qr-modal glass" role="dialog" aria-modal="true" aria-labelledby="qr-title" aria-describedby="qr-url">
+      <button class="tip-close" id="qr-close" type="button" aria-label="닫기">×</button>
+      <p class="eyebrow">QR SHARE · OFFLINE SVG</p>
+      <h3 id="qr-title">QR 코드로 폰에서 바로 열기</h3>
+      <div class="qr-stage" id="qr-stage"></div>
+      <p class="qr-url" id="qr-url"></p>
+      <div class="qr-actions">
+        <button class="qr-copy" id="qr-copy" type="button">⧉ 링크 복사</button>
+        <a class="qr-open" id="qr-open" href="#" target="_blank" rel="noopener">바로 열기 ↗</a>
+      </div>
+      <p class="qr-note">외부 API 없이 브라우저 안에서 만든 오프라인 QR입니다. 카메라로 찍으면 바로 열립니다.</p>
+    </div>
+  </div>
+
+  <div class="toast-wrap" aria-live="polite" aria-atomic="true">
+    <div class="toast" id="toast" role="status" hidden></div>
+  </div>
+
+  <script src="assets/qr.js"></script>
   <script src="assets/app.js"></script>
 </body>
 </html>
