@@ -2,9 +2,9 @@
   "meta": {
     "title": "조조 컨텐츠 공장",
     "subtitle": "Jojo Content Factory — 블로그·계산기·자동화 봇·설치파일 통합 관제 포털",
-    "version": "2.0.0",
-    "updatedAt": "2026-12-22T00:04:34+09:00",
-    "dataAsOf": "2026-12-21",
+    "version": "2.1.0",
+    "updatedAt": "2026-12-22T17:15:49+09:00",
+    "dataAsOf": "2026-12-22",
     "author": "소라게 (@parkeunhye71)",
     "repo": "https://github.com/choinkue/jojo-content-factory",
     "pagesUrl": "https://choinkue.github.io/jojo-content-factory/",
@@ -91,11 +91,11 @@
     "asOf": "2026-12-21",
     "source": "12-21 21:00 일간 보고(work/report_1221_data.md) · GSC 실적 7일 12/13~19 · 28일 11/22~19 · 색인 12/18 갱신 · AdSenseReady 12-20 비로그인 전수 재스캔",
     "assets": {
-      "total": 33,
-      "live": 23,
+      "total": 34,
+      "live": 24,
       "auto": 7,
       "repo": 3,
-      "linksCheckedAt": "2026-12-21"
+      "linksCheckedAt": "2026-12-22"
     },
     "blogs": {
       "health-liver": {
@@ -182,6 +182,9 @@
     }
   },
   "changelog": [
+    { "date": "2026-12-22", "text": "공모전 자동 스튜디오 v3 — 8단계·90점 4대 다중 검수·AI티/메타 정리·Cloudflare 원격 접속", "id": "contest-studio-v3" },
+    { "date": "2026-12-22", "text": "건강보험 본인부담상한제 환급 간이 조회 위젯 등재 (4060 3입력)", "id": "nhis-refund-widget" },
+    { "date": "2026-12-22", "text": "계산기 허브 7종 확대 — 2027 요율·기초연금·전세대출 계산기 2종 추가", "id": "calculator-hub" },
     { "date": "2026-12-21", "text": "블로그 임베드 위젯 6종 4060 초심플 개편 완료", "id": "tax-saver-widget" },
     { "date": "2026-12-21", "text": "⚡ 투탐 오전 실시간 이슈 레이더 신설 (매일 09:30)", "id": "invest-issue-radar" },
     { "date": "2026-12-21", "text": "인스타그램 @spo.master (생체 2급 전용) 등재", "id": "instagram-spo-master" },
@@ -282,15 +285,15 @@
       "team": "sorage",
       "emoji": "🧮",
       "name": "계산기 허브",
-      "summary": "4060 맞춤 투자·세금 계산기 5종(연금저축·ISA 절세, 해외주식 양도세, 금현물·금ETF, 연봉 실수령액·퇴직금, 대출 이자)을 한곳에 모은 정적 웹앱. 허브와 자체 위젯 2종은 같은 오리진이라 iframe 높이가 자동으로 맞춰집니다.",
-      "tags": ["계산기", "허브", "GitHub Actions"],
-      "updated": "2026-12-20",
+      "summary": "4060 맞춤 투자·세금 계산기 7종(연금저축·ISA 절세, 해외주식 양도세, 금현물·금ETF, 연봉 실수령액·퇴직금, 대출 이자, 기초연금 확인기, 전세대출 보증비율 70%). 2027년 요율(국민연금 10%·근로자 5%, 장기요양 0.9994%)까지 반영한 정적 웹앱입니다.",
+      "tags": ["계산기", "허브", "GitHub Actions", "2027 요율", "4060"],
+      "updated": "2026-12-22",
       "pipeline": [
-        { "label": "트리거", "title": "data/calculators.json 수정 후 push", "desc": "계산기 5종의 단일 데이터 소스" },
+        { "label": "트리거", "title": "data/calculators.json 수정 후 push", "desc": "계산기 7종의 단일 데이터 소스" },
         { "label": "처리", "title": "GitHub Actions: npm test", "desc": "정적 SEO·링크 검증 + Playwright E2E 통과 시 Pages 배포" },
-        { "label": "결과", "title": "허브 + 5개 독립 페이지", "desc": "robots·llms.txt·sitemap·JSON-LD 자동 생성, 자체 위젯 2종(연봉·대출) 자동 높이 맞춤·외부 위젯 3종 iframe" }
+        { "label": "결과", "title": "허브 + 7개 독립 페이지", "desc": "robots·llms.txt·sitemap·JSON-LD 자동 생성 · 12-22 기초연금·전세대출 신규 2종과 연봉 실수령액 2027 요율 반영, 자체 위젯 4종 자동 높이 맞춤·외부 위젯 3종 iframe" }
       ],
-      "howTo": ["라이브 열기 → 홈 카드·스위처·해시(#gold-tax 등)로 계산기 이동", "새 계산기 추가: data/calculators.json에 항목 추가 → npm run build", "라이브 링크 일괄 점검: npm run check:live"],
+      "howTo": ["라이브 열기 → 홈 카드·스위처·해시(#gold-tax 등)로 계산기 이동", "신규 2종: #basic-pension 기초연금 예상 수령액 간편 확인기 · #jeonse-loan 전세대출 보증비율 70% 한도 간편 계산기", "연봉 실수령액: 국민연금 10%(근로자 5%)·장기요양 0.9994% 등 2027 요율 반영(고용보험 0.9% 현행 유지)", "새 계산기 추가: data/calculators.json에 항목 추가 → npm run build · 라이브 점검: npm run check:live"],
       "links": [
         { "label": "라이브 열기", "kind": "live", "url": "https://choinkue.github.io/calculator-hub/" },
         { "label": "GitHub 코드", "kind": "github", "url": "https://github.com/choinkue/calculator-hub" }
@@ -423,6 +426,27 @@
       ]
     },
     {
+      "id": "nhis-refund-widget",
+      "category": "widget",
+      "status": "live",
+      "team": "sorage",
+      "emoji": "🏥",
+      "name": "건강보험 본인부담상한제 환급 간이 조회",
+      "summary": "월 건강보험료·1년 병원비·요양병원 120일 초과 여부 3가지만 넣으면 낸 병원비를 돌려받을 수 있는지와 예상 환급액을 바로 보여주는 4060 초심플 정적 웹툴. 2025·2026년 상한액 내장, 입력값 저장·전송 없음.",
+      "tags": ["내과 건강노트", "위젯", "건강보험", "본인부담상한제", "4060 초심플"],
+      "updated": "2026-12-22",
+      "pipeline": [
+        { "label": "트리거", "title": "정적 페이지 로드 (서버 없음)", "desc": "index.html + data.js(2025·2026년 분위별 상한액·보험료 구간 내장) — 입력값은 브라우저 밖으로 나가지 않음" },
+        { "label": "처리", "title": "calc.js — 소득분위·상한액·환급액 판정", "desc": "월 보험료(또는 소득분위 선택)로 분위를 찾고 급여 본인부담금 − 상한액으로 예상 환급액 계산(요양병원 120일 초과 상한 별도)" },
+        { "label": "결과", "title": "환급 간이 조회 + 티스토리 iframe 임베드", "desc": "GitHub Actions 테스트 후 Pages 배포 · postMessage(nhis-widget:height)로 높이 자동 전달, 스크립트가 없으면 기본 1900px 안에서 스크롤" }
+      ],
+      "howTo": ["라이브 열기 → 월 건강보험료(모르면 소득분위 고르기)·1년 동안 낸 급여 본인부담금·요양병원 120일 초과 여부만 입력", "티스토리 HTML 모드에 iframe(src=?embed=1) + nhis-widget:height 스크립트 삽입(저장소 README 코드 그대로)", "GitHub Actions deploy.yml로 12-22 배포(HTTP 200) · 저장소: choinkue/nhis-refund-widget", "공단 공식 서비스가 아닌 간이 계산기 — 실제 분위·환급액은 공단 정산 결과 기준(기준일 2026년 12월)"],
+      "links": [
+        { "label": "라이브 열기", "kind": "live", "url": "https://choinkue.github.io/nhis-refund-widget/" },
+        { "label": "GitHub 코드", "kind": "github", "url": "https://github.com/choinkue/nhis-refund-widget" }
+      ]
+    },
+    {
       "id": "deal-shorts-pipeline",
       "category": "bot",
       "status": "auto",
@@ -511,25 +535,26 @@
       ]
     },
     {
-      "id": "contest-studio-v2",
+      "id": "contest-studio-v3",
       "category": "bot",
       "status": "auto",
       "team": "sorage",
       "emoji": "🏆",
-      "name": "공모전 자동 스튜디오 v2",
-      "summary": "공고 분석부터 차별화·초안(HWPX/PDF 서명 삽입)·85점 자체 검수 루프·웹폼 반자동 입력까지 4단계로 돕는 로컬 대시보드(127.0.0.1:8787).",
-      "tags": ["PC 설치", "공모전", "HWPX"],
-      "updated": "2026-12-19",
+      "name": "공모전 자동 스튜디오 v3",
+      "summary": "수상작 역분석·진짜 경험 매칭·90점 4대 다중 검수·AI티/파일 흔적 제거·인라인 수정·Cloudflare 원격 접속까지 8단계로 돕는 로컬 대시보드(127.0.0.1:8787).",
+      "tags": ["PC 설치", "공모전", "HWPX", "8단계 파이프라인", "AI티 0건", "Cloudflare Tunnel"],
+      "updated": "2026-12-22",
       "pipeline": [
-        { "label": "트리거", "title": "바탕화면 「공모전 자동 스튜디오 v2」 실행", "desc": "install_contest_studio.bat → 로컬 서버 127.0.0.1:8787" },
-        { "label": "처리", "title": "4단계 워크플로우", "desc": "① 공고 분석·차별화 → ② 초안+HWPX/PDF·서명 → ③ 85점 자체 검수(미달 시 최대 2회 보완) → ④ Playwright 반자동 웹폼" },
-        { "label": "결과", "title": "접수 직전까지 준비된 응모 서류", "desc": "캡차·본인인증·최종 제출 직전에 멈춤 — 제출은 직접 확인 후 진행" }
+        { "label": "트리거", "title": "바탕화면 「공모전 자동 스튜디오 v3」 실행", "desc": "install_contest_studio_v3.bat → 로컬 서버 127.0.0.1:8787 · 외부 접속은 start_remote_tunnel.bat(Cloudflare 무료 HTTPS + 6자리 PIN)" },
+        { "label": "처리", "title": "①~⑤ 8단계 심층 제작", "desc": "공고·양식 정밀 해부(spec.json) → 주최기관 맥락·수상작 역분석(winners_kb) → 진짜 경험 매칭(experience_bank 12개) → 3축 차별화 → 다회차 심층 집필(현황표·AS-IS/TO-BE·산식·로드맵)" },
+        { "label": "검수", "title": "⑥ 90점 4대 다중 검수 게이트 (최대 3라운드)", "desc": "심사위원 4관점 90점(현장성·실현가능성·법령/예산정합성·반론방어) · AI-티 린터 64종 0건(burstiness·구체성) · 어절 3-gram 유사도 ≤12% · 파일 무결성(HWPX 서식 보존·서명 PNG 합성·PDF 메타 흔적 제거)" },
+        { "label": "결과", "title": "⑦ 인라인 수정·즉시 재조판 → ⑧ 맞춤 제출·사후 추적", "desc": "대시보드에서 제목·본문·명의를 고치면 재검수·양식 재생성, 비로그인 폼·이메일은 규격 파일 첨부·미리보기까지 준비 — 최종 제출은 직접 확인 후" }
       ],
-      "howTo": ["드라이브에서 install_contest_studio.bat 다운로드 후 더블클릭(패키지 내장)", "바탕화면 바로가기 또는 start_contest_studio.bat → http://127.0.0.1:8787/", "로컬 폴더: work/contest_studio_v2"],
+      "howTo": ["드라이브에서 install_contest_studio_v3.bat 다운로드 후 더블클릭(패키지 내장 · 기존 output·winners_kb 보존, 코드만 백업)", "start_contest_studio_v3.bat → http://127.0.0.1:8787/ · 8단계 실시간 점등·라운드 점수·무결성 배지 5종", "폰에서 원격 접속: start_remote_tunnel.bat → cloudflared 안내·6자리 PIN(studio_pin.txt) 자동 생성 후 trycloudflare 주소 접속", "E2E 284/284 · 헤드리스 UI 25/25 PASS(12-22) · 로컬 폴더: work/contest_studio_v3"],
       "links": [
-        { "label": "설치 BAT", "kind": "drive", "url": "https://drive.google.com/file/d/1L7o180HVu5V86QiENNYArYwqGiUhnWj3/view" },
-        { "label": "스튜디오 ZIP (53 KB)", "kind": "drive", "url": "https://drive.google.com/file/d/17wH7nMfHsDZ6AC3uv69qezsCQH5-Al6e/view" },
-        { "label": "설치 README", "kind": "drive", "url": "https://drive.google.com/file/d/1WSQBVEp50THPb7tVl1QpN8r9EPHgSfli/view" }
+        { "label": "설치 BAT", "kind": "drive", "url": "https://drive.google.com/file/d/1m879GI5CmDk18JI_AnoBxh4XZjvXtgSc/view?usp=drivesdk" },
+        { "label": "스튜디오 ZIP (116 KB)", "kind": "drive", "url": "https://drive.google.com/file/d/1bGaJSRyRU3xs7hbBF4Ynz_nl2HE6TLRi/view?usp=drivesdk" },
+        { "label": "설치 README", "kind": "drive", "url": "https://drive.google.com/file/d/1_MNxXw_gLpjMdaptKJK26ZoZc_Futhd3/view?usp=drivesdk" }
       ]
     },
     {
