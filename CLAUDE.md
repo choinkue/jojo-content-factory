@@ -16,6 +16,7 @@
 | 파일 | 역할 |
 |---|---|
 | `factory_data.json` | ★ 유일한 데이터 소스 — `meta` · `statuses` · `categories` · **`teams`** · **`signals`** · **`metrics`** · **`changelog`** · `projects[]` |
+| `data/tools_catalog.json` | 생활 도구 허브 데이터(`assets/tools.js`가 렌더). 배포 확인 후 `status`만 `live`로 변경 — `python3 scripts/check_tools.py [--write]` |
 | `SCHEMA.md` | 세 피클(소라게·집게·멍게성게) 공용 데이터 규격 · 자동 합류 절차 |
 | `scripts/validate_factory.py` | `factory_data.json` 검증기 (표준 라이브러리, ERROR/WARN) |
 | `index.html` | 단일 진입 마크업 · 히어로(5D 포털 링) · 인라인 마스코트 SVG · **신호등/QR 모달/토스트** · PWA 메타 |
@@ -23,7 +24,7 @@
 | `assets/app.js` | 데이터 렌더러 · 검색/탭/**팀**/**고정** 필터 · 카드 펼침 · **복사 토스트·QR 모달** · 3D 틸트/시머 · Canvas 3D 스타필드 · PWA |
 | `assets/qr.js` | 오프라인 QR 생성기 (순수 JS · SVG · Byte 모드 · ECC M · 버전 1~10 · 외부 API 0) |
 | `manifest.webmanifest` | PWA 매니페스트(`name: 조조 컨텐츠 공장`, `short_name: 조조공장`, `display: standalone`) |
-| `sw.js` | Service Worker — `jojo-factory-v2` 셸 캐시 + `factory_data.json` 네트워크 우선 |
+| `sw.js` | Service Worker — `jojo-factory-v2.2` 셸 캐시 + `factory_data.json` 네트워크 우선 |
 | `icons/icon.svg` · `icon-180.png` · `icon-192.png` · `icon-512.png` · `icon-maskable-512.png` | 공장 안전모 마스코트 아이콘 |
 | `_shots/` | 로컬 검증 스크립트·스크린샷 (배포 제외) |
 
@@ -68,7 +69,7 @@
 
 - 공개 저장소 `choinkue/jojo-content-factory`, GitHub Pages `main /` (Deploy from a branch). push 후 약 30~70초 내 반영.
 - push 후 `https://choinkue.github.io/jojo-content-factory/factory_data.json`과 로컬 파일의 sha256이 같은지 확인한다. 정적 자산(`index.html`·`assets/*`·`sw.js`)도 함께 확인한다.
-- Service Worker는 `CACHE = "jojo-factory-v2"`. 앱 셸 파일을 바꾸면 캐시 이름을 올리고 `sw.js`의 `SHELL` 목록도 맞춘다.
+- Service Worker는 `CACHE = "jojo-factory-v2.2"`. 앱 셸 파일을 바꾸면 캐시 이름을 올리고 `sw.js`의 `SHELL` 목록도 맞춘다.
 - `gh repo create`·`gh api .../pages`는 403이면 브라우저(로그인된 choinkue 세션)에서 저장소 생성·Pages 활성화를 한다(이전 위젯·지휘소 배포와 동일).
 - 수정 후에는 `_shots/verify.py`(로컬)·`_shots/verify_live.py`(라이브)로 데스크톱(1440) · 모바일(390×844) 콘솔 에러 0 · 오버플로 0 · 카드 수·신호등·복사 토스트·QR 모달·필터/검색을 확인한다.
 

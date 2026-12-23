@@ -1,11 +1,13 @@
-/* 조조 컨텐츠 공장 — Service Worker v2 (offline shell + network-first data) */
-var CACHE = "jojo-factory-v2";
+/* 조조 컨텐츠 공장 — Service Worker v2.2 (offline shell + network-first data) */
+var CACHE = "jojo-factory-v2.2";
 var SHELL = [
   "./",
   "./index.html",
   "./assets/styles.css",
   "./assets/qr.js",
   "./assets/app.js",
+  "./assets/tools.js",
+  "./data/tools_catalog.json",
   "./factory_data.json",
   "./manifest.webmanifest",
   "./icons/icon.svg",
@@ -45,7 +47,7 @@ self.addEventListener("fetch", function (event) {
   if (url.origin !== self.location.origin) return;
 
   // data + navigation: network-first, fall back to cache
-  if (req.mode === "navigate" || /factory_data\.json$/.test(url.pathname)) {
+  if (req.mode === "navigate" || /(factory_data|tools_catalog)\.json$/.test(url.pathname)) {
     event.respondWith(
       fetch(req).then(function (res) {
         var copy = res.clone();

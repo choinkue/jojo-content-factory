@@ -1,0 +1,62 @@
+{
+  "schema": "jojo.tools_catalog.v1",
+  "verifiedAt": "2026-12-24",
+  "tools": [
+    {
+      "id": "silson-claim",
+      "emoji": "🏥",
+      "name": "실손보험 청구 자가진단",
+      "desc": "병원비를 실손보험으로 청구할 수 있는지 스스로 점검합니다.",
+      "url": "https://choinkue.github.io/silson-claim-widget/",
+      "status": "pending"
+    },
+    {
+      "id": "bp-glucose-guide",
+      "emoji": "🩺",
+      "name": "혈압·혈당·HbA1c 해석기",
+      "desc": "혈압·혈당·당화혈색소 수치가 어느 구간인지 확인합니다.",
+      "url": "https://choinkue.github.io/bp-glucose-guide-widget/",
+      "status": "pending"
+    },
+    {
+      "id": "pension-irp-tax",
+      "emoji": "💰",
+      "name": "연금저축·IRP 세액공제 시뮬레이터",
+      "desc": "연금저축과 IRP 납입액에 따른 세액공제를 미리 계산합니다.",
+      "url": "https://choinkue.github.io/pension-irp-tax-widget/",
+      "status": "pending"
+    },
+    {
+      "id": "unemployment-leave",
+      "emoji": "🧾",
+      "name": "실업급여·육아휴직 계산기",
+      "desc": "실업급여와 육아휴직 급여의 예상 금액을 계산합니다.",
+      "url": "https://choinkue.github.io/unemployment-leave-widget/",
+      "status": "pending"
+    },
+    {
+      "id": "care-eval-docs",
+      "emoji": "🗂️",
+      "name": "평가인증 증빙 자동취합",
+      "desc": "평가인증에 필요한 증빙 서류를 한곳에 모읍니다.",
+      "url": "https://choinkue.github.io/care-eval-docs/",
+      "status": "pending"
+    },
+    {
+      "id": "tbm-safety-log",
+      "emoji": "🦺",
+      "name": "TBM 안전일지·산안비 정산",
+      "desc": "작업 전 안전점검(TBM) 일지와 산업안전보건관리비 정산을 돕습니다.",
+      "url": "https://choinkue.github.io/tbm-safety-log/",
+      "status": "pending"
+    },
+    {
+      "id": "retire-sim-2027",
+      "emoji": "🧓",
+      "name": "2027 퇴직 후 건보·국민연금 계산기",
+      "desc": "퇴직 후 건강보험(피부양자·임의계속·지역)과 국민연금을 비교합니다.",
+      "url": "https://choinkue.github.io/retire-sim-2027/",
+      "status": "live"
+    }
+  ]
+}

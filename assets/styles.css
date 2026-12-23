@@ -1370,3 +1370,32 @@ body.modal-open { overflow: hidden; }
   .card { opacity: 1 !important; transform: none !important; }
   .mascot-float { transform: none; }
 }
+
+/* ---------- 도구 허브 (4060 큰 글씨) ---------- */
+.tools-jump {
+  display: flex; align-items: center; justify-content: center; min-height: 52px;
+  margin: 10px 0; padding: 10px 16px; border-radius: 16px;
+  border: 2px solid var(--mint); background: rgba(46, 230, 197, 0.12);
+  color: var(--text); font-size: 1.15rem; font-weight: 800; text-decoration: none; text-align: center;
+}
+.tools { margin-top: 22px; padding: 20px 16px; border-radius: var(--radius); scroll-margin-top: 80px; }
+.tools-title { margin: 0; font-size: 1.6rem; }
+.tools-note { margin: 4px 0 14px; font-size: 1.05rem; color: var(--muted); }
+.tools-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: 12px; margin: 0; padding: 0; list-style: none; }
+.tool { display: flex; }
+.tool-box {
+  display: flex; flex-direction: column; gap: 8px; width: 100%; padding: 18px;
+  border-radius: var(--radius-sm); border: 1px solid var(--border-strong); background: var(--panel-soft);
+  color: var(--text); text-decoration: none; word-break: keep-all; overflow-wrap: anywhere;
+}
+.tool-emoji { font-size: 2rem; line-height: 1; }
+.tool-name { font-size: 1.3rem; line-height: 1.35; }
+.tool-desc { font-size: 1.08rem; color: #c3cfeb; flex: 1; }
+.tool-state {
+  display: flex; align-items: center; justify-content: center; min-height: 52px;
+  border-radius: 12px; font-size: 1.15rem; font-weight: 800;
+}
+.is-live .tool-state { background: var(--mint); color: #04121a; }
+.is-live a.tool-box:hover, .is-live a.tool-box:focus-visible { border-color: var(--mint); }
+.is-pending .tool-box { border-style: dashed; }
+.is-pending .tool-state { border: 1px dashed var(--warn); color: var(--warn); }

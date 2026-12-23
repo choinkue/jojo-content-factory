@@ -209,6 +209,9 @@
       <div class="changelog" id="changelog" aria-label="최근 반영 내역"></div>
     </section>
 
+    <!-- 도구 허브 바로가기 (본문은 카드 목록 아래) -->
+    <a class="tools-jump" id="tools-jump" href="#tools" hidden></a>
+
     <!-- KPI -->
     <section class="kpi" id="kpi" aria-label="공장 요약 지표"></section>
 
@@ -233,6 +236,13 @@
       <p class="empty-ico">🛰️</p>
       <p>검색 결과가 없습니다. 다른 키워드나 카테고리를 눌러 보세요.</p>
     </div>
+
+    <!-- 도구 허브 (data/tools_catalog.json) -->
+    <section class="tools glass" id="tools" aria-labelledby="tools-title" hidden>
+      <h2 class="tools-title" id="tools-title">🧰 생활 도구 허브</h2>
+      <p class="tools-note" id="tools-note" aria-live="polite"></p>
+      <ul class="tools-list" id="tools-list"></ul>
+    </section>
 
     <footer class="footer">
       <p>🏭 <strong>조조 컨텐츠 공장</strong> · 데이터 기준 <span id="foot-date">—</span> · 새 프로젝트는 <code>factory_data.json</code>에 항목 1개만 추가하면 자동 반영</p>
@@ -284,5 +294,6 @@
 
   <script src="assets/qr.js"></script>
   <script src="assets/app.js"></script>
+  <script src="assets/tools.js"></script>
 </body>
 </html>

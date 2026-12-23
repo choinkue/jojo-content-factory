@@ -5,7 +5,7 @@
 - **Live (GitHub Pages)**: https://choinkue.github.io/jojo-content-factory/
 - **데이터**: `factory_data.json` 하나만 수정하면 포털에 자동 반영
 - **기술**: HTML + CSS(다크 글래스모피즘·CSS 3D 포털 링) + Vanilla JS(Canvas 3D 스타필드·틸트·오프라인 QR) — **외부 CDN·라이브러리 0**
-- **PWA**: iPhone 홈 화면에 「조조공장」 아이콘으로 설치(standalone · 오프라인 셸 · 캐시 v2)
+- **PWA**: iPhone 홈 화면에 「조조공장」 아이콘으로 설치(standalone · 오프라인 셸 · 캐시 v2.2)
 
 ## 화면 구성
 
@@ -27,6 +27,24 @@
 상태 집계: 🟢 라이브 24 · ⚙️ 자동화·PC 설치 7 · 📦 원고·도구 저장소 3.
 팀 집계: 🦀 소라게 25 · 🦞 집게 4 · 🫧 멍게성게 5.
 
+## 생활 도구 허브 (v2.2)
+
+`data/tools_catalog.json`의 도구를 카드 목록 아래에 표시합니다. `status`가 `live`인 도구만 링크가 되고, `pending`은 「준비 중」으로 표시됩니다. 변경 내역은 [CHANGELOG.md](CHANGELOG.md)를 참고하세요.
+
+새로 배포된 도구를 켜려면 아래를 실행합니다(직접 `status`를 `live`로 바꿔도 됩니다).
+
+```bash
+python3 scripts/check_tools.py --write   # HTTP 200 → live, 그 밖 → pending
+```
+
+```bash
+python3 scripts/check_tools.py           # live 링크가 깨지지 않았는지 확인
+```
+
+```bash
+node scripts/smoke_test.js               # 화면 회귀 점검 (playwright 필요)
+```
+
 ## iPhone 홈 화면 추가
 
 1. Safari에서 https://choinkue.github.io/jojo-content-factory/ 열기
@@ -46,7 +64,7 @@ jojo-content-factory/
 ├── SCHEMA.md                # 세 피클(소라게·집게·멍게성게) 자동 합류 규격
 ├── scripts/validate_factory.py  # factory_data.json 검증기 (표준 라이브러리)
 ├── manifest.webmanifest     # PWA (조조공장 · standalone · #0a1024)
-├── sw.js                    # Service Worker (v2 셸 캐시 + 데이터 네트워크 우선)
+├── sw.js                    # Service Worker (v2.2 셸 캐시 + 데이터 네트워크 우선)
 ├── icons/                   # icon.svg · 180/192/512/maskable-512 PNG
 ├── CLAUDE.md                # 새 프로젝트 추가·배포·디자인 지침
 └── _shots/                  # 로컬 검증 스크립트·스크린샷 (배포 제외)
