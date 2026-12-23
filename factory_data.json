@@ -3,7 +3,7 @@
     "title": "조조 컨텐츠 공장",
     "subtitle": "Jojo Content Factory — 블로그·계산기·자동화 봇·설치파일 통합 관제 포털",
     "version": "2.1.0",
-    "updatedAt": "2026-12-22T17:15:49+09:00",
+    "updatedAt": "2026-12-23T23:45:00+09:00",
     "dataAsOf": "2026-12-22",
     "author": "소라게 (@parkeunhye71)",
     "repo": "https://github.com/choinkue/jojo-content-factory",
@@ -91,11 +91,11 @@
     "asOf": "2026-12-21",
     "source": "12-21 21:00 일간 보고(work/report_1221_data.md) · GSC 실적 7일 12/13~19 · 28일 11/22~19 · 색인 12/18 갱신 · AdSenseReady 12-20 비로그인 전수 재스캔",
     "assets": {
-      "total": 34,
-      "live": 24,
+      "total": 35,
+      "live": 25,
       "auto": 7,
       "repo": 3,
-      "linksCheckedAt": "2026-12-22"
+      "linksCheckedAt": "2026-12-23"
     },
     "blogs": {
       "health-liver": {
@@ -182,6 +182,7 @@
     }
   },
   "changelog": [
+    { "date": "2026-12-23", "text": "생체마스터 3D 운영 오피스 공개 — 크리터 에이전트 6마리 · EP1~EP5 파이프라인 · 90점 발행 허가제 · 남은 구멍 2건", "id": "saengche-ops-office" },
     { "date": "2026-12-22", "text": "공모전 스튜디오 v3 — 실데이터 29건 피드(GitHub Pages 원격 동기화)·제출완료/자격제한 표시·E2E 314/314·UI 27/27", "id": "contest-studio-v3" },
     { "date": "2026-12-22", "text": "공모전 자동 스튜디오 v3 — 8단계·90점 4대 다중 검수·AI티/메타 정리·Cloudflare 원격 접속", "id": "contest-studio-v3" },
     { "date": "2026-12-22", "text": "건강보험 본인부담상한제 환급 간이 조회 위젯 등재 (4060 3입력)", "id": "nhis-refund-widget" },
@@ -908,6 +909,32 @@
       "howTo": ["라이브 열기 → instagram.com/8bit.kr", "게시물 그리드의 EP 번호로 시리즈 확인", "멍게성게(@meonggeseongge6) 팀 담당 · 의학적 조언 아님"],
       "links": [
         { "label": "인스타 열기", "kind": "live", "url": "https://www.instagram.com/8bit.kr/" }
+      ]
+    },
+    {
+      "id": "saengche-ops-office",
+      "category": "app",
+      "status": "live",
+      "team": "jipge",
+      "emoji": "🧸",
+      "name": "생체마스터 3D 운영 오피스",
+      "summary": "생체마스터 유튜브·인스타·웹앱을 굴리는 파스텔 3D 크리터 에이전트 오피스. 크리터 6마리(기획·벤치마크·대본·제작·90점 검수·관제)를 누르면 상세 보고서가 열리고, EP1~EP5 파이프라인·90점 발행 허가제·남은 구멍 2건을 한 화면에 봅니다.",
+      "tags": ["생체마스터", "3D 운영 오피스", "크리터 에이전트", "유튜브 파이프라인"],
+      "updated": "2026-12-23",
+      "pipeline": [
+        { "label": "트리거", "title": "ops_data.json 한 파일만 수정", "desc": "에이전트 6마리·KPI·EP1~EP5 보드·90점 게이트·남은 구멍을 JSON에서 갱신하면 오피스 전체가 즉시 반영" },
+        { "label": "처리", "title": "크리터 6마리 흐름 · 상세 드로어", "desc": "코코 → 모모 → 루루 → 토리 → 핀핀 → 삐삐 → 다시 코코 점선 화살표. 크리터를 누르면 지금 하는 일·실측 지표·산출물·약점·파일 경로가 열림" },
+        { "label": "결과", "title": "운영 보드 3탭", "desc": "EP1~EP5 파이프라인(키워드·포맷·QA·90점 게이트·다음 단계) · 90점 발행 허가제(H1~H6·7영역 채점표·R1→R2 루프) · 남은 구멍 2건과 라이브 링크" }
+      ],
+      "howTo": [
+        "라이브 열기 → 크리터 6마리 클릭으로 상세 보고서 · 3D ⇄ 평면 전환 · 하단 3탭 보드",
+        "데이터 갱신: GitHub choinkue/jojo-content-factory 의 saengche-ops/ops_data.json 한 곳만 수정",
+        "외부 CDN·폰트·이미지 0 — 크리터는 전부 오리지널 인라인 SVG/CSS. 모바일 390×844 · 데스크톱 1280×800 대응"
+      ],
+      "links": [
+        { "label": "라이브 열기", "kind": "live", "url": "https://choinkue.github.io/jojo-content-factory/saengche-ops/" },
+        { "label": "YouTube @saengchemaster", "kind": "live", "url": "https://www.youtube.com/@saengchemaster" },
+        { "label": "GitHub 저장소", "kind": "github", "url": "https://github.com/choinkue/jojo-content-factory" }
       ]
     }
   ]
