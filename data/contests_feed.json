@@ -1,6 +1,6 @@
 {
  "schema": "contest_studio_v3.feed.v1",
- "updated_at": "2026-12-24T05:54:50+09:00",
+ "updated_at": "2026-12-24T06:09:23+09:00",
  "verified_at": "2026-12-24",
  "source": "공모전·행정참여 레이더 + 12/22 실측(공고 원문·폼 HTTP 200 확인)",
  "note": "URL HTTP 상태는 2026-12-22 KST 기준 실측값(url_status). 마감일·제출 방법·시상은 각 공고 원문 기준이며, 마감이 지난 응모 건은 already_submitted=true(제출 완료·발표 대기)로 표시해 중복 제출을 막는다. eligible=false는 공고 자격상 조인규 님이 지원할 수 없는 건이다.",
@@ -1385,7 +1385,8 @@
    "status": "open",
    "result": "",
    "sources": [
-    "thinkgood"
+    "thinkgood",
+    "wevity"
    ],
    "eligible": true,
    "eligibility": "대학생, 대학원생, 일반인, 기타",
@@ -1398,9 +1399,10 @@
    "eligibility_grade": "가능",
    "amount": "100만원",
    "history_key": "",
-   "duplicate_merged": 1,
+   "duplicate_merged": 2,
    "dup_reasons": [
-    "url"
+    "url",
+    "title"
    ]
   },
   {
@@ -1549,7 +1551,8 @@
    "status": "open",
    "result": "",
    "sources": [
-    "thinkgood"
+    "thinkgood",
+    "wevity"
    ],
    "eligible": true,
    "eligibility": "어린이, 초등학생, 중학생, 고등학생, 동 연령대 청소년, 대학생, 대학원생, 일반인, 지역 제한",
@@ -1562,9 +1565,10 @@
    "eligibility_grade": "가능",
    "amount": "50만원",
    "history_key": "",
-   "duplicate_merged": 1,
+   "duplicate_merged": 2,
    "dup_reasons": [
-    "url"
+    "url",
+    "title"
    ]
   },
   {
@@ -1633,7 +1637,8 @@
    "status": "open",
    "result": "",
    "sources": [
-    "thinkgood"
+    "thinkgood",
+    "wevity"
    ],
    "eligible": true,
    "eligibility": "중학생, 고등학생, 동 연령대 청소년, 대학생, 대학원생, 일반인",
@@ -1646,9 +1651,10 @@
    "eligibility_grade": "가능",
    "amount": "1,000만원",
    "history_key": "",
-   "duplicate_merged": 1,
+   "duplicate_merged": 2,
    "dup_reasons": [
-    "url"
+    "url",
+    "title"
    ]
   },
   {
@@ -2037,7 +2043,8 @@
    "status": "open",
    "result": "",
    "sources": [
-    "allcon"
+    "allcon",
+    "wevity"
    ],
    "eligible": true,
    "eligibility": "일반인, 대학생, 대학원생, 고등학생",
@@ -2050,8 +2057,9 @@
    "eligibility_grade": "가능",
    "amount": "",
    "history_key": "",
-   "duplicate_merged": 1,
+   "duplicate_merged": 2,
    "dup_reasons": [
+    "title",
     "url"
    ]
   },
@@ -3981,7 +3989,954 @@
    "dup_reasons": [
     "title"
    ]
+  },
+  {
+   "id": "wevity-112034",
+   "title": "2026 미미홈 꾸미기 콘테스트 (미미홈꾸)",
+   "host": "(주)미미월드",
+   "url": "https://www.wevity.com/?c=find&s=1&gub=1&gbn=view&gp=1&ix=112034",
+   "deadline": "2027-01-31",
+   "announce_date": "",
+   "category": "공모전",
+   "tags": [
+    "디자인/캐릭터/웹툰",
+    "예체능/미술/음악",
+    "기타"
+   ],
+   "owner": "조인규",
+   "source": "wevity",
+   "method": "홈페이지 접수",
+   "prize": "",
+   "vote_weight": 0,
+   "note": "D-39",
+   "status": "open",
+   "result": "",
+   "sources": [
+    "wevity"
+   ],
+   "eligible": true,
+   "eligibility": "",
+   "already_submitted": false,
+   "submitted_date": null,
+   "submission_name": "",
+   "url_status": null,
+   "verified_at": "2026-12-24",
+   "kind": "공모전",
+   "eligibility_grade": "보류",
+   "amount": "",
+   "history_key": "",
+   "duplicate_merged": 1,
+   "dup_reasons": [
+    "url"
+   ]
+  },
+  {
+   "id": "wevity-112688",
+   "title": "그루터기 학습멘토링 같이에듀 7기 대학생 멘토 모집",
+   "host": "위비티",
+   "url": "https://www.wevity.com/?c=find&s=1&gub=1&gbn=view&gp=1&ix=112688",
+   "deadline": "2026-12-28",
+   "announce_date": "",
+   "category": "공모전",
+   "tags": [
+    "광고/마케팅",
+    "예체능/미술/음악",
+    "대외활동/서포터즈",
+    "봉사활동"
+   ],
+   "owner": "조인규",
+   "source": "wevity",
+   "method": "홈페이지 접수",
+   "prize": "",
+   "vote_weight": 0,
+   "note": "D-5",
+   "status": "open",
+   "result": "",
+   "sources": [
+    "wevity"
+   ],
+   "eligible": true,
+   "eligibility": "",
+   "already_submitted": false,
+   "submitted_date": null,
+   "submission_name": "",
+   "url_status": null,
+   "verified_at": "2026-12-24",
+   "kind": "공모전",
+   "eligibility_grade": "보류",
+   "amount": "",
+   "history_key": "",
+   "duplicate_merged": 1,
+   "dup_reasons": [
+    "url"
+   ]
+  },
+  {
+   "id": "wevity-111812",
+   "title": "공모전 준비 중이라면? AI 교정 서비스 [교정의 신]과 함께!",
+   "host": "위비티",
+   "url": "https://www.wevity.com/?c=find&s=1&gub=1&gbn=view&gp=1&ix=111812",
+   "deadline": "2026-12-31",
+   "announce_date": "",
+   "category": "공모전",
+   "tags": [
+    "기획/아이디어",
+    "광고/마케팅",
+    "논문/리포트",
+    "문학/글/시나리오"
+   ],
+   "owner": "조인규",
+   "source": "wevity",
+   "method": "홈페이지 접수",
+   "prize": "",
+   "vote_weight": 0,
+   "note": "D-8",
+   "status": "open",
+   "result": "",
+   "sources": [
+    "wevity"
+   ],
+   "eligible": true,
+   "eligibility": "",
+   "already_submitted": false,
+   "submitted_date": null,
+   "submission_name": "",
+   "url_status": null,
+   "verified_at": "2026-12-24",
+   "kind": "공모전",
+   "eligibility_grade": "보류",
+   "amount": "",
+   "history_key": "",
+   "duplicate_merged": 1,
+   "dup_reasons": [
+    "url"
+   ]
+  },
+  {
+   "id": "wevity-109996",
+   "title": "제4회 현대문학x미래엔 청소년문학상 공모전",
+   "host": "현대문학, 미래엔",
+   "url": "https://www.wevity.com/?c=find&s=1&gub=1&gbn=view&gp=1&ix=109996",
+   "deadline": "2027-01-31",
+   "announce_date": "",
+   "category": "공모전",
+   "tags": [
+    "문학/글/시나리오",
+    "예체능/미술/음악",
+    "기타"
+   ],
+   "owner": "조인규",
+   "source": "wevity",
+   "method": "홈페이지 접수",
+   "prize": "",
+   "vote_weight": 0,
+   "note": "D-39",
+   "status": "open",
+   "result": "",
+   "sources": [
+    "wevity"
+   ],
+   "eligible": true,
+   "eligibility": "",
+   "already_submitted": false,
+   "submitted_date": null,
+   "submission_name": "",
+   "url_status": null,
+   "verified_at": "2026-12-24",
+   "kind": "공모전",
+   "eligibility_grade": "보류",
+   "amount": "",
+   "history_key": "",
+   "duplicate_merged": 1,
+   "dup_reasons": [
+    "url"
+   ]
+  },
+  {
+   "id": "wevity-112768",
+   "title": "가지고 있던 원고, 복붙했더니 내 책이 나왔다!",
+   "host": "모두출판",
+   "url": "https://www.wevity.com/?c=find&s=1&gub=1&gbn=view&gp=1&ix=112768",
+   "deadline": "2027-01-04",
+   "announce_date": "",
+   "category": "공모전",
+   "tags": [
+    "기획/아이디어",
+    "광고/마케팅",
+    "논문/리포트",
+    "문학/글/시나리오"
+   ],
+   "owner": "조인규",
+   "source": "wevity",
+   "method": "홈페이지 접수",
+   "prize": "",
+   "vote_weight": 0,
+   "note": "D-12",
+   "status": "open",
+   "result": "",
+   "sources": [
+    "wevity"
+   ],
+   "eligible": true,
+   "eligibility": "",
+   "already_submitted": false,
+   "submitted_date": null,
+   "submission_name": "",
+   "url_status": null,
+   "verified_at": "2026-12-24",
+   "kind": "공모전",
+   "eligibility_grade": "보류",
+   "amount": "",
+   "history_key": "",
+   "duplicate_merged": 1,
+   "dup_reasons": [
+    "url"
+   ]
+  },
+  {
+   "id": "wevity-110179",
+   "title": "7th Da-Ho Award Asian International Short Film Competition(단편영화 공모전)",
+   "host": "Da-Ho Construction Co., Ltd.",
+   "url": "https://www.wevity.com/?c=find&s=1&gub=1&gbn=view&gp=1&ix=110179",
+   "deadline": "2027-01-15",
+   "announce_date": "",
+   "category": "공모전",
+   "tags": [
+    "광고/마케팅",
+    "영상/UCC/사진",
+    "웹/모바일/IT",
+    "예체능/미술/음악"
+   ],
+   "owner": "조인규",
+   "source": "wevity",
+   "method": "홈페이지 접수",
+   "prize": "",
+   "vote_weight": 0,
+   "note": "D-23",
+   "status": "open",
+   "result": "",
+   "sources": [
+    "wevity"
+   ],
+   "eligible": true,
+   "eligibility": "",
+   "already_submitted": false,
+   "submitted_date": null,
+   "submission_name": "",
+   "url_status": null,
+   "verified_at": "2026-12-24",
+   "kind": "공모전",
+   "eligibility_grade": "보류",
+   "amount": "",
+   "history_key": "",
+   "duplicate_merged": 1,
+   "dup_reasons": [
+    "url"
+   ]
+  },
+  {
+   "id": "wevity-112262",
+   "title": "폰트 출시 기념 ᄇᄋᄉᄆ 디자인 공모전",
+   "host": "밝은성모안과의원",
+   "url": "https://www.wevity.com/?c=find&s=1&gub=1&gbn=view&gp=1&ix=112262",
+   "deadline": "2027-01-22",
+   "announce_date": "",
+   "category": "공모전",
+   "tags": [
+    "디자인/캐릭터/웹툰",
+    "예체능/미술/음악",
+    "기타"
+   ],
+   "owner": "조인규",
+   "source": "wevity",
+   "method": "홈페이지 접수",
+   "prize": "",
+   "vote_weight": 0,
+   "note": "D-30",
+   "status": "open",
+   "result": "",
+   "sources": [
+    "wevity"
+   ],
+   "eligible": true,
+   "eligibility": "",
+   "already_submitted": false,
+   "submitted_date": null,
+   "submission_name": "",
+   "url_status": null,
+   "verified_at": "2026-12-24",
+   "kind": "공모전",
+   "eligibility_grade": "보류",
+   "amount": "",
+   "history_key": "",
+   "duplicate_merged": 1,
+   "dup_reasons": [
+    "url"
+   ]
+  },
+  {
+   "id": "wevity-112240",
+   "title": "제1회 ALONA 웹소설 공모전",
+   "host": "알로나",
+   "url": "https://www.wevity.com/?c=find&s=1&gub=1&gbn=view&gp=1&ix=112240",
+   "deadline": "2027-01-10",
+   "announce_date": "",
+   "category": "공모전",
+   "tags": [
+    "문학/글/시나리오",
+    "예체능/미술/음악",
+    "기타"
+   ],
+   "owner": "조인규",
+   "source": "wevity",
+   "method": "홈페이지 접수",
+   "prize": "",
+   "vote_weight": 0,
+   "note": "D-18",
+   "status": "open",
+   "result": "",
+   "sources": [
+    "wevity"
+   ],
+   "eligible": true,
+   "eligibility": "",
+   "already_submitted": false,
+   "submitted_date": null,
+   "submission_name": "",
+   "url_status": null,
+   "verified_at": "2026-12-24",
+   "kind": "공모전",
+   "eligibility_grade": "보류",
+   "amount": "",
+   "history_key": "",
+   "duplicate_merged": 1,
+   "dup_reasons": [
+    "url"
+   ]
+  },
+  {
+   "id": "wevity-113010",
+   "title": "외국어 자격증 취득하고 취업·진학 경쟁력 높이자! 대교랭귀지스퀘어 외국어 자격증 준비",
+   "host": "대교랭귀지스퀘어",
+   "url": "https://www.wevity.com/?c=find&s=1&gub=1&gbn=view&gp=1&ix=113010",
+   "deadline": "2027-01-20",
+   "announce_date": "",
+   "category": "공모전",
+   "tags": [
+    "광고/마케팅",
+    "웹/모바일/IT",
+    "예체능/미술/음악",
+    "취업/창업"
+   ],
+   "owner": "조인규",
+   "source": "wevity",
+   "method": "홈페이지 접수",
+   "prize": "",
+   "vote_weight": 0,
+   "note": "D-28",
+   "status": "open",
+   "result": "",
+   "sources": [
+    "wevity"
+   ],
+   "eligible": true,
+   "eligibility": "",
+   "already_submitted": false,
+   "submitted_date": null,
+   "submission_name": "",
+   "url_status": null,
+   "verified_at": "2026-12-24",
+   "kind": "공모전",
+   "eligibility_grade": "보류",
+   "amount": "",
+   "history_key": "",
+   "duplicate_merged": 1,
+   "dup_reasons": [
+    "url"
+   ]
+  },
+  {
+   "id": "wevity-112589",
+   "title": "뉴테이크 AI 영상 공모전 - NEW TAKE ON AI",
+   "host": "뉴테이크",
+   "url": "https://www.wevity.com/?c=find&s=1&gub=1&gbn=view&gp=1&ix=112589",
+   "deadline": "2027-01-05",
+   "announce_date": "",
+   "category": "공모전",
+   "tags": [
+    "광고/마케팅",
+    "논문/리포트",
+    "웹/모바일/IT",
+    "게임/소프트웨어"
+   ],
+   "owner": "조인규",
+   "source": "wevity",
+   "method": "홈페이지 접수",
+   "prize": "",
+   "vote_weight": 0,
+   "note": "D-13",
+   "status": "open",
+   "result": "",
+   "sources": [
+    "wevity"
+   ],
+   "eligible": true,
+   "eligibility": "",
+   "already_submitted": false,
+   "submitted_date": null,
+   "submission_name": "",
+   "url_status": null,
+   "verified_at": "2026-12-24",
+   "kind": "공모전",
+   "eligibility_grade": "보류",
+   "amount": "",
+   "history_key": "",
+   "duplicate_merged": 1,
+   "dup_reasons": [
+    "url"
+   ]
+  },
+  {
+   "id": "wevity-112588",
+   "title": "창업천재를 찾습니다. 3억원의 주인공이 되세요",
+   "host": "위비티",
+   "url": "https://www.wevity.com/?c=find&s=1&gub=1&gbn=view&gp=1&ix=112588",
+   "deadline": "2026-12-31",
+   "announce_date": "",
+   "category": "공모전",
+   "tags": [
+    "기획/아이디어",
+    "광고/마케팅",
+    "웹/모바일/IT",
+    "게임/소프트웨어"
+   ],
+   "owner": "조인규",
+   "source": "wevity",
+   "method": "홈페이지 접수",
+   "prize": "",
+   "vote_weight": 0,
+   "note": "D-8",
+   "status": "open",
+   "result": "",
+   "sources": [
+    "wevity"
+   ],
+   "eligible": true,
+   "eligibility": "",
+   "already_submitted": false,
+   "submitted_date": null,
+   "submission_name": "",
+   "url_status": null,
+   "verified_at": "2026-12-24",
+   "kind": "공모전",
+   "eligibility_grade": "보류",
+   "amount": "3억원",
+   "history_key": "",
+   "duplicate_merged": 1,
+   "dup_reasons": [
+    "url"
+   ]
+  },
+  {
+   "id": "wevity-112682",
+   "title": "한국벤처투자 스타트업에 날개를 대국민 AI 영상 공모전",
+   "host": "위비티",
+   "url": "https://www.wevity.com/?c=find&s=1&gub=1&gbn=view&gp=1&ix=112682",
+   "deadline": "2026-12-29",
+   "announce_date": "",
+   "category": "공모전",
+   "tags": [
+    "광고/마케팅",
+    "영상/UCC/사진",
+    "웹/모바일/IT",
+    "예체능/미술/음악"
+   ],
+   "owner": "조인규",
+   "source": "wevity",
+   "method": "홈페이지 접수",
+   "prize": "",
+   "vote_weight": 0,
+   "note": "D-6",
+   "status": "open",
+   "result": "",
+   "sources": [
+    "wevity"
+   ],
+   "eligible": true,
+   "eligibility": "",
+   "already_submitted": false,
+   "submitted_date": null,
+   "submission_name": "",
+   "url_status": null,
+   "verified_at": "2026-12-24",
+   "kind": "공모전",
+   "eligibility_grade": "보류",
+   "amount": "",
+   "history_key": "",
+   "duplicate_merged": 1,
+   "dup_reasons": [
+    "url"
+   ]
+  },
+  {
+   "id": "wevity-111899",
+   "title": "농업가치 확산을 위한 농심천심 대학(원)생 논문 공모전",
+   "host": "농업협동조합중앙회",
+   "url": "https://www.wevity.com/?c=find&s=1&gub=1&gbn=view&gp=1&ix=111899",
+   "deadline": "2027-02-26",
+   "announce_date": "",
+   "category": "공모전",
+   "tags": [
+    "기획/아이디어",
+    "논문/리포트",
+    "과학/공학",
+    "예체능/미술/음악"
+   ],
+   "owner": "조인규",
+   "source": "wevity",
+   "method": "홈페이지 접수",
+   "prize": "",
+   "vote_weight": 0,
+   "note": "D-65",
+   "status": "open",
+   "result": "",
+   "sources": [
+    "wevity"
+   ],
+   "eligible": true,
+   "eligibility": "",
+   "already_submitted": false,
+   "submitted_date": null,
+   "submission_name": "",
+   "url_status": null,
+   "verified_at": "2026-12-24",
+   "kind": "공모전",
+   "eligibility_grade": "보류",
+   "amount": "",
+   "history_key": "",
+   "duplicate_merged": 1,
+   "dup_reasons": [
+    "url"
+   ]
+  },
+  {
+   "id": "wevity-113066",
+   "title": "2028 G20 정상회의 인천유치 넥스트(청년) 서포터즈단 모집",
+   "host": "인천광역시",
+   "url": "https://www.wevity.com/?c=find&s=1&gub=1&gbn=view&gp=2&ix=113066",
+   "deadline": "2027-01-11",
+   "announce_date": "",
+   "category": "봉사활동",
+   "tags": [
+    "봉사활동"
+   ],
+   "owner": "조인규",
+   "source": "wevity",
+   "method": "홈페이지 접수",
+   "prize": "",
+   "vote_weight": 0,
+   "note": "D-19 접수중 조회 192",
+   "status": "open",
+   "result": "",
+   "sources": [
+    "wevity"
+   ],
+   "eligible": true,
+   "eligibility": "",
+   "already_submitted": false,
+   "submitted_date": null,
+   "submission_name": "",
+   "url_status": null,
+   "verified_at": "2026-12-24",
+   "kind": "공모전",
+   "eligibility_grade": "보류",
+   "amount": "",
+   "history_key": "",
+   "duplicate_merged": 1,
+   "dup_reasons": [
+    "url"
+   ]
+  },
+  {
+   "id": "wevity-113060",
+   "title": "신세계백화점 커뮤니티 대학생 서포터즈 7기 모집",
+   "host": "(주)신세계",
+   "url": "https://www.wevity.com/?c=find&s=1&gub=1&gbn=view&gp=2&ix=113060",
+   "deadline": "2027-01-03",
+   "announce_date": "",
+   "category": "대외활동/서포터즈",
+   "tags": [
+    "대외활동/서포터즈"
+   ],
+   "owner": "조인규",
+   "source": "wevity",
+   "method": "홈페이지 접수",
+   "prize": "",
+   "vote_weight": 0,
+   "note": "D-11 접수중 조회 369",
+   "status": "open",
+   "result": "",
+   "sources": [
+    "wevity"
+   ],
+   "eligible": true,
+   "eligibility": "",
+   "already_submitted": false,
+   "submitted_date": null,
+   "submission_name": "",
+   "url_status": null,
+   "verified_at": "2026-12-24",
+   "kind": "공모전",
+   "eligibility_grade": "보류",
+   "amount": "",
+   "history_key": "",
+   "duplicate_merged": 1,
+   "dup_reasons": [
+    "url"
+   ]
+  },
+  {
+   "id": "wevity-113055",
+   "title": "청담불로 시즌2 신규 멤버 오디션 모집 (만 40세 이상)",
+   "host": "파파나나 에이전시",
+   "url": "https://www.wevity.com/?c=find&s=1&gub=1&gbn=view&gp=2&ix=113055",
+   "deadline": "2027-12-31",
+   "announce_date": "",
+   "category": "예체능/미술/음악",
+   "tags": [
+    "예체능/미술/음악"
+   ],
+   "owner": "조인규",
+   "source": "wevity",
+   "method": "홈페이지 접수",
+   "prize": "",
+   "vote_weight": 0,
+   "note": "D-373 접수중 조회 432",
+   "status": "open",
+   "result": "",
+   "sources": [
+    "wevity"
+   ],
+   "eligible": true,
+   "eligibility": "",
+   "already_submitted": false,
+   "submitted_date": null,
+   "submission_name": "",
+   "url_status": null,
+   "verified_at": "2026-12-24",
+   "kind": "공모전",
+   "eligibility_grade": "보류",
+   "amount": "",
+   "history_key": "",
+   "duplicate_merged": 1,
+   "dup_reasons": [
+    "url"
+   ]
+  },
+  {
+   "id": "wevity-113054",
+   "title": "[셀라듀] 뷰티 서포터즈 DEW EDITORS 듀 에디터 1기 모집",
+   "host": "케이프 주식회사",
+   "url": "https://www.wevity.com/?c=find&s=1&gub=1&gbn=view&gp=2&ix=113054",
+   "deadline": "2027-01-03",
+   "announce_date": "",
+   "category": "대외활동/서포터즈",
+   "tags": [
+    "대외활동/서포터즈"
+   ],
+   "owner": "조인규",
+   "source": "wevity",
+   "method": "홈페이지 접수",
+   "prize": "",
+   "vote_weight": 0,
+   "note": "D-11 접수중 조회 189",
+   "status": "open",
+   "result": "",
+   "sources": [
+    "wevity"
+   ],
+   "eligible": true,
+   "eligibility": "",
+   "already_submitted": false,
+   "submitted_date": null,
+   "submission_name": "",
+   "url_status": null,
+   "verified_at": "2026-12-24",
+   "kind": "공모전",
+   "eligibility_grade": "보류",
+   "amount": "",
+   "history_key": "",
+   "duplicate_merged": 1,
+   "dup_reasons": [
+    "url"
+   ]
+  },
+  {
+   "id": "wevity-113053",
+   "title": "서울특별시 치과의사회 대학생 홍보단 설덴프(서울덴탈프렌즈) 4기 모집",
+   "host": "서울특별시치과의사회",
+   "url": "https://www.wevity.com/?c=find&s=1&gub=1&gbn=view&gp=2&ix=113053",
+   "deadline": "2027-01-08",
+   "announce_date": "",
+   "category": "대외활동/서포터즈",
+   "tags": [
+    "대외활동/서포터즈"
+   ],
+   "owner": "조인규",
+   "source": "wevity",
+   "method": "홈페이지 접수",
+   "prize": "",
+   "vote_weight": 0,
+   "note": "D-16 접수중 조회 421",
+   "status": "open",
+   "result": "",
+   "sources": [
+    "wevity"
+   ],
+   "eligible": true,
+   "eligibility": "",
+   "already_submitted": false,
+   "submitted_date": null,
+   "submission_name": "",
+   "url_status": null,
+   "verified_at": "2026-12-24",
+   "kind": "공모전",
+   "eligibility_grade": "보류",
+   "amount": "",
+   "history_key": "",
+   "duplicate_merged": 1,
+   "dup_reasons": [
+    "url"
+   ]
+  },
+  {
+   "id": "wevity-113048",
+   "title": "2027년 iM대학생홍보대사 ﻿모집",
+   "host": "iM뱅크/iM사회공헌재단",
+   "url": "https://www.wevity.com/?c=find&s=1&gub=1&gbn=view&gp=2&ix=113048",
+   "deadline": "2027-01-10",
+   "announce_date": "",
+   "category": "대외활동/서포터즈",
+   "tags": [
+    "대외활동/서포터즈"
+   ],
+   "owner": "조인규",
+   "source": "wevity",
+   "method": "홈페이지 접수",
+   "prize": "",
+   "vote_weight": 0,
+   "note": "D-18 접수중 조회 1,149",
+   "status": "open",
+   "result": "",
+   "sources": [
+    "wevity"
+   ],
+   "eligible": true,
+   "eligibility": "",
+   "already_submitted": false,
+   "submitted_date": null,
+   "submission_name": "",
+   "url_status": null,
+   "verified_at": "2026-12-24",
+   "kind": "공모전",
+   "eligibility_grade": "보류",
+   "amount": "",
+   "history_key": "",
+   "duplicate_merged": 1,
+   "dup_reasons": [
+    "url"
+   ]
+  },
+  {
+   "id": "wevity-113047",
+   "title": "제20기 행복공감봉사단 모집 (~01/03)",
+   "host": "기획예산처 복권위원회",
+   "url": "https://www.wevity.com/?c=find&s=1&gub=1&gbn=view&gp=2&ix=113047",
+   "deadline": "2027-01-03",
+   "announce_date": "",
+   "category": "봉사활동",
+   "tags": [
+    "봉사활동"
+   ],
+   "owner": "조인규",
+   "source": "wevity",
+   "method": "홈페이지 접수",
+   "prize": "",
+   "vote_weight": 0,
+   "note": "D-11 접수중 조회 1,107",
+   "status": "open",
+   "result": "",
+   "sources": [
+    "wevity"
+   ],
+   "eligible": true,
+   "eligibility": "",
+   "already_submitted": false,
+   "submitted_date": null,
+   "submission_name": "",
+   "url_status": null,
+   "verified_at": "2026-12-24",
+   "kind": "공모전",
+   "eligibility_grade": "보류",
+   "amount": "",
+   "history_key": "",
+   "duplicate_merged": 1,
+   "dup_reasons": [
+    "url"
+   ]
+  },
+  {
+   "id": "wevity-113046",
+   "title": "2027 플레디스엔터테인먼트(PLEDIS) 아이돌 공개 오디션",
+   "host": "플레디스엔터테인먼트",
+   "url": "https://www.wevity.com/?c=find&s=1&gub=1&gbn=view&gp=2&ix=113046",
+   "deadline": "2027-01-14",
+   "announce_date": "",
+   "category": "예체능/미술/음악",
+   "tags": [
+    "예체능/미술/음악"
+   ],
+   "owner": "조인규",
+   "source": "wevity",
+   "method": "홈페이지 접수",
+   "prize": "",
+   "vote_weight": 0,
+   "note": "D-22 접수중 조회 1,162",
+   "status": "open",
+   "result": "",
+   "sources": [
+    "wevity"
+   ],
+   "eligible": true,
+   "eligibility": "",
+   "already_submitted": false,
+   "submitted_date": null,
+   "submission_name": "",
+   "url_status": null,
+   "verified_at": "2026-12-24",
+   "kind": "공모전",
+   "eligibility_grade": "보류",
+   "amount": "",
+   "history_key": "",
+   "duplicate_merged": 1,
+   "dup_reasons": [
+    "url"
+   ]
+  },
+  {
+   "id": "wevity-113043",
+   "title": "세이브더칠드런 서부지역본부 전북지역 아동권리옹호 서포터즈 활동 영세이버 18기 모집",
+   "host": "세이브더칠드런",
+   "url": "https://www.wevity.com/?c=find&s=1&gub=1&gbn=view&gp=2&ix=113043",
+   "deadline": "2027-01-22",
+   "announce_date": "",
+   "category": "대외활동/서포터즈",
+   "tags": [
+    "대외활동/서포터즈"
+   ],
+   "owner": "조인규",
+   "source": "wevity",
+   "method": "홈페이지 접수",
+   "prize": "",
+   "vote_weight": 0,
+   "note": "D-30 접수중 조회 976",
+   "status": "open",
+   "result": "",
+   "sources": [
+    "wevity"
+   ],
+   "eligible": true,
+   "eligibility": "",
+   "already_submitted": false,
+   "submitted_date": null,
+   "submission_name": "",
+   "url_status": null,
+   "verified_at": "2026-12-24",
+   "kind": "공모전",
+   "eligibility_grade": "보류",
+   "amount": "",
+   "history_key": "",
+   "duplicate_merged": 1,
+   "dup_reasons": [
+    "url"
+   ]
+  },
+  {
+   "id": "wevity-113040",
+   "title": "한국심장재단 대학생기자단 10기 모집 (내용수정)",
+   "host": "한국심장재단",
+   "url": "https://www.wevity.com/?c=find&s=1&gub=1&gbn=view&gp=2&ix=113040",
+   "deadline": "2027-01-17",
+   "announce_date": "",
+   "category": "대외활동/서포터즈",
+   "tags": [
+    "대외활동/서포터즈"
+   ],
+   "owner": "조인규",
+   "source": "wevity",
+   "method": "홈페이지 접수",
+   "prize": "",
+   "vote_weight": 0,
+   "note": "D-25 접수중 조회 982",
+   "status": "open",
+   "result": "",
+   "sources": [
+    "wevity"
+   ],
+   "eligible": true,
+   "eligibility": "",
+   "already_submitted": false,
+   "submitted_date": null,
+   "submission_name": "",
+   "url_status": null,
+   "verified_at": "2026-12-24",
+   "kind": "공모전",
+   "eligibility_grade": "보류",
+   "amount": "",
+   "history_key": "",
+   "duplicate_merged": 1,
+   "dup_reasons": [
+    "url"
+   ]
+  },
+  {
+   "id": "wevity-113038",
+   "title": "2027년 국세청 민생체감 세정혁신 국민자문단 모집",
+   "host": "국세청",
+   "url": "https://www.wevity.com/?c=find&s=1&gub=1&gbn=view&gp=2&ix=113038",
+   "deadline": "2027-01-06",
+   "announce_date": "",
+   "category": "대외활동/서포터즈",
+   "tags": [
+    "대외활동/서포터즈"
+   ],
+   "owner": "조인규",
+   "source": "wevity",
+   "method": "홈페이지 접수",
+   "prize": "",
+   "vote_weight": 0,
+   "note": "D-14 접수중 조회 120",
+   "status": "open",
+   "result": "",
+   "sources": [
+    "wevity"
+   ],
+   "eligible": true,
+   "eligibility": "",
+   "already_submitted": false,
+   "submitted_date": null,
+   "submission_name": "",
+   "url_status": null,
+   "verified_at": "2026-12-24",
+   "kind": "공모전",
+   "eligibility_grade": "보류",
+   "amount": "",
+   "history_key": "",
+   "duplicate_merged": 1,
+   "dup_reasons": [
+    "url"
+   ]
   }
  ],
- "history_synced_at": "2026-12-24T05:54:50+09:00"
+ "history_synced_at": "2026-12-24T06:09:23+09:00"
 }
