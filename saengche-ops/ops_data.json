@@ -1,0 +1,616 @@
+{
+  "meta": {
+    "title": "생체마스터 운영 오피스",
+    "subtitle": "생활스포츠지도사 2급 · 2027 같이 준비하는 페이스메이커",
+    "kicker": "SAENGCHE MASTER · CRITTER AGENT OFFICE",
+    "version": "1.0.0",
+    "dataAsOf": "2026-12-23",
+    "updatedAt": "2026-12-23T23:40:00+09:00",
+    "timezone": "Asia/Seoul",
+    "principle": "실측 데이터만 — 2026-12-23 23시 기준 실제 산출물·실측만 적고, 추정은 '예상'으로 표시합니다.",
+    "repo": "https://github.com/choinkue/jojo-content-factory",
+    "liveUrl": "https://choinkue.github.io/jojo-content-factory/saengche-ops/",
+    "note": "ops_data.json 하나만 바꾸면 오피스 전체가 갱신됩니다."
+  },
+  "brand": {
+    "youtube": {
+      "name": "생체마스터 | 2027 생활스포츠지도사 2급",
+      "handle": "@saengchemaster",
+      "url": "https://www.youtube.com/@saengchemaster",
+      "channelId": "UCpT6RAuEGNj4oS9xJPh4VvQ"
+    },
+    "instagram": {
+      "name": "생체마스터",
+      "handle": "@spo.master",
+      "url": "https://www.instagram.com/spo.master/"
+    },
+    "webapp": {
+      "name": "생체마스터 웹앱",
+      "url": "https://choinkue.github.io/saengche-master/",
+      "commit": "1b7328c"
+    }
+  },
+  "kpis": [
+    {
+      "id": "channels",
+      "label": "채널 3종",
+      "value": "3",
+      "unit": "CH",
+      "note": "유튜브 · 인스타 · 웹앱",
+      "tint": "#DFF1FF",
+      "ink": "#25618F",
+      "icon": "channels"
+    },
+    {
+      "id": "scripts",
+      "label": "대본 EP1~5",
+      "value": "5",
+      "unit": "편",
+      "note": "34분 27초 · 쇼츠 10컷",
+      "tint": "#FFF4C7",
+      "ink": "#8A6413",
+      "icon": "script"
+    },
+    {
+      "id": "assets",
+      "label": "배너·재생목록 완료",
+      "value": "LIVE",
+      "unit": "",
+      "note": "배너 2560×1440 · 재생목록 3",
+      "tint": "#DCF9F0",
+      "ink": "#1D6E60",
+      "icon": "banner"
+    },
+    {
+      "id": "gate",
+      "label": "90점 게이트",
+      "value": "90",
+      "unit": "/100",
+      "note": "7영역 · 과락 80% · H1~H6 0건",
+      "tint": "#FFE3E1",
+      "ink": "#953D39",
+      "icon": "gate"
+    },
+    {
+      "id": "gaps",
+      "label": "남은 구멍",
+      "value": "2",
+      "unit": "건",
+      "note": "노션 3곳 404 · 바이오 링크",
+      "tint": "#ECE4FF",
+      "ink": "#54379A",
+      "icon": "key"
+    }
+  ],
+  "flow": {
+    "order": ["coco", "momo", "lulu", "tori", "pinpin", "pipi"],
+    "legend": "코코 → 모모 → 루루 → 토리 → 핀핀 → 삐삐 → 다시 코코!"
+  },
+  "agents": [
+    {
+      "id": "momo",
+      "flowStep": 2,
+      "name": "모모",
+      "role": "기획·일정",
+      "species": "크림 토끼",
+      "pos": "top-center",
+      "color": "#FFF9EE",
+      "shade": "#F0D5A2",
+      "accent": "#E4B05A",
+      "ink": "#8A6526",
+      "soft": "#FFF3DB",
+      "status": "대기(공고 미발표)",
+      "statusTone": "wait",
+      "progress": 62,
+      "progressLabel": "EP1~EP5 기획 완료 · 2027 공고 감시 중",
+      "bubble": "공고 나오면 1분 만에 깨울게!",
+      "micro": "3줄기 기획 · D-92 · 공고 감시",
+      "detail": {
+        "tagline": "3줄기 채널 기획과 2027 공단 공고 감시 — 모든 날짜는 '2026 기준 예상'으로만 말합니다.",
+        "current": "2027 생활스포츠지도사 2급 시행계획은 12-23 기준 sqms.kspo.or.kr에 아직 공고되지 않았습니다. 모모는 공고를 기다리며, 공고가 뜨는 순간 웹앱 D-Day·일정과 EP1~EP5 설명란을 2026 기준에서 실제 공고 값으로 바꾸는 교체표를 준비해 두었습니다.",
+        "metrics": [
+          { "value": "D-92", "label": "예상 D-DAY", "note": "2026 기준 예상 일정 · 웹앱 카운트다운" },
+          { "value": "5", "label": "기획 완료 EP", "note": "EP1~EP5 풀 대본 팩" },
+          { "value": "3", "label": "줄기", "note": "필기 노하우 · 추가취득 · 보디·축구 실기·구술" },
+          { "value": "6/6", "label": "기준 고지", "note": "'2027 공고 전 · 2026 기준' 문구" }
+        ],
+        "outputs": [
+          { "title": "3줄기 채널 정체성 확정", "desc": "'직접 추가취득 준비하며 같이 가는 페이스메이커' + 필기 노하우 + 보디빌딩·축구 실기·구술. 과장·공포 마케팅 없이 실증빙 화면 녹화." },
+          { "title": "EP1~EP3 런치 팩", "desc": "제목 3안·키워드·썸네일·챕터·풀 대본·설명란·고정댓글·쇼츠 2컷다운까지 3편. 67KB · 719줄", "path": "work/saengche_master/youtube_3ep_pack.md" },
+          { "title": "EP4~EP5 실전 팩", "desc": "보디빌딩·축구 실기·구술 대본 2편. 60KB · 524줄. IFAB 26/27 개정 + 노션 공개 페이지 대조.", "path": "work/saengche_master/youtube_ep4_ep5_practical.md" },
+          { "title": "2026 기준 → 2027 예상 일정표", "desc": "필기 접수 3.26~3.30 · 필기 4.18 · 발표 5.8 · 실기·구술 접수 5.18~5.21 · 시험 5.26~7.10 · 발표 7.15 · 연수 등록 7.27~7.28 · 연수 8.1~10.18 · 최종 12.4" }
+        ],
+        "pipeline": [
+          { "title": "공고 감시", "desc": "월·목 20:00 피클 점검에서 sqms.kspo.or.kr 공지사항 확인" },
+          { "title": "공고 확인 → 교체", "desc": "웹앱 js/data.js D-Day·일정, EP1~EP5 대본·설명란·고정댓글 수치를 실제 공고 값으로 교체" },
+          { "title": "발행 후 진단", "desc": "+24h/+72h/D+7 지표를 표에 남기고 다음 편 기획에 반영" }
+        ],
+        "weaknesses": [
+          "2027 시행계획이 미공고라 날짜·금액이 전부 '2026 기준 예상' — 공고 후 EP1~EP5 전체 수치 교체가 필요.",
+          "일정·전형은 상위 롱폼 조회가 204회~1.4만으로 얕음 — 빈틈이지만 수요 자체가 적을 수 있어 첫 편 D+7로 검증."
+        ],
+        "improvements": [
+          "공고가 뜨면 30분 안에 교체표(일정·수수료·합격기준)를 만들어 웹앱·대본·고정댓글에 동시 반영.",
+          "EP1 업로드 전 sqms 공지 재확인 1줄을 체크리스트에 남김."
+        ],
+        "files": [
+          { "label": "EP1~EP3 런치 팩", "path": "work/saengche_master/youtube_3ep_pack.md" },
+          { "label": "EP4~EP5 실전 팩", "path": "work/saengche_master/youtube_ep4_ep5_practical.md" },
+          { "label": "파이프라인 설정", "path": "work/saengche_master/pipeline/config.json" },
+          { "label": "주간 점검 스케줄", "path": "scheduled-actions/📈-생체마스터-유튜브·공고-주간-점검/action.md" }
+        ],
+        "links": [
+          { "label": "공단 자격 조회 sqms", "url": "https://sqms.kspo.or.kr/" },
+          { "label": "생체마스터 웹앱", "url": "https://choinkue.github.io/saengche-master/" },
+          { "label": "YouTube @saengchemaster", "url": "https://www.youtube.com/@saengchemaster" }
+        ]
+      }
+    },
+    {
+      "id": "coco",
+      "flowStep": 1,
+      "name": "코코",
+      "role": "벤치마크",
+      "species": "스카이 캣",
+      "pos": "top-left",
+      "color": "#DFF1FF",
+      "shade": "#A6D7FA",
+      "accent": "#58AEEF",
+      "ink": "#25618F",
+      "soft": "#EAF6FF",
+      "status": "완료",
+      "statusTone": "done",
+      "progress": 100,
+      "progressLabel": "유튜브 90편+ 실측 스캔 · SOP 완성",
+      "bubble": "추가취득은 5년 전 4.3천뿐!",
+      "micro": "유튜브 90편+ 스캔 · 빈칸 3곳",
+      "detail": {
+        "tagline": "유튜브 90편+ 실측 스캔 → 잘되는 뼈대 6패턴 → 우리가 파고들 빈칸 3곳.",
+        "current": "2026-12-23 23:02~23:06 KST, 유튜브 검색 5개 키워드로 상위 롱폼·쇼츠 90편 이상을 실측했습니다. 조회·제목·길이·챕터·설명만 실측으로 옮기고 해석과 분리해 BENCHMARK_AND_SOP.md에 정리했습니다.",
+        "metrics": [
+          { "value": "90편+", "label": "실측 영상", "note": "검색 5키워드 · 2026-12-23 23:02~23:06" },
+          { "value": "6", "label": "잘되는 패턴", "note": "P1~P6 합격수기·과목선택·이론·속보·실기구술·반복청취" },
+          { "value": "3", "label": "빈칸", "note": "전형·일정 / 추가취득 / 따라 하기" },
+          { "value": "9", "label": "이식 규칙", "note": "B1~B9 · 주 1요소만 이식" }
+        ],
+        "findings": [
+          { "label": "추가취득", "value": "5년 전 4.3천", "note": "전용 영상이 사실상 5년 전 3:24·4.3천, 1년 전 5:12·6.8천뿐 → 블루오션" },
+          { "label": "전형·일정·접수", "value": "204~1.4만", "note": "롱폼 상위가 204회~1.4만, Shorts 최고 4.6만 → 빈틈" },
+          { "label": "N일 합격수기", "value": "15만", "note": "정슈슝 10일 합격수기 6:58 · 바벨남자 3.4만 · Shorts 6일 11만" },
+          { "label": "종목별 실기·구술", "value": "11만", "note": "오성TV 17:44 · 요무브 2.9만 · 이지스윔 9.3만" }
+        ],
+        "outputs": [
+          { "title": "BENCHMARK_AND_SOP.md", "desc": "339줄 — 잘되는 패턴 6, 가져올 9, 피할 것 8, BM1~BM5 30초 게이트, D+7 5줄 진단표, 주 1회 15분 스캔 루틴", "path": "work/saengche_master/pipeline/BENCHMARK_AND_SOP.md" },
+          { "title": "원자료 90편+", "desc": "제목·채널·조회·경과·길이·챕터·설명을 실측 그대로 기록", "path": "work/saengche_master/pipeline/_benchmark_raw_2026-12-23.md" },
+          { "title": "benchmark_log.md", "desc": "발행 전 BM1~BM5 / D+7 / 주간 스캔을 한 줄씩 쌓는 기록장", "path": "work/saengche_master/pipeline/benchmark_log.md" },
+          { "title": "검색 결과 스크린샷 4장", "desc": "썸네일 관찰 근거", "path": "work/saengche_master/pipeline/_benchmark_shots_2026-12-23/" }
+        ],
+        "pipeline": [
+          { "title": "스캔", "desc": "고정 2 + 로테이션 1 키워드 검색 → 실측 표에 기록" },
+          { "title": "해체", "desc": "새로 뜬 1편의 훅·전개·CTA를 5줄로 해체" },
+          { "title": "이식", "desc": "1개 요소만 다음 편에 적용 → D+7 결과를 기록장에 남김" }
+        ],
+        "weaknesses": [
+          "댓글·CTR·평균 시청시간은 수집하지 않음 — 문서에 [실측]과 [해석]을 분리 표기.",
+          "전형·일정은 상위 영상이 204회처럼 얕음 — 빈틈인지 수요 부재인지는 첫 3편 D+7로만 판단."
+        ],
+        "improvements": [
+          "EP1 발행 전 BM1~BM5 5줄을 benchmark_log.md에 실제로 채워 남김.",
+          "주 1회 15분 스캔으로 새로 뜬 1편을 해체하고 1요소만 이식."
+        ],
+        "files": [
+          { "label": "벤치마크 SOP", "path": "work/saengche_master/pipeline/BENCHMARK_AND_SOP.md" },
+          { "label": "실측 원자료", "path": "work/saengche_master/pipeline/_benchmark_raw_2026-12-23.md" },
+          { "label": "기록장", "path": "work/saengche_master/pipeline/benchmark_log.md" },
+          { "label": "스크린샷", "path": "work/saengche_master/pipeline/_benchmark_shots_2026-12-23/" }
+        ],
+        "links": [
+          { "label": "YouTube @saengchemaster", "url": "https://www.youtube.com/@saengchemaster" }
+        ]
+      }
+    },
+    {
+      "id": "lulu",
+      "flowStep": 3,
+      "name": "루루",
+      "role": "대본·캡션",
+      "species": "버터 병아리곰",
+      "pos": "top-right",
+      "color": "#FFF4C7",
+      "shade": "#FFD875",
+      "accent": "#EFB63A",
+      "ink": "#8A6413",
+      "soft": "#FFF8DC",
+      "status": "완료",
+      "statusTone": "done",
+      "progress": 100,
+      "progressLabel": "EP1~EP5 대본 34분 27초 · 비콘 DM 5종",
+      "bubble": "EP1~5 대본 완성! 34분 27초",
+      "micro": "대본 66블록 · 쇼츠 10컷 · DM 5종",
+      "detail": {
+        "tagline": "EP1~EP5 풀 대본 34분 27초 · 쇼츠 컷다운 10컷 · 비콘 DM 5종.",
+        "current": "5편 롱폼 대본(66블록)과 쇼츠 컷다운 10개 구간, 설명란·고정댓글·비콘 DM 5키워드 문구까지 완성. EP1~3 팩은 PASS(FAIL 0 · WARN 17 자리표시자), EP4~5 팩은 --strict PASS(FAIL 0 · WARN 0).",
+        "metrics": [
+          { "value": "34:27", "label": "롱폼 5편", "note": "6:52 · 7:05 · 6:45 · 6:50 · 6:55" },
+          { "value": "66", "label": "대본 블록", "note": "14 · 13 · 11 · 13 · 15" },
+          { "value": "10", "label": "쇼츠 컷다운", "note": "편당 2컷 · 22~25초 · 1080×1920" },
+          { "value": "5", "label": "비콘 DM", "note": "필기 · 전형 · 추가 · 보디 · 축구" }
+        ],
+        "outputs": [
+          { "title": "EP1 · 전형 — 6:52 · 14블록", "desc": "쇼츠 01:30–01:52 / 04:10–04:32 · 키워드 전형 · QA PASS(WARN 17)" },
+          { "title": "EP2 · 필기 — 7:05 · 13블록", "desc": "쇼츠 01:40–02:02 / 03:40–04:05 · 키워드 필기 · QA PASS(WARN 17)" },
+          { "title": "EP3 · 추가 — 6:45 · 11블록", "desc": "쇼츠 00:00–00:22 / 03:25–03:50 · 키워드 추가 · QA PASS(WARN 17)" },
+          { "title": "EP4 · 보디 — 6:50 · 13블록", "desc": "쇼츠 01:25–01:48 / 05:50–06:15 · 키워드 보디 · QA PASS --strict 0/0" },
+          { "title": "EP5 · 축구 — 6:55 · 15블록", "desc": "쇼츠 03:10–03:33 / 05:35–06:00 · 키워드 축구 · QA PASS --strict 0/0" },
+          { "title": "비콘 DM 5종 문구", "desc": "Smart Reply 5키워드 복붙 세트 · 공개 답글 3안 · 인앱 브라우저 안내 문장 · 금지어 0건", "path": "work/saengche_master/beacons_dm_5keywords.md" }
+        ],
+        "pipeline": [
+          { "title": "팩트 대조", "desc": "공단 2026 기준표 + 노션 보디·축구 공개 페이지 문구 1:1 대조" },
+          { "title": "대본 작성", "desc": "화면 지시 타임코드 · 오프닝 훅 → 3줄기 → 고정댓글 CTA" },
+          { "title": "자동 게이트", "desc": "qa_gate.py(--strict): 금지어 8종·기준 고지·내부 URL·제목/썸네일/챕터" }
+        ],
+        "weaknesses": [
+          "EP1~3 팩에 노션 공개 URL 자리표시자 17곳(WARN 17) — 필기·전형·추가 페이지가 아직 404.",
+          "EP4~5는 WARN 0이지만 IFAB 26/27·공단 화면 캡처로 실녹화 때 최종 대조 필요."
+        ],
+        "improvements": [
+          "노션 3곳 공개(200) → 자리표시자 17곳 교체 → qa_gate.py --strict WARN 0 목표."
+        ],
+        "files": [
+          { "label": "EP1~EP3 팩", "path": "work/saengche_master/youtube_3ep_pack.md" },
+          { "label": "EP4~EP5 팩", "path": "work/saengche_master/youtube_ep4_ep5_practical.md" },
+          { "label": "비콘 DM 5종", "path": "work/saengche_master/beacons_dm_5keywords.md" }
+        ],
+        "links": [
+          { "label": "YouTube @saengchemaster", "url": "https://www.youtube.com/@saengchemaster" }
+        ]
+      }
+    },
+    {
+      "id": "tori",
+      "flowStep": 4,
+      "name": "토리",
+      "role": "제작·편집",
+      "species": "민트 베어",
+      "pos": "bottom-right",
+      "color": "#DCF9F0",
+      "shade": "#8FE3CF",
+      "accent": "#37BFA6",
+      "ink": "#1D6E60",
+      "soft": "#E9FBF5",
+      "status": "진행중(실녹화 대기)",
+      "statusTone": "progress",
+      "progress": 55,
+      "progressLabel": "배너·재생목록·웹앱 LIVE · 실녹화 대기",
+      "bubble": "실녹화만 남았어! 컷다운 OK",
+      "micro": "배너 · 재생목록 3 · 웹앱 1b7328c",
+      "detail": {
+        "tagline": "클로드 코드 제작 라인 — 배너·재생목록·웹앱 퀴즈 LIVE, 실녹화가 오면 컷다운 대기.",
+        "current": "YouTube 배너(2560×1440)와 공개 재생목록 3개, 생체마스터 웹앱 '오늘의 필기 1문제' 퀴즈(1b7328c)까지 라이브. cut_shorts.sh와 qa_gate.py로 실녹화 원본이 오면 곧바로 9:16 쇼츠 컷다운을 뽑을 수 있게 대기 중입니다.",
+        "metrics": [
+          { "value": "2560×1440", "label": "배너", "note": "LIVE · 안전영역 698..1861 × 583..858" },
+          { "value": "3", "label": "재생목록", "note": "공개 3개 LIVE · 동영상 0개" },
+          { "value": "1b7328c", "label": "웹앱 배포", "note": "hero quiz · 오늘의 필기 1문제" },
+          { "value": "OK", "label": "cut_shorts.sh", "note": "bash -n 확인 · 1080×1920 컷다운" }
+        ],
+        "outputs": [
+          { "title": "YouTube 배너 LIVE", "desc": "2560×1440 PNG · 오프화이트 바탕 · 코발트 #1D6BFF · 딥 틸 #00B39E 에디토리얼 그리드. 안전영역 실측 통과.", "path": "downloads/saengchemaster_yt_banner_2560x1440.png" },
+          { "title": "공개 재생목록 3개", "desc": "① 2027 생체 2급 처음 시작 · ② 필기 노하우 · ③ 추가취득 · 보디·축구 실기·구술 (동영상 0개 — 첫 영상이 들어가면 채널 탭에 노출)" },
+          { "title": "생체마스터 웹앱 hero quiz", "desc": "feat/hero-quiz → main 머지 1b7328c. 오늘의 필기 1문제 3초 테스트 Q1/5 라이브 확인(390×844).", "path": "https://choinkue.github.io/saengche-master/" },
+          { "title": "cut_shorts.sh", "desc": "16:9 1080p 원본 + start + duration → 1080×1920 센터 크롭/블러 배경 9:16 컷다운 템플릿", "path": "work/saengche_master/pipeline/cut_shorts.sh" },
+          { "title": "qa_gate.py", "desc": "표준 라이브러리만 사용. 금지어·고지·내부 URL·제목·썸네일·챕터·웹앱 URL 검사", "path": "work/saengche_master/pipeline/qa_gate.py" }
+        ],
+        "pipeline": [
+          { "title": "실녹화", "desc": "대본 화면 지시 순서대로 공단 화면·노션·증빙·웹앱을 1080p로 캡처" },
+          { "title": "컷다운", "desc": "cut_shorts.sh로 쇼츠 10컷 9:16 생성 → 핀핀 R1 검수" },
+          { "title": "업로드", "desc": "롱폼 + 쇼츠 → 재생목록 배치 → @spo.master 동시 게시" }
+        ],
+        "weaknesses": [
+          "동영상 0개인 공개 재생목록은 채널 '재생목록' 탭에 노출되지 않음 — 첫 영상 업로드 시 즉시 추가 필요.",
+          "제작 라인은 실녹화 전이라 아직 영상 결과물 0편."
+        ],
+        "improvements": [
+          "EP1 업로드 직후 ① 재생목록 배치 ② 쇼츠 컷다운 1편 업로드 ③ @spo.master 동시 게시."
+        ],
+        "files": [
+          { "label": "컷다운 스크립트", "path": "work/saengche_master/pipeline/cut_shorts.sh" },
+          { "label": "배너 원본", "path": "downloads/saengchemaster_yt_banner_2560x1440.png" },
+          { "label": "배너 작업 기록", "path": "work/yt_banner_saengchemaster/RESULT.md" },
+          { "label": "QA 게이트", "path": "work/saengche_master/pipeline/qa_gate.py" }
+        ],
+        "links": [
+          { "label": "YouTube @saengchemaster", "url": "https://www.youtube.com/@saengchemaster" },
+          { "label": "생체마스터 웹앱", "url": "https://choinkue.github.io/saengche-master/" },
+          { "label": "재생목록 ① 처음 시작", "url": "https://www.youtube.com/playlist?list=PLefHQmsVpobA" },
+          { "label": "재생목록 ② 필기 노하우", "url": "https://www.youtube.com/playlist?list=PLXWxXTLTAWr8" },
+          { "label": "재생목록 ③ 추가취득·실기·구술", "url": "https://www.youtube.com/playlist?list=PLR2GZXjIOebE" }
+        ]
+      }
+    },
+    {
+      "id": "pinpin",
+      "flowStep": 5,
+      "name": "핀핀",
+      "role": "90점 검수",
+      "species": "코랄 시바햄",
+      "pos": "bottom-center",
+      "color": "#FFE3E1",
+      "shade": "#FFAFAB",
+      "accent": "#F07873",
+      "ink": "#953D39",
+      "soft": "#FFF0EF",
+      "status": "가동중",
+      "statusTone": "live",
+      "progress": 35,
+      "progressLabel": "90점 발행 허가제 가동 · EP1~EP5 R1 대기",
+      "bubble": "90점 넘어야 발행! 지금 R1 대기",
+      "micro": "H1~H6 0건 · 7영역 100점 · 과락 80%",
+      "detail": {
+        "tagline": "90점↑ 발행 허가제 — H1~H6 0건 + 7영역 100점 + 과락 80%.",
+        "current": "발행 허가제(RELEASE_GATE.md)와 자동 게이트(qa_gate.py)가 가동 중. EP1~EP5 대본 자동 검사는 PASS(EP1~3 WARN 17, EP4~5 WARN 0)지만, 실제 영상 R1 점수는 실녹화 전이라 아직 0건입니다.",
+        "metrics": [
+          { "value": "90", "label": "발행 승인선", "note": "100점 만점 기준" },
+          { "value": "7", "label": "채점 영역", "note": "20·15·20·15·10·10·10점" },
+          { "value": "80%", "label": "과락선", "note": "각 영역 배점의 80% 미만 금지" },
+          { "value": "6", "label": "절대 차단", "note": "H1~H6 걸리면 점수 무관 HOLD" }
+        ],
+        "outputs": [
+          { "title": "RELEASE_GATE.md", "desc": "H1~H6 절대 차단 · 100점 채점표(7영역·과락 80%) · PASS+/PASS/REVISE/HOLD 판정과 R2 재검수 규칙", "path": "work/saengche_master/pipeline/RELEASE_GATE.md" },
+          { "title": "qa_gate.py 실행 기록", "desc": "EP1~3 PASS — FAIL 0 · WARN 17(자리표시자) / EP4~5 PASS --strict — FAIL 0 · WARN 0 / 금지어 8종 0건" },
+          { "title": "AUDIT_AND_ADAPT.md", "desc": "파이프라인 감사 — 가져올 것·버릴 것·생체마스터 전용으로 새로 넣은 것", "path": "work/saengche_master/pipeline/AUDIT_AND_ADAPT.md" }
+        ],
+        "pipeline": [
+          { "title": "R1 채점", "desc": "H1~H6 차단 → 7영역 100점 채점 (강점 2 · 약점 2~3 · 수정 지시 타임코드)" },
+          { "title": "판정", "desc": "90점↑ & 차단 0 → PASS / 80~89 REVISE / 79↓·차단 → HOLD" },
+          { "title": "R2 재검수", "desc": "핀셋 수정 후 전체 게이트 재실행 · 2회 연속 반려 시 기획 단계 복귀" }
+        ],
+        "weaknesses": [
+          "실제 렌더 영상 R1 점수는 아직 0건 — 첫 실측 점수는 실녹화 후.",
+          "H2(마스킹)·H5(양산 티)·H6(오디오 LUFS)은 육안·ffmpeg 실측이라 자동 게이트만으로는 통과 불가."
+        ],
+        "improvements": [
+          "실녹화본 도착 → 30초 훅·오디오 -14 LUFS·자막 프레임을 먼저 실측하고 R1 표를 채움."
+        ],
+        "files": [
+          { "label": "발행 허가제", "path": "work/saengche_master/pipeline/RELEASE_GATE.md" },
+          { "label": "자동 게이트", "path": "work/saengche_master/pipeline/qa_gate.py" },
+          { "label": "파이프라인 감사", "path": "work/saengche_master/pipeline/AUDIT_AND_ADAPT.md" }
+        ],
+        "links": []
+      }
+    },
+    {
+      "id": "pipi",
+      "flowStep": 6,
+      "name": "삐삐",
+      "role": "관제·개선",
+      "species": "라벤더 구름",
+      "pos": "bottom-left",
+      "color": "#ECE4FF",
+      "shade": "#C3AEFF",
+      "accent": "#8B70EC",
+      "ink": "#54379A",
+      "soft": "#F4F0FF",
+      "status": "가동중",
+      "statusTone": "live",
+      "progress": 70,
+      "progressLabel": "월·목 20:00 점검 가동 · 다음 12-24 20:01",
+      "bubble": "다음 점검 12/24 20:01!",
+      "micro": "월·목 20:00 · 5대 레버 · 구멍 2건",
+      "detail": {
+        "tagline": "월·목 20:00 피클 점검 — 공고 감시 · 5대 알고리즘 신호 · +24h/+72h/D+7 진단.",
+        "current": "피클 정기 점검이 등록됐습니다(2026-12-23 23:08 KST). 다음 실행은 2026-12-24 20:01. 공고·새 영상·퍼널 변화가 없으면 조용히 넘어가고, 다음 편에 바로 적용할 보완점이 있을 때만 보고합니다.",
+        "metrics": [
+          { "value": "12-24 20:01", "label": "다음 점검", "note": "월·목 20:00 · Asia/Seoul" },
+          { "value": "5", "label": "알고리즘 레버", "note": "훅 · CTR · 브리지 · 루프 · 대화량" },
+          { "value": "3", "label": "진단 시점", "note": "+24h · +72h · D+7" },
+          { "value": "2", "label": "열린 구멍", "note": "노션 DM 3곳 404 · 인스타 바이오 링크" }
+        ],
+        "levers": [
+          "① 0~5초 훅 · 초반 30초 유지율",
+          "② +24h CTR · 제목/썸네일 A/B 교체",
+          "③ 쇼츠 → 롱폼 '관련 동영상' 브리지",
+          "④ 최종 화면 · 고정댓글 연속 시청 루프",
+          "⑤ 댓글 답글 · 커뮤니티 투표 대화량"
+        ],
+        "blockers": [
+          { "label": "노션 DM 3곳 404", "note": "필기·전형·추가 — 22:00 실렌더 기준 공개 2/5곳" },
+          { "label": "인스타 바이오 유튜브 링크 없음", "note": "@spo.master 바이오에 @saengchemaster 링크 추가" }
+        ],
+        "outputs": [
+          { "title": "주간 점검 스케줄", "desc": "생체마스터 유튜브·공고 주간 점검 — 월·목 20:00 · next_run_at 2026-12-24T11:01Z = 20:01 KST", "path": "scheduled-actions/📈-생체마스터-유튜브·공고-주간-점검/action.md" },
+          { "title": "점검 4항목", "desc": "① 2027 시행계획 공고 감시 ② 채널 실측 + 5대 알고리즘 신호 진단 ③ 벤치마크 1편 해체 ④ 퍼널 막힘 점검" },
+          { "title": "열린 구멍 2건 추적", "desc": "노션 DM 3곳(필기·전형·추가) 404 · @spo.master 바이오 유튜브 링크 — 사용자 손으로 닫히면 다음 점검에서 확인" }
+        ],
+        "pipeline": [
+          { "title": "감시", "desc": "sqms 공지 + @saengchemaster 공개 상태 + 노션 5곳/바이오" },
+          { "title": "진단", "desc": "새 영상 +24h/+72h/D+7 → 5대 신호별 즉시 보완점 1~2개" },
+          { "title": "보고", "desc": "새 공고·진단·퍼널 변화·구체 보완점 있을 때만 카드 / 없으면 [silent]" }
+        ],
+        "weaknesses": [
+          "첫 영상이 아직 0개라 +24h/+72h/D+7 진단은 미실행 상태.",
+          "노션 3곳 공개와 인스타 바이오 링크는 피클 밖(사용자 손)이라 자동으로 닫을 수 없음."
+        ],
+        "improvements": [
+          "12-24 20:01 첫 점검에서 공고 여부·노션 3곳 공개·바이오 링크를 한 줄로 확인."
+        ],
+        "files": [
+          { "label": "주간 점검 스케줄", "path": "scheduled-actions/📈-생체마스터-유튜브·공고-주간-점검/action.md" },
+          { "label": "비콘·노션 점검표", "path": "work/saengche_master/beacons_dm_5keywords.md" }
+        ],
+        "links": [
+          { "label": "YouTube @saengchemaster", "url": "https://www.youtube.com/@saengchemaster" },
+          { "label": "인스타그램 @spo.master", "url": "https://www.instagram.com/spo.master/" },
+          { "label": "공단 자격 조회 sqms", "url": "https://sqms.kspo.or.kr/" }
+        ]
+      }
+    }
+  ],
+  "episodes": [
+    {
+      "ep": "EP1",
+      "keyword": "전형",
+      "title": "2027 생활스포츠지도사 2급 일정·응시 전형·비용 총정리 (2026년 기준)",
+      "format": "롱폼 6:52 · 14블록",
+      "shots": "쇼츠 2컷 · 01:30–01:52 / 04:10–04:32",
+      "thumbnail": "전형 30초 판별",
+      "color": "#1D6BFF",
+      "qa": "PASS · WARN 17",
+      "qaTone": "warn",
+      "qaNote": "FAIL 0 · 자리표시자 17곳",
+      "gate": "R1 대기",
+      "gateTone": "wait",
+      "next": "노션 전형 페이지 공개 → 자리표시자 교체 → 실녹화",
+      "done": 3
+    },
+    {
+      "ep": "EP2",
+      "keyword": "필기",
+      "title": "2027 생활스포츠지도사 2급 필기 2주 합격 전략 — 7과목 중 뭐 고르고 어떻게 버릴까",
+      "format": "롱폼 7:05 · 13블록",
+      "shots": "쇼츠 2컷 · 01:40–02:02 / 03:40–04:05",
+      "thumbnail": "7과목 → 5과목",
+      "color": "#1D6BFF",
+      "qa": "PASS · WARN 17",
+      "qaTone": "warn",
+      "qaNote": "FAIL 0 · 자리표시자 17곳",
+      "gate": "R1 대기",
+      "gateTone": "wait",
+      "next": "노션 필기 페이지 공개 → 자리표시자 교체 → 실녹화",
+      "done": 3
+    },
+    {
+      "ep": "EP3",
+      "keyword": "추가",
+      "title": "2027 생활스포츠지도사 2급 추가취득 — 필기 면제 조건과 진짜 함정 3가지",
+      "format": "롱폼 6:45 · 11블록",
+      "shots": "쇼츠 2컷 · 00:00–00:22 / 03:25–03:50",
+      "thumbnail": "추가취득 함정 3",
+      "color": "#00B39E",
+      "qa": "PASS · WARN 17",
+      "qaTone": "warn",
+      "qaNote": "FAIL 0 · 자리표시자 17곳",
+      "gate": "R1 대기",
+      "gateTone": "wait",
+      "next": "노션 추가 페이지 공개 → 자리표시자 교체 → 실녹화",
+      "done": 3
+    },
+    {
+      "ep": "EP4",
+      "keyword": "보디",
+      "title": "2027 생활스포츠지도사 2급 보디빌딩 실기·구술 — 채점자가 보는 핵심 포인트",
+      "format": "롱폼 6:50 · 13블록",
+      "shots": "쇼츠 2컷 · 01:25–01:48 / 05:50–06:15",
+      "thumbnail": "포즈 7개 감점",
+      "color": "#1D6BFF",
+      "qa": "PASS --strict · 0/0",
+      "qaTone": "pass",
+      "qaNote": "FAIL 0 · WARN 0",
+      "gate": "R1 대기",
+      "gateTone": "wait",
+      "next": "보디 공개 페이지·IFAB 26/27 캡처 → 실녹화",
+      "done": 3
+    },
+    {
+      "ep": "EP5",
+      "keyword": "축구",
+      "title": "2027 생활스포츠지도사 2급 축구 실기·구술 — 옛 답으로 말하면 감점되는 포인트",
+      "format": "롱폼 6:55 · 15블록",
+      "shots": "쇼츠 2컷 · 03:10–03:33 / 05:35–06:00",
+      "thumbnail": "6초 → 8초",
+      "color": "#E23B12",
+      "qa": "PASS --strict · 0/0",
+      "qaTone": "pass",
+      "qaNote": "FAIL 0 · WARN 0",
+      "gate": "R1 대기",
+      "gateTone": "wait",
+      "next": "축구 공개 페이지·IFAB 26/27 캡처 → 실녹화",
+      "done": 3
+    }
+  ],
+  "gate": {
+    "name": "90점 발행 허가제",
+    "rule": "H1~H6 절대 차단 0건 AND 100점 만점 90점 이상 AND 7영역 과락(80%) 없음",
+    "status": "R1 채점 대기 · 실녹화 전",
+    "statusNote": "EP1~EP5 대본 자동검사 PASS 5/5 (EP1~3 WARN 17 · EP4~5 WARN 0) · 실제 영상 R1 점수는 실녹화 후",
+    "target": 90,
+    "blockers": [
+      { "id": "H1", "title": "금지어 8종 노출", "check": "python3 qa_gate.py --strict exit 0", "mode": "자동" },
+      { "id": "H2", "title": "실명·학교·회사·연락처·개인번호 미마스킹", "check": "원본 해상도 프레임·자막 전수 육안", "mode": "육안" },
+      { "id": "H3", "title": "2027 시행계획 공고 전 / 2026 기준 고지 누락", "check": "qa_gate.py + 오프닝·설명란 확인", "mode": "자동" },
+      { "id": "H4", "title": "죽은 링크·내부 링크(app.notion.com/p/)·미교체 자리표시자", "check": "로그아웃 브라우저 HTTP 200 & 실렌더", "mode": "자동" },
+      { "id": "H5", "title": "AI 얼굴·아바타 양산, 자극·공포 마케팅, 판매 티", "check": "초반 30초 + 전체 스틸 프레임 확인", "mode": "육안" },
+      { "id": "H6", "title": "오디오 결함 — 깨짐·무음 2초+·음량 편차", "check": "ffmpeg loudnorm 실측 −14 ± 1.5 LUFS", "mode": "실측" }
+    ],
+    "areas": [
+      { "n": 1, "name": "첫 5초 훅 & 초반 30초 유지력", "max": 20, "floor": 16, "desc": "결론·함정·실제 자격증 증거(8) · 인사 군더더기 0초(4) · 30초 안에 얻는 것 명시(8)" },
+      { "n": 2, "name": "진정성 · 실감 톤", "max": 15, "floor": 12, "desc": "AI 양산형 문체 0%(5) · 직접 준비·보유 근거(5) · 과장·훈계 없는 말투(5)" },
+      { "n": 3, "name": "정보 정확성 · 실무 깊이", "max": 20, "floor": 16, "desc": "공단 공식 근거·숫자(8) · 구체적 예시(7) · 흔한 함정·옛 답 대비(5)" },
+      { "n": 4, "name": "화면 완성도 · 최신 트렌드 호흡", "max": 15, "floor": 12, "desc": "1080p 선명도(4) · 2~4초 전환·핵심 단어 컬러 자막·스텝 배지(6) · 정지 6초 초과 없음(5)" },
+      { "n": 5, "name": "오디오 품질", "max": 10, "floor": 8, "desc": "−14 LUFS 근접·노이즈 없음(5) · 자연스러운 강약·280~330자/분(5)" },
+      { "n": 6, "name": "패키징 (제목·썸네일·검색)", "max": 10, "floor": 8, "desc": "제목 60자 이내·앞 24자 검색어·3안(4) · 썸네일 10자 이내 고대비(4) · 챕터 00:00·태그(2)" },
+      { "n": 7, "name": "알고리즘 연결 · 전환 동선", "max": 10, "floor": 8, "desc": "쇼츠 2컷다운·관련 동영상(4) · 최종 화면 연속 루프(3) · 고정댓글 키워드·살아 있는 노션(3)" }
+    ],
+    "verdicts": [
+      { "range": "95~100", "label": "PASS+", "desc": "최우선 발행 · D+7 기록장 등록", "tone": "pass" },
+      { "range": "90~94", "label": "PASS", "desc": "발행 승인 · 보완점 1개 메모 후 다음 편 반영", "tone": "pass" },
+      { "range": "80~89", "label": "REVISE", "desc": "반려 · 약점 핀셋 수정 → R2 재채점", "tone": "revise" },
+      { "range": "79 이하 · H1~H6 1건+", "label": "HOLD", "desc": "전면 반려 · 재구성 → R2 재채점", "tone": "hold" }
+    ],
+    "loop": [
+      { "step": "R1", "title": "채점", "desc": "H1~H6 → 7영역 · 강점 2 · 약점 2~3 · 수정 지시 타임코드" },
+      { "step": "판정", "title": "PASS / REVISE / HOLD", "desc": "90점↑ & 차단 0 → 발행 · 아니면 반려" },
+      { "step": "수정", "title": "핀셋 수정", "desc": "약점 항목만 정확한 타임코드·문장으로" },
+      { "step": "R2", "title": "재검수", "desc": "전체 게이트 재실행 · 2회 연속 반려 시 기획 복귀" }
+    ]
+  },
+  "gaps": {
+    "ownerTaps": [
+      {
+        "id": "notion",
+        "badge": "OWNER TAP 1",
+        "title": "노션 필기·전형·추가 3곳 웹에 게시 ON",
+        "why": "22:00 실렌더 기준 5곳 중 공개는 보디·축구 2곳뿐. 나머지 3곳은 404라 비콘 자동 DM을 걸면 빈 페이지가 갑니다.",
+        "steps": [
+          "노션에서 필기·전형·추가 페이지 열기",
+          "공유 → 웹에 게시 켜기",
+          "공개 URL이 200으로 열리는지 확인 → 비콘 Smart Reply 필기·전형·추가 활성화"
+        ],
+        "impact": "열린 구멍 1건 닫힘 · EP1~3 자리표시자 17곳 교체 가능 → H4 해소"
+      },
+      {
+        "id": "bio",
+        "badge": "OWNER TAP 2",
+        "title": "@spo.master 인스타 바이오에 유튜브 링크 추가",
+        "why": "인스타 → 유튜브 @saengchemaster 연결이 아직 없어서 유입이 한 방향에서 끊깁니다.",
+        "steps": [
+          "@spo.master 프로필 편집",
+          "링크에 https://www.youtube.com/@saengchemaster 추가",
+          "저장 후 프로필에서 링크 확인"
+        ],
+        "impact": "인스타 → 유튜브 · 웹앱 퍼널 한 줄 연결"
+      }
+    ],
+    "auto": [
+      { "title": "다음 정기 점검", "value": "2026-12-24 20:01", "note": "삐삐 · 월·목 20:00" },
+      { "title": "R1 검수 대기", "value": "EP1~EP5", "note": "핀핀 · 실녹화 후 즉시" },
+      { "title": "2027 시행계획 공고 감시", "value": "미공고", "note": "모모 · sqms.kspo.or.kr" }
+    ],
+    "sequence": [
+      "노션 3곳 웹에 게시 ON",
+      "EP1~EP3 자리표시자 17곳 교체",
+      "EP1 실녹화 → R1 채점",
+      "발행 + 쇼츠 1컷 + @spo.master 동시 게시"
+    ],
+    "links": [
+      { "label": "YouTube @saengchemaster", "handle": "생체마스터 | 2027 생활스포츠지도사 2급", "url": "https://www.youtube.com/@saengchemaster", "tint": "#FFE3E1", "ink": "#953D39", "tag": "유튜브" },
+      { "label": "생체마스터 웹앱", "handle": "choinkue.github.io/saengche-master", "url": "https://choinkue.github.io/saengche-master/", "tint": "#DFF1FF", "ink": "#25618F", "tag": "웹앱" },
+      { "label": "인스타그램 @spo.master", "handle": "매일 1편 · 무료 정리본 DM", "url": "https://www.instagram.com/spo.master/", "tint": "#ECE4FF", "ink": "#54379A", "tag": "인스타" }
+    ],
+    "notes": [
+      "노션 공개 상태: 보디·축구 200 / 필기·전형·추가 404 (2026-12-23 22:00 실렌더)",
+      "유튜브 재생목록 3개는 공개지만 동영상 0개 → 첫 영상이 들어가면 채널 재생목록 탭에 노출",
+      "2027 시행계획은 12-23 기준 sqms.kspo.or.kr 미공고 — 모든 일정은 2026 기준 예상"
+    ]
+  }
+}
