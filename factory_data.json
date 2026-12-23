@@ -182,7 +182,7 @@
     }
   },
   "changelog": [
-    { "date": "2026-12-24", "text": "공모전 스튜디오 v3 P0 고도화 — 무인증 한국 수집기 5곳(씽굿·위비티·올콘·모두의 광장·소상공인24)·기제출 이력 자동 대조(submission_history.json)·2중 중복 제거·지원금/자격 필터·캘린더(.ics·구글 캘린더)·제출 완료 원클릭 · 실측 100건 피드 · E2E 346/346·UI 34/34", "id": "contest-studio-v3" },
+    { "date": "2026-12-24", "text": "공모전 스튜디오 v3 P0 고도화 — 무인증 한국 수집기 5곳(씽굿·위비티·올콘·모두의 광장·소상공인24)·기제출 이력 자동 대조(submission_history.json)·2중 중복 제거·지원금/자격 필터·캘린더(.ics·구글 캘린더)·제출 완료 원클릭 · 실측 124건 피드 · E2E 346/346·UI 34/34", "id": "contest-studio-v3" },
     { "date": "2026-12-23", "text": "생체마스터 3D 운영 오피스 공개 — 크리터 에이전트 6마리 · EP1~EP5 파이프라인 · 90점 발행 허가제 · 남은 구멍 2건", "id": "saengche-ops-office" },
     { "date": "2026-12-22", "text": "공모전 스튜디오 v3 — 실데이터 29건 피드(GitHub Pages 원격 동기화)·제출완료/자격제한 표시·E2E 314/314·UI 27/27", "id": "contest-studio-v3" },
     { "date": "2026-12-22", "text": "공모전 자동 스튜디오 v3 — 8단계·90점 4대 다중 검수·AI티/메타 정리·Cloudflare 원격 접속", "id": "contest-studio-v3" },
@@ -544,7 +544,7 @@
       "team": "sorage",
       "emoji": "🏆",
       "name": "공모전 자동 스튜디오 v3",
-      "summary": "수상작 역분석·진짜 경험 매칭·90점 4대 다중 검수·AI티/파일 흔적 제거·인라인 수정·Cloudflare 원격 접속까지 8단계로 돕는 로컬 대시보드(127.0.0.1:8787). 무인증 한국 수집기 5곳으로 갱신되는 실데이터 공모전 100건 피드 + 기제출 이력 자동 대조 + GitHub Pages 원격 동기화.",
+      "summary": "수상작 역분석·진짜 경험 매칭·90점 4대 다중 검수·AI티/파일 흔적 제거·인라인 수정·Cloudflare 원격 접속까지 8단계로 돕는 로컬 대시보드(127.0.0.1:8787). 무인증 한국 수집기 5곳(씽굿·위비티·올콘·모두의 광장·소상공인24)으로 갱신되는 실데이터 공모전 124건 피드 + 기제출 이력 자동 대조 + GitHub Pages 원격 동기화.",
       "tags": ["PC 설치", "공모전", "HWPX", "8단계 파이프라인", "AI티 0건", "Cloudflare Tunnel", "실데이터 피드", "원격 동기화", "내장 수집기", "기제출 이력 자동 대조", "캘린더 .ics"],
       "updated": "2026-12-24",
       "pipeline": [
@@ -553,10 +553,10 @@
         { "label": "검수", "title": "⑥ 90점 4대 다중 검수 게이트 (최대 3라운드)", "desc": "심사위원 4관점 90점(현장성·실현가능성·법령/예산정합성·반론방어) · AI-티 린터 64종 0건(burstiness·구체성) · 어절 3-gram 유사도 ≤12% · 파일 무결성(HWPX 서식 보존·서명 PNG 합성·PDF 메타 흔적 제거)" },
         { "label": "결과", "title": "⑦ 인라인 수정·즉시 재조판 → ⑧ 맞춤 제출·사후 추적", "desc": "대시보드에서 제목·본문·명의를 고치면 재검수·양식 재생성, 비로그인 폼·이메일은 규격 파일 첨부·미리보기까지 준비 — 최종 제출은 직접 확인 후" }
       ],
-      "howTo": ["드라이브에서 install_contest_studio_v3.bat 다운로드 후 더블클릭(패키지 내장 · 기존 output·winners_kb 보존, 코드만 백업)", "start_contest_studio_v3.bat → http://127.0.0.1:8787/ · 8단계 실시간 점등·라운드 점수·무결성 배지 5종", "📡 통합 피드: 설치 직후 실데이터 100건 표시(응모가능 73 · 제출완료/발표대기 14 · 자격제한 13 · 공모전 76/지원금 11/정책제안 7/설문 6) · [🔄 공모전 업데이트] 때 내장 수집기(씽굿·위비티·올콘·모두의 광장·소상공인24) 실행 + https://choinkue.github.io/jojo-content-factory/data/contests_feed.json 병합(오프라인 시 로컬 폴백)", "폰에서 원격 접속: start_remote_tunnel.bat → cloudflared 안내·6자리 PIN(studio_pin.txt) 자동 생성 후 trycloudflare 주소 접속", "📆 일정 캘린더(.ics·일정별 구글 캘린더 추가) · 피드 카드 [✉ 제출 완료] 원클릭 → 피드 원본·submission_history.json·캘린더 동시 갱신 · 유형/자격 필터", "E2E 346/346 · 헤드리스 UI 34/34 PASS(12-24) · 스크린샷 shot_v3_feed_real.png·shot_v3_calendar.png · 로컬 폴더: work/contest_studio_v3"],
+      "howTo": ["드라이브에서 install_contest_studio_v3.bat 다운로드 후 더블클릭(패키지 내장 · 기존 output·winners_kb 보존, 코드만 백업)", "start_contest_studio_v3.bat → http://127.0.0.1:8787/ · 8단계 실시간 점등·라운드 점수·무결성 배지 5종", "📡 통합 피드: 설치 직후 실데이터 124건 표시(응모가능 97 · 제출완료/발표대기 14 · 자격제한 13 · 공모전 100/지원금 11/정책제안 7/설문 6) · [🔄 공모전 업데이트] 때 내장 수집기(씽굿·위비티·올콘·모두의 광장·소상공인24) 실행 + https://choinkue.github.io/jojo-content-factory/data/contests_feed.json 병합(오프라인 시 로컬 폴백)", "폰에서 원격 접속: start_remote_tunnel.bat → cloudflared 안내·6자리 PIN(studio_pin.txt) 자동 생성 후 trycloudflare 주소 접속", "📆 일정 캘린더(.ics·일정별 구글 캘린더 추가) · 피드 카드 [✉ 제출 완료] 원클릭 → 피드 원본·submission_history.json·캘린더 동시 갱신 · 유형/자격 필터", "E2E 346/346 · 헤드리스 UI 34/34 PASS(12-24) · 스크린샷 shot_v3_feed_real.png·shot_v3_calendar.png · 로컬 폴더: work/contest_studio_v3"],
       "links": [
         { "label": "설치 BAT", "kind": "drive", "url": "https://drive.google.com/file/d/1m879GI5CmDk18JI_AnoBxh4XZjvXtgSc/view?usp=drivesdk" },
-        { "label": "스튜디오 ZIP (175 KB)", "kind": "drive", "url": "https://drive.google.com/file/d/1bGaJSRyRU3xs7hbBF4Ynz_nl2HE6TLRi/view?usp=drivesdk" },
+        { "label": "스튜디오 ZIP (178 KB)", "kind": "drive", "url": "https://drive.google.com/file/d/1bGaJSRyRU3xs7hbBF4Ynz_nl2HE6TLRi/view?usp=drivesdk" },
         { "label": "설치 README", "kind": "drive", "url": "https://drive.google.com/file/d/1_MNxXw_gLpjMdaptKJK26ZoZc_Futhd3/view?usp=drivesdk" },
         { "label": "실데이터 피드 JSON", "kind": "live", "url": "https://choinkue.github.io/jojo-content-factory/data/contests_feed.json" }
       ]
