@@ -194,7 +194,7 @@
    "job": "오픈소스·API 설치 점검·헬스체크",
    "recent": "에어코리아 보류(서비스키 필요), 그 외 스모크 완료",
    "path": "pipeline/TOOLS-STATUS.md",
-   "next_cron": "상시 점검 · 레이더 08:30 전",
+   "next_cron": "3시간 간격 경량 체크",
    "todo": "에어코리아 serviceKey 확보 시 연동"
   },
   {
@@ -207,7 +207,7 @@
    "job": "전국 대회·공고 스캔 (무료/페이백/이색 우선)",
    "recent": "스카우트 4건 (pipeline.scouted)",
    "path": "jorun_pick_scorecard.json",
-   "next_cron": "매일 08:30 · 15:00",
+   "next_cron": "3시간 간격 경량 체크",
    "todo": "무료 대회 실측 1건 확보"
   },
   {
@@ -220,7 +220,7 @@
    "job": "취소·변경·신규 속보 30분 내 초안",
    "recent": "대구마라톤 3차 결제 마감 오늘 23:59",
    "path": "jorun_pick_scorecard.json · category_lists.breaking_issue",
-   "next_cron": "매일 08:30 · 15:00 레이더 연동",
+   "next_cron": "3시간 간격 경량 체크",
    "todo": "기발행 반복 여부 확인 후 속보 판정"
   },
   {
@@ -259,7 +259,7 @@
    "job": "유입 릴스 0~3초 훅·대본",
    "recent": "오늘 발행 1건 (전북 편 07:00)",
    "path": "channels.instagram.latest_url",
-   "next_cron": "월·목 09:30 제작",
+   "next_cron": "매일 09:30 제작",
    "todo": "릴스 유입 / 캐러셀 저장·공유 분리 적용"
   },
   {
@@ -272,7 +272,7 @@
    "job": "저장용 대회정보 캐러셀 편집",
    "recent": "캐러셀 스모크 산출물",
    "path": "qa/smoke/carousel.png",
-   "next_cron": "월·목 09:30 제작",
+   "next_cron": "매일 09:30 제작",
    "todo": "김해 부추 첫 편성 확정 대기"
   },
   {
@@ -343,16 +343,16 @@
  ],
  "crons": [
   {
+   "time": "3시간",
+   "label": "속보 레이더 경량 체크"
+  },
+  {
    "time": "07:00",
    "label": "스레드 아침 D-Day"
   },
   {
-   "time": "08:30",
-   "label": "레이더 스캔"
-  },
-  {
    "time": "09:30",
-   "label": "편성·제작 (월·목)"
+   "label": "편성·제작 (매일)"
   },
   {
    "time": "11:00",
@@ -364,7 +364,7 @@
   },
   {
    "time": "15:00",
-   "label": "속보 레이더"
+   "label": "벤치마킹·트렌드 마이닝"
   },
   {
    "time": "19:00",
