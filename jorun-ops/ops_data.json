@@ -7,10 +7,10 @@
    "avg_views": null
   },
   "free": {
-   "avg_saves": null,
-   "avg_shares": null,
-   "avg_views": null,
-   "note": "발행 이력 없음"
+   "avg_saves": 0,
+   "avg_shares": 0,
+   "avg_views": 127,
+   "sample": "금산 릴스 2026-12-24 19:46 실측 (게시 2시간40분)"
   },
   "major_regional": {
    "avg_saves": 0,
@@ -34,40 +34,59 @@
   "instagram": {
    "delta_vs_prev_day": null,
    "followers": 0,
-   "followers_measured_at": "2026-12-23",
+   "followers_measured_at": "2026-12-24 19:46 KST 실측",
    "handle": "@jorun_pick",
-   "latest_published_at": "2026-12-24T07:00:03+09:00",
-   "latest_url": "https://www.instagram.com/reel/DhSiuJNzxts/",
-   "posts": 11
+   "latest_published_at": "2026-12-24T21:00:03+09:00",
+   "latest_url": "https://www.instagram.com/reel/DhUxR7GJWiA/",
+   "posts": 13,
+   "views_ceiling_note": "정상 릴스 7편 Views 114~127, 금산 127 역대 최고·저장0·공유0 (2026-12-24 19:46 실측)"
   },
   "threads": {
    "delta_vs_prev_day": null,
    "handle": "@jorun_pick",
-   "latest_url": "https://www.threads.com/@jojo.__.life/post/DhSkeJbkzrN",
-   "note": "핸들 변경 전 URL, 신규 게시부터 @jorun_pick"
+   "latest_url": "https://www.threads.com/@jorun_pick/post/DhVQymTCQ0R",
+   "note": "철원 동시게시 완료 2026-12-24 21시 이후"
   }
  },
  "latest_qa": {
-  "contact_sheet_path": null,
-  "fact_source_url": "https://2027banbanrun.gangjinsports.co.kr/",
-  "rejection_reason": "전북 편 그리드 썸네일 영상 프레임 적용(2026-12-24 실측), 앱 커버 교체 필요",
-  "score": null
+  "score": 93,
+  "title": "철원 알통구보 릴스 QA 93/100, 단 그리드 커버 미적용",
+  "contact_sheet_path": "deliveries/cheorwon-altong/contact_sheet.png",
+  "fact_source_url": "https://winterrun.co.kr/",
+  "rejection_reason": "예약 게시 그리드 썸네일 영상 첫 프레임 실측(2026-12-24 21:10) — 앱 커버 교체 필요. 하드 게이트: 릴스 바로 게시 원칙, 게시 후 그리드 실측 전 완료 보고 금지"
  },
  "next_actions": [
-  "릴스 유입 / 캐러셀 저장·공유 포맷 분리 적용",
-  "김해 부추 공식 URL·접수기간 재확인 후 첫 편성 확정",
-  "무료 대회 레이더에서 실측 1건 확보"
+  "철원 그리드 커버 앱 교체 + AI 라벨 켜기",
+  "내일 순서 결정: 김해 부추·울산 고래 릴스(QA 92 준비 완료, 바로 게시 원칙)",
+  "구미 박정희 저장·공유 캐러셀 후보 공식 재확인",
+  "조회 120 천장 돌파: 저장·공유 신호 만들기"
  ],
  "overall_status": "YELLOW",
  "pipeline": {
-  "awaiting_approval": 0,
+  "awaiting_approval": 2,
   "editing": 0,
-  "published_today": 1,
+  "published_today": 3,
   "qa_fail_retries": 0,
-  "qa_pass": 0,
-  "scouted": 4
+  "qa_pass": 2,
+  "scouted": 6
  },
  "upcoming_events": [
+  {
+   "category": "free",
+   "name": "금산 무료 초청 런 (발행 완료)",
+   "official_url": "https://mara1080.com/event/a78b48b3-2703-4fda-bdc7-5598f5154fc5",
+   "race_date": "2027-01-16",
+   "registration_closes_at": "2027-01-07T06:00:00+09:00",
+   "note": "페이백 실질 0원, 상품권 사용처·유효기간 미확인"
+  },
+  {
+   "category": "novelty",
+   "name": "철원 똥바람 알통구보 (발행 완료)",
+   "official_url": "https://winterrun.co.kr/",
+   "race_date": "2027-01-23",
+   "registration_closes_at": "2027-01-15",
+   "note": "상의 탈의 드레스코드, 그리드 커버 앱 교체 필요"
+  },
   {
    "category": "payback",
    "name": "반반 강진 러닝페스타",
@@ -77,27 +96,36 @@
   },
   {
    "category": "novelty",
-   "name": "김해 부추 마라톤",
-   "note": "공식 미표기 항목 재확인 필요",
+   "name": "김해 부추 마라톤 (릴스 준비 완료 QA92)",
+   "official_url": "https://www.gimhae-buchu.kr/info",
+   "race_date": "2027-03-06",
+   "registration_closes_at": null,
+   "note": "마감일 표기 충돌, 발행 전 공식 재확인"
+  },
+  {
+   "category": "novelty",
+   "name": "울산 고래마라톤 (릴스 준비 완료 QA92)",
    "official_url": null,
-   "race_date": null,
-   "registration_closes_at": null
+   "race_date": "2027-04-11",
+   "registration_closes_at": null,
+   "note": "하프 35,000원 혜자, 발행 전 공식 재확인"
   },
   {
    "category": "major_regional",
-   "name": "대구마라톤",
-   "note": "3차 결제 마감",
-   "race_date": "2027-02-28",
-   "registration_closes_at": "2026-12-24T23:59:00+09:00"
+   "name": "구미 박정희 마라톤 (캐러셀 후보)",
+   "official_url": "https://www.gumi.go.kr/well/bbs/view.do?bbsSn=2263&key=2505131356765",
+   "race_date": "2027-03-07",
+   "registration_closes_at": null,
+   "note": "접수 오픈 12/23, 마감일 공식 미표기"
   }
  ],
- "updated_at": "2026-12-24T16:00:00+09:00",
+ "updated_at": "2026-12-24T22:23:00+09:00",
  "category_lists": {
   "free": [
    {
-    "name": "전마협 새해 맞이 무료 초청 10km 런(금산)",
-    "status": "[미완료] 공식 원문 미확인, 마감 충돌 2027-01-07 vs 01-10, 제작 제외",
-    "official_url": null,
+    "name": "금산 무료 초청 런",
+    "status": "발행 완료 2026-12-24 17:08, Views 127",
+    "official_url": "https://mara1080.com/event/a78b48b3-2703-4fda-bdc7-5598f5154fc5",
     "race_date": "2027-01-16"
    }
   ],
@@ -117,16 +145,22 @@
   ],
   "novelty": [
    {
+    "name": "철원 똥바람 알통구보",
+    "race_date": "2027-01-23",
+    "official_url": "https://winterrun.co.kr/",
+    "note": "발행 완료 21:00, 그리드 커버 미적용"
+   },
+   {
     "name": "김해 부추 마라톤",
     "race_date": "2027-03-06",
     "official_url": "https://www.gimhae-buchu.kr/info",
-    "note": "5km 40,000 km당 8,000, 기념품에 부추 없음, 접수기간 공식 미표기"
+    "note": "릴스 QA92 준비 완료, 부추 기념품 없음"
    },
    {
-    "name": "성주참외마라톤",
-    "race_date": "2027-03-14",
-    "official_url": "https://sjmelon.kr",
-    "note": "순차접수 12/28~30 공식, 참가비 미확인 제외"
+    "name": "울산 고래마라톤",
+    "race_date": "2027-04-11",
+    "official_url": null,
+    "note": "릴스 QA92 준비 완료, 하프 35,000원 혜자"
    }
   ],
   "challenge_virtual": [
@@ -158,7 +192,7 @@
    "type": "질문형·저장 유도"
   }
  ],
- "claude_code_session_url": "https://claude.ai/code/session_01Uqj64zTbQSva5iccb77x2a",
+ "claude_code_session_url": "https://claude.ai/code/session_01Uqj6521ZHKef44FDn4qjxg",
  "private_repo_url": null,
  "private_repo_status": "[미완료] GitHub App 권한 403, 사용자 Private 저장소 생성+접근 허용 필요",
  "zones": [
@@ -190,11 +224,11 @@
    "name": "Tool & API",
    "prop": "🧰",
    "color": "#0f766e",
-   "status": "warning",
+   "status": "waiting",
    "job": "오픈소스·API 설치 점검·헬스체크",
-   "recent": "에어코리아 보류(서비스키 필요), 그 외 스모크 완료",
+   "recent": "오픈소스 스모크 완료, 에어코리아 보류",
    "path": "pipeline/TOOLS-STATUS.md",
-   "next_cron": "3시간 간격 경량 체크",
+   "next_cron": "매일 08:30 레이더 전 점검",
    "todo": "에어코리아 serviceKey 확보 시 연동"
   },
   {
@@ -205,10 +239,10 @@
    "color": "#ff6b4a",
    "status": "working",
    "job": "전국 대회·공고 스캔 (무료/페이백/이색 우선)",
-   "recent": "스카우트 4건 (pipeline.scouted)",
+   "recent": "17:30 레이더: 구미 박정희 접수 오픈 신규 포착",
    "path": "jorun_pick_scorecard.json",
-   "next_cron": "3시간 간격 경량 체크",
-   "todo": "무료 대회 실측 1건 확보"
+   "next_cron": "매일 08:30 · 13:00 · 17:30 (하루 3회)",
+   "todo": "무료·페이백·이색·혜자 캐치"
   },
   {
    "id": "breaking",
@@ -216,12 +250,12 @@
    "name": "Breaking Issue",
    "prop": "🚨",
    "color": "#e11d48",
-   "status": "warning",
+   "status": "waiting",
    "job": "취소·변경·신규 속보 30분 내 초안",
-   "recent": "대구마라톤 3차 결제 마감 오늘 23:59",
+   "recent": "철원 접수 시작 발행 완료, 신규 속보 없음",
    "path": "jorun_pick_scorecard.json · category_lists.breaking_issue",
-   "next_cron": "3시간 간격 경량 체크",
-   "todo": "기발행 반복 여부 확인 후 속보 판정"
+   "next_cron": "매일 08:30 · 13:00 · 17:30",
+   "todo": "긴급 속보만 단건 예외"
   },
   {
    "id": "course",
@@ -244,10 +278,10 @@
    "color": "#7c3aed",
    "status": "working",
    "job": "대회 8단계 D-Day 자동 배정",
-   "recent": "다가오는 대회 3건 배정 (강진·김해·대구)",
+   "recent": "부추·울산 준비 완료, 구미 캐러셀 후보",
    "path": "events.json",
-   "next_cron": "월·목 09:30 편성",
-   "todo": "김해 부추 공식 접수기간 재확인"
+   "next_cron": "매일 09:30 편성",
+   "todo": "내일 순서 사용자 결정 대기"
   },
   {
    "id": "reel",
@@ -255,12 +289,12 @@
    "name": "Reel Hook & Script",
    "prop": "🎬",
    "color": "#f97316",
-   "status": "waiting",
+   "status": "working",
    "job": "유입 릴스 0~3초 훅·대본",
-   "recent": "오늘 발행 1건 (전북 편 07:00)",
+   "recent": "김해 부추·울산 고래 릴스 QA92 준비 완료",
    "path": "channels.instagram.latest_url",
    "next_cron": "매일 09:30 제작",
-   "todo": "릴스 유입 / 캐러셀 저장·공유 분리 적용"
+   "todo": "바로 게시 원칙 (예약 시 커버 누락)"
   },
   {
    "id": "carousel",
@@ -270,10 +304,10 @@
    "color": "#db2777",
    "status": "waiting",
    "job": "저장용 대회정보 캐러셀 편집",
-   "recent": "캐러셀 스모크 산출물",
+   "recent": "구미 박정희 저장·공유 캐러셀 후보",
    "path": "qa/smoke/carousel.png",
    "next_cron": "매일 09:30 제작",
-   "todo": "김해 부추 첫 편성 확정 대기"
+   "todo": "공식 재확인 후 제작"
   },
   {
    "id": "threads",
@@ -283,10 +317,10 @@
    "color": "#111827",
    "status": "working",
    "job": "스레드 하루 3건 D-Day·이슈·질문",
-   "recent": "07:00 D-Day / 12:30 이슈·팁 / 20:30 질문형 계획",
+   "recent": "철원 스레드 동시게시 완료",
    "path": "jorun_pick_scorecard.json · threads_daily_plan",
-   "next_cron": "매일 07:00 · 12:30 · 20:30",
-   "todo": "핸들 변경 후 @jorun_pick로 신규 게시"
+   "next_cron": "매일 07:00 · 12:30 · 20:30 초안",
+   "todo": "19:00 일괄 승인 묶음"
   },
   {
    "id": "visual",
@@ -294,12 +328,12 @@
    "name": "Visual & Motion",
    "prop": "🖥️",
    "color": "#2563eb",
-   "status": "waiting",
+   "status": "warning",
    "job": "릴스·캐러셀 렌더, 그리드 커버 크롭 검증",
-   "recent": "렌더 스모크 (reel.mp4 · carousel.png)",
+   "recent": "철원 그리드 커버 미적용 실측",
    "path": "qa/smoke/",
-   "next_cron": "월·목 09:30 제작",
-   "todo": "QA 반려 시 재렌더 (최대 3회)"
+   "next_cron": "제작 완료 즉시",
+   "todo": "그리드 커버 하드 게이트 적용"
   },
   {
    "id": "qa",
@@ -309,10 +343,10 @@
    "color": "#b45309",
    "status": "warning",
    "job": "공식 원문 대조 + 픽셀 검수, 92점 미만 반려",
-   "recent": "전북 편 그리드 썸네일 영상 프레임 적용 실측 — 앱 커버 교체 필요",
+   "recent": "철원 QA93이나 그리드 커버 FAIL, 부추·울산 QA92 PASS",
    "path": "jorun_pick_scorecard.json · latest_qa",
-   "next_cron": "제작 완료 즉시 · 발행 19:00 전",
-   "todo": "QA 점수 미확인 · 커버 교체 확인"
+   "next_cron": "제작 완료 즉시 · 발행 전",
+   "todo": "게시 후 그리드 실측 전 완료 보고 금지"
   },
   {
    "id": "publisher",
@@ -322,10 +356,10 @@
    "color": "#059669",
    "status": "warning",
    "job": "최종 육안 검수 후 인스타·스레드 발행",
-   "recent": "오늘 발행 1건 · 최신 릴스 2026-12-24 07:00",
+   "recent": "오늘 3건 발행(전북·금산·철원), 철원 커버 교체 필요",
    "path": "channels.instagram.latest_url",
-   "next_cron": "매일 19:00 발행 대기",
-   "todo": "그리드 커버 실측 · AI 라벨 앱에서 켜기"
+   "next_cron": "매일 19:00 일괄 승인",
+   "todo": "릴스 바로 게시, AI 라벨 앱에서 켜기"
   },
   {
    "id": "growth",
@@ -333,22 +367,18 @@
    "name": "Growth & Feedback",
    "prop": "📈",
    "color": "#0891b2",
-   "status": "waiting",
+   "status": "warning",
    "job": "+24h/+72h/D+7 지표 → 다음 편 처방",
-   "recent": "인스타 팔로워 0 · 게시물 11 (2026-12-23 측정)",
+   "recent": "조회 120 천장: 정상 릴스 114~127, 저장·공유 0",
    "path": "jorun_pick_scorecard.json · category_performance",
    "next_cron": "매일 11:00 지표 · 일 21:00 회고",
-   "todo": "카테고리 성적 누적 (대부분 미확인)"
+   "todo": "저장·공유 신호 만들기"
   }
  ],
  "crons": [
   {
-   "time": "3시간",
-   "label": "속보 레이더 경량 체크"
-  },
-  {
-   "time": "07:00",
-   "label": "스레드 아침 D-Day"
+   "time": "08:30",
+   "label": "레이더 1회차"
   },
   {
    "time": "09:30",
@@ -359,20 +389,20 @@
    "label": "지표·학습"
   },
   {
-   "time": "12:30",
-   "label": "스레드 점심 이슈"
+   "time": "13:00",
+   "label": "레이더 2회차"
   },
   {
    "time": "15:00",
    "label": "벤치마킹·트렌드 마이닝"
   },
   {
-   "time": "19:00",
-   "label": "발행 대기·승인 상정"
+   "time": "17:30",
+   "label": "레이더 3회차"
   },
   {
-   "time": "20:30",
-   "label": "스레드 저녁 질문"
+   "time": "19:00",
+   "label": "일괄 승인·발행"
   },
   {
    "time": "일 21:00",
