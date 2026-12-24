@@ -1,0 +1,382 @@
+{
+ "account": "@jorun_pick",
+ "category_performance": {
+  "challenge_virtual": {
+   "avg_saves": null,
+   "avg_shares": null,
+   "avg_views": null
+  },
+  "free": {
+   "avg_saves": null,
+   "avg_shares": null,
+   "avg_views": null,
+   "note": "발행 이력 없음"
+  },
+  "major_regional": {
+   "avg_saves": 0,
+   "avg_shares": 1,
+   "avg_views": 125,
+   "sample": "대구 D-2 릴스, 2026-12-24 수집"
+  },
+  "novelty": {
+   "avg_saves": null,
+   "avg_shares": null,
+   "avg_views": null
+  },
+  "payback": {
+   "avg_saves": 0,
+   "avg_shares": 0,
+   "avg_views": 122,
+   "sample": "강진 2026-12-19 릴스, 2026-12-24 수집"
+  }
+ },
+ "channels": {
+  "instagram": {
+   "delta_vs_prev_day": null,
+   "followers": 0,
+   "followers_measured_at": "2026-12-23",
+   "handle": "@jorun_pick",
+   "latest_published_at": "2026-12-24T07:00:03+09:00",
+   "latest_url": "https://www.instagram.com/reel/DhSiuJNzxts/",
+   "posts": 11
+  },
+  "threads": {
+   "delta_vs_prev_day": null,
+   "handle": "@jorun_pick",
+   "latest_url": "https://www.threads.com/@jojo.__.life/post/DhSkeJbkzrN",
+   "note": "핸들 변경 전 URL, 신규 게시부터 @jorun_pick"
+  }
+ },
+ "latest_qa": {
+  "contact_sheet_path": null,
+  "fact_source_url": "https://2027banbanrun.gangjinsports.co.kr/",
+  "rejection_reason": "전북 편 그리드 썸네일 영상 프레임 적용(2026-12-24 실측), 앱 커버 교체 필요",
+  "score": null
+ },
+ "next_actions": [
+  "릴스 유입 / 캐러셀 저장·공유 포맷 분리 적용",
+  "김해 부추 공식 URL·접수기간 재확인 후 첫 편성 확정",
+  "무료 대회 레이더에서 실측 1건 확보"
+ ],
+ "overall_status": "YELLOW",
+ "pipeline": {
+  "awaiting_approval": 0,
+  "editing": 0,
+  "published_today": 1,
+  "qa_fail_retries": 0,
+  "qa_pass": 0,
+  "scouted": 4
+ },
+ "upcoming_events": [
+  {
+   "category": "payback",
+   "name": "반반 강진 러닝페스타",
+   "official_url": "https://2027banbanrun.gangjinsports.co.kr/",
+   "race_date": "2027-01-02",
+   "registration_closes_at": "2026-12-28T16:00:00+09:00"
+  },
+  {
+   "category": "novelty",
+   "name": "김해 부추 마라톤",
+   "note": "공식 미표기 항목 재확인 필요",
+   "official_url": null,
+   "race_date": null,
+   "registration_closes_at": null
+  },
+  {
+   "category": "major_regional",
+   "name": "대구마라톤",
+   "note": "3차 결제 마감",
+   "race_date": "2027-02-28",
+   "registration_closes_at": "2026-12-24T23:59:00+09:00"
+  }
+ ],
+ "updated_at": "2026-12-24T16:00:00+09:00",
+ "category_lists": {
+  "free": [
+   {
+    "name": "전마협 새해 맞이 무료 초청 10km 런(금산)",
+    "status": "[미완료] 공식 원문 미확인, 마감 충돌 2027-01-07 vs 01-10, 제작 제외",
+    "official_url": null,
+    "race_date": "2027-01-16"
+   }
+  ],
+  "payback": [
+   {
+    "name": "정읍동학마라톤",
+    "race_date": "2027-02-28",
+    "official_url": "http://jp.myrunup.kr",
+    "note": "풀 50,000-상품권 10,000=실질 40,000, 접수·환불 마감 2027-01-20 24:00"
+   },
+   {
+    "name": "반반 강진 러닝페스타",
+    "race_date": "2027-01-02",
+    "official_url": "https://2027banbanrun.gangjinsports.co.kr/",
+    "note": "마감 2026-12-28 16:00, 환급 25%/20%"
+   }
+  ],
+  "novelty": [
+   {
+    "name": "김해 부추 마라톤",
+    "race_date": "2027-03-06",
+    "official_url": "https://www.gimhae-buchu.kr/info",
+    "note": "5km 40,000 km당 8,000, 기념품에 부추 없음, 접수기간 공식 미표기"
+   },
+   {
+    "name": "성주참외마라톤",
+    "race_date": "2027-03-14",
+    "official_url": "https://sjmelon.kr",
+    "note": "순차접수 12/28~30 공식, 참가비 미확인 제외"
+   }
+  ],
+  "challenge_virtual": [
+   {
+    "name": "1231 RUN",
+    "official_url": "https://jgmrun.com/",
+    "note": "1,231원, 마감일 공식 미표기 조건부"
+   }
+  ],
+  "breaking_issue": [
+   {
+    "name": "대구마라톤 3차 결제 마감",
+    "official_url": "https://daegumarathon.daegu.go.kr/",
+    "note": "2026-12-24 23:59 결제 마감, 기발행 반복"
+   }
+  ]
+ },
+ "threads_daily_plan": [
+  {
+   "time": "07:00",
+   "type": "오픈·마감 D-Day"
+  },
+  {
+   "time": "12:30",
+   "type": "러닝 이슈·팁"
+  },
+  {
+   "time": "20:30",
+   "type": "질문형·저장 유도"
+  }
+ ],
+ "claude_code_session_url": "https://claude.ai/code/session_01Uqj64zTbQSva5iccb77x2a",
+ "private_repo_url": null,
+ "private_repo_status": "[미완료] GitHub App 권한 403, 사용자 Private 저장소 생성+접근 허용 필요",
+ "zones": [
+  {
+   "id": "A",
+   "name": "정보·속보 본부",
+   "color": "#ff6b4a"
+  },
+  {
+   "id": "B",
+   "name": "기획·편집 본부",
+   "color": "#7c3aed"
+  },
+  {
+   "id": "C",
+   "name": "제작·독립검수 본부",
+   "color": "#2563eb"
+  },
+  {
+   "id": "D",
+   "name": "배포·성장 본부",
+   "color": "#059669"
+  }
+ ],
+ "agents": [
+  {
+   "id": "tool",
+   "zone": "A",
+   "name": "Tool & API",
+   "prop": "🧰",
+   "color": "#0f766e",
+   "status": "warning",
+   "job": "오픈소스·API 설치 점검·헬스체크",
+   "recent": "에어코리아 보류(서비스키 필요), 그 외 스모크 완료",
+   "path": "pipeline/TOOLS-STATUS.md",
+   "next_cron": "상시 점검 · 레이더 08:30 전",
+   "todo": "에어코리아 serviceKey 확보 시 연동"
+  },
+  {
+   "id": "radar",
+   "zone": "A",
+   "name": "Marathon Radar",
+   "prop": "🔭",
+   "color": "#ff6b4a",
+   "status": "working",
+   "job": "전국 대회·공고 스캔 (무료/페이백/이색 우선)",
+   "recent": "스카우트 4건 (pipeline.scouted)",
+   "path": "jorun_pick_scorecard.json",
+   "next_cron": "매일 08:30 · 15:00",
+   "todo": "무료 대회 실측 1건 확보"
+  },
+  {
+   "id": "breaking",
+   "zone": "A",
+   "name": "Breaking Issue",
+   "prop": "🚨",
+   "color": "#e11d48",
+   "status": "warning",
+   "job": "취소·변경·신규 속보 30분 내 초안",
+   "recent": "대구마라톤 3차 결제 마감 오늘 23:59",
+   "path": "jorun_pick_scorecard.json · category_lists.breaking_issue",
+   "next_cron": "매일 08:30 · 15:00 레이더 연동",
+   "todo": "기발행 반복 여부 확인 후 속보 판정"
+  },
+  {
+   "id": "course",
+   "zone": "A",
+   "name": "Course & Weather",
+   "prop": "🌦️",
+   "color": "#0284c7",
+   "status": "waiting",
+   "job": "코스·고도·급수 + D-7/D-1 날씨",
+   "recent": "GPX 고도표 스모크 완료",
+   "path": "qa/smoke/elevation.png",
+   "next_cron": "대회 D-7 · D-1",
+   "todo": "다음 대회 GPX·날씨 수집 대기"
+  },
+  {
+   "id": "lifecycle",
+   "zone": "B",
+   "name": "Lifecycle Calendar",
+   "prop": "🗓️",
+   "color": "#7c3aed",
+   "status": "working",
+   "job": "대회 8단계 D-Day 자동 배정",
+   "recent": "다가오는 대회 3건 배정 (강진·김해·대구)",
+   "path": "events.json",
+   "next_cron": "월·목 09:30 편성",
+   "todo": "김해 부추 공식 접수기간 재확인"
+  },
+  {
+   "id": "reel",
+   "zone": "B",
+   "name": "Reel Hook & Script",
+   "prop": "🎬",
+   "color": "#f97316",
+   "status": "waiting",
+   "job": "유입 릴스 0~3초 훅·대본",
+   "recent": "오늘 발행 1건 (전북 편 07:00)",
+   "path": "channels.instagram.latest_url",
+   "next_cron": "월·목 09:30 제작",
+   "todo": "릴스 유입 / 캐러셀 저장·공유 분리 적용"
+  },
+  {
+   "id": "carousel",
+   "zone": "B",
+   "name": "Carousel Editorial",
+   "prop": "📰",
+   "color": "#db2777",
+   "status": "waiting",
+   "job": "저장용 대회정보 캐러셀 편집",
+   "recent": "캐러셀 스모크 산출물",
+   "path": "qa/smoke/carousel.png",
+   "next_cron": "월·목 09:30 제작",
+   "todo": "김해 부추 첫 편성 확정 대기"
+  },
+  {
+   "id": "threads",
+   "zone": "B",
+   "name": "Threads Dedicated",
+   "prop": "💬",
+   "color": "#111827",
+   "status": "working",
+   "job": "스레드 하루 3건 D-Day·이슈·질문",
+   "recent": "07:00 D-Day / 12:30 이슈·팁 / 20:30 질문형 계획",
+   "path": "jorun_pick_scorecard.json · threads_daily_plan",
+   "next_cron": "매일 07:00 · 12:30 · 20:30",
+   "todo": "핸들 변경 후 @jorun_pick로 신규 게시"
+  },
+  {
+   "id": "visual",
+   "zone": "C",
+   "name": "Visual & Motion",
+   "prop": "🖥️",
+   "color": "#2563eb",
+   "status": "waiting",
+   "job": "릴스·캐러셀 렌더, 그리드 커버 크롭 검증",
+   "recent": "렌더 스모크 (reel.mp4 · carousel.png)",
+   "path": "qa/smoke/",
+   "next_cron": "월·목 09:30 제작",
+   "todo": "QA 반려 시 재렌더 (최대 3회)"
+  },
+  {
+   "id": "qa",
+   "zone": "C",
+   "name": "Fact-Check & QA",
+   "prop": "🔍",
+   "color": "#b45309",
+   "status": "warning",
+   "job": "공식 원문 대조 + 픽셀 검수, 92점 미만 반려",
+   "recent": "전북 편 그리드 썸네일 영상 프레임 적용 실측 — 앱 커버 교체 필요",
+   "path": "jorun_pick_scorecard.json · latest_qa",
+   "next_cron": "제작 완료 즉시 · 발행 19:00 전",
+   "todo": "QA 점수 미확인 · 커버 교체 확인"
+  },
+  {
+   "id": "publisher",
+   "zone": "D",
+   "name": "Muse Publisher",
+   "prop": "🚀",
+   "color": "#059669",
+   "status": "warning",
+   "job": "최종 육안 검수 후 인스타·스레드 발행",
+   "recent": "오늘 발행 1건 · 최신 릴스 2026-12-24 07:00",
+   "path": "channels.instagram.latest_url",
+   "next_cron": "매일 19:00 발행 대기",
+   "todo": "그리드 커버 실측 · AI 라벨 앱에서 켜기"
+  },
+  {
+   "id": "growth",
+   "zone": "D",
+   "name": "Growth & Feedback",
+   "prop": "📈",
+   "color": "#0891b2",
+   "status": "waiting",
+   "job": "+24h/+72h/D+7 지표 → 다음 편 처방",
+   "recent": "인스타 팔로워 0 · 게시물 11 (2026-12-23 측정)",
+   "path": "jorun_pick_scorecard.json · category_performance",
+   "next_cron": "매일 11:00 지표 · 일 21:00 회고",
+   "todo": "카테고리 성적 누적 (대부분 미확인)"
+  }
+ ],
+ "crons": [
+  {
+   "time": "07:00",
+   "label": "스레드 아침 D-Day"
+  },
+  {
+   "time": "08:30",
+   "label": "레이더 스캔"
+  },
+  {
+   "time": "09:30",
+   "label": "편성·제작 (월·목)"
+  },
+  {
+   "time": "11:00",
+   "label": "지표·학습"
+  },
+  {
+   "time": "12:30",
+   "label": "스레드 점심 이슈"
+  },
+  {
+   "time": "15:00",
+   "label": "속보 레이더"
+  },
+  {
+   "time": "19:00",
+   "label": "발행 대기·승인 상정"
+  },
+  {
+   "time": "20:30",
+   "label": "스레드 저녁 질문"
+  },
+  {
+   "time": "일 21:00",
+   "label": "주간 회고"
+  }
+ ]
+}

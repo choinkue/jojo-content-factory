@@ -1,0 +1,426 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>조런픽 3D 운영 오피스</title>
+<style>
+:root{
+  --ink:#14213d; --muted:#667085; --paper:#f7f3ea; --card:#fffdf8;
+  --coral:#ff6b4a; --orange:#f97316; --navy:#14213d; --emerald:#059669;
+  --yellow:#f5b301; --red:#e11d48; --line:#e7dfcf; --shadow:0 18px 40px rgba(20,33,61,.13);
+}
+*{box-sizing:border-box} html,body{margin:0;padding:0}
+body{font-family:Pretendard,-apple-system,BlinkMacSystemFont,"Segoe UI","Malgun Gothic",sans-serif;background:
+  radial-gradient(900px 480px at 85% -80px,rgba(255,107,74,.16),transparent 60%),
+  radial-gradient(800px 500px at -10% 30%,rgba(5,150,105,.12),transparent 60%),var(--paper);color:var(--ink)}
+a{color:#0f766e} button{font:inherit;cursor:pointer}
+.wrap{max-width:1440px;margin:0 auto;padding:18px 22px 40px}
+/* ---------- topbar ---------- */
+.topbar{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.logo{width:52px;height:52px;border-radius:16px;background:linear-gradient(145deg,var(--coral),var(--orange));
+  display:grid;place-items:center;font-size:28px;box-shadow:var(--shadow);transform:rotate(-4deg)}
+.topbar h1{font-size:26px;margin:0;letter-spacing:-.02em}
+.topbar h1 .pick{color:var(--coral)}
+.topbar .sub{color:var(--muted);font-size:13px;margin-top:2px}
+.topbar .spacer{flex:1}
+.signal{display:flex;align-items:center;gap:10px;background:var(--navy);color:#fff;border-radius:999px;padding:9px 16px 9px 12px;box-shadow:var(--shadow)}
+.signal .lamp{width:18px;height:18px;border-radius:50%;background:var(--yellow);box-shadow:0 0 0 4px rgba(245,179,1,.25),0 0 18px var(--yellow);animation:pulse 1.6s infinite}
+.signal b{letter-spacing:.08em}.signal span{opacity:.75;font-size:12px}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.18)}}
+.updated{font-size:12px;color:var(--muted);text-align:right}
+/* ---------- kpi strip ---------- */
+.kpi-strip{display:grid;grid-template-columns:repeat(6,1fr);gap:12px;margin:16px 0 14px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:13px 15px;box-shadow:0 6px 18px rgba(20,33,61,.06);min-width:0}
+.kpi .k{font-size:11.5px;font-weight:800;letter-spacing:.06em;color:var(--muted);text-transform:uppercase}
+.kpi .v{font-size:25px;font-weight:900;letter-spacing:-.02em;margin:3px 0 2px;white-space:nowrap}
+.kpi .v small{font-size:13px;font-weight:700;color:var(--muted)}
+.kpi .d{font-size:12px;color:var(--muted);line-height:1.45}
+.kpi.hot{border-color:#ffc9b8;background:linear-gradient(160deg,#fff4ec,#fffdf8)}
+.kpi.hot .v{color:var(--coral)}
+.kpi .dday{display:inline-block;background:var(--coral);color:#fff;font-weight:900;font-size:12px;border-radius:999px;padding:2px 9px;margin-left:6px;vertical-align:3px}
+.kpi .dday.today{background:var(--red);animation:pulse 1.2s infinite}
+.unknown{color:#b45309}
+/* ---------- stage / 3d office ---------- */
+.stage{position:relative;border-radius:28px;overflow:hidden;border:1px solid var(--line);
+  background:linear-gradient(180deg,#fdf8ee 0%,#f6eedd 46%,#efe3cb 100%);box-shadow:var(--shadow);height:660px}
+.wall-sign{position:absolute;top:20px;left:50%;transform:translateX(-50%);text-align:center;z-index:3;pointer-events:none}
+.wall-sign .sign{display:inline-block;background:var(--navy);color:#fff;font-weight:900;letter-spacing:.14em;
+  padding:9px 26px;border-radius:14px;font-size:17px;box-shadow:0 10px 24px rgba(20,33,61,.28)}
+.wall-sign .sign em{color:#ffb59d;font-style:normal}
+.wall-sign .tag{margin-top:7px;font-size:12px;color:var(--muted);font-weight:700}
+.window{position:absolute;top:26px;width:150px;height:104px;border-radius:16px;z-index:1;
+  background:linear-gradient(180deg,#bfe6f5,#e8f7ee);border:6px solid #fff;box-shadow:0 10px 22px rgba(20,33,61,.12)}
+.window::after{content:"";position:absolute;inset:0;background:
+  linear-gradient(90deg,transparent 48%,#fff 48%,#fff 52%,transparent 52%),
+  radial-gradient(46px 30px at 72% 78%,rgba(5,150,105,.5),transparent 70%),
+  radial-gradient(60px 34px at 22% 84%,rgba(5,150,105,.4),transparent 70%)}
+.window.l{left:34px}.window.r{right:34px}
+.floor-wrap{position:absolute;left:50%;bottom:-150px;width:1180px;height:760px;transform:translateX(-50%);perspective:1100px;z-index:1}
+.floor{position:absolute;inset:0;transform:rotateX(58deg) rotateZ(-45deg);transform-origin:center;
+  background:
+   repeating-linear-gradient(0deg,rgba(20,33,61,.07) 0 2px,transparent 2px 74px),
+   repeating-linear-gradient(90deg,rgba(20,33,61,.07) 0 2px,transparent 2px 74px),
+   linear-gradient(135deg,#fffaf0,#f3e8d2);
+  border:3px solid #e2d3b4;border-radius:36px;box-shadow:0 40px 70px rgba(20,33,61,.18)}
+.track{position:absolute;inset:9% 9%;border-radius:50%;border:34px solid rgba(255,107,74,.85);
+  box-shadow:inset 0 0 0 4px rgba(255,255,255,.75),0 0 0 4px rgba(255,255,255,.75)}
+.track::after{content:"";position:absolute;inset:-22px;border-radius:50%;border:3px dashed rgba(255,255,255,.9)}
+.zone{position:absolute;z-index:4;width:44%}
+.zone .rug{position:absolute;left:2%;right:2%;bottom:-16px;height:118px;z-index:-1;
+  clip-path:polygon(9% 0,100% 22%,91% 100%,0 78%);opacity:.92;
+  box-shadow:none}
+.zone .zlabel{display:inline-flex;gap:7px;align-items:center;background:rgba(255,253,248,.94);border:1px solid var(--line);
+  border-radius:999px;padding:5px 12px;font-size:12.5px;font-weight:900;box-shadow:0 6px 14px rgba(20,33,61,.1)}
+.zone .zlabel i{width:10px;height:10px;border-radius:3px;display:inline-block}
+.zone .crew{display:flex;justify-content:space-around;align-items:flex-end;margin-top:8px}
+.zone-A{left:3.5%;top:118px}.zone-B{right:3.5%;top:118px}
+.zone-C{right:6%;bottom:44px}.zone-D{left:6%;bottom:44px}
+.zone-C .crew,.zone-D .crew{justify-content:center;gap:56px}
+/* flow arrows */
+.flow{position:absolute;inset:0;z-index:3;pointer-events:none;width:100%;height:100%}
+.flow path{fill:none;stroke-linecap:round}
+.flow .glow{stroke:rgba(255,150,90,.45);stroke-width:11;filter:blur(5px)}
+.flow .line{stroke:var(--orange);stroke-width:3.5;stroke-dasharray:9 8;animation:dash 1.1s linear infinite}
+.flow .reject{stroke:var(--red);stroke-width:3.5;stroke-dasharray:4 7;animation:dash .8s linear infinite reverse}
+@keyframes dash{to{stroke-dashoffset:-34}}
+.flow-label{position:absolute;z-index:5;font-size:11.5px;font-weight:900;padding:3px 10px;border-radius:999px;pointer-events:none;white-space:nowrap}
+.flow-label.go{background:#fff1e8;color:#c2410c;border:1px solid #ffc9b8}
+.flow-label.no{background:#fff1f2;color:var(--red);border:1px solid #fecdd3}
+/* critter */
+.critter{position:relative;background:none;border:0;padding:0;width:104px;text-align:center;-webkit-tap-highlight-color:transparent}
+.critter .body{position:relative;display:block;transition:transform .18s}
+.critter:hover .body,.critter:focus-visible .body{transform:translateY(-6px) scale(1.05)}
+.critter .shadow{display:block;width:64px;height:14px;margin:-8px auto 0;border-radius:50%;
+  background:radial-gradient(ellipse,rgba(20,33,61,.32),transparent 70%)}
+.critter .name{display:inline-block;margin-top:5px;background:rgba(20,33,61,.88);color:#fff;font-size:11px;font-weight:800;
+  padding:3px 9px;border-radius:999px;white-space:nowrap;max-width:136px;overflow:hidden;text-overflow:ellipsis}
+.critter .prop{position:absolute;right:2px;bottom:16px;width:34px;height:34px;border-radius:50%;background:#fff;
+  border:2px solid var(--line);display:grid;place-items:center;font-size:18px;box-shadow:0 6px 12px rgba(20,33,61,.16);z-index:2}
+.critter .dot{position:absolute;top:2px;right:12px;width:15px;height:15px;border-radius:50%;border:3px solid #fff;z-index:3}
+.dot.working{background:#22c55e;animation:bounceDot .7s infinite alternate}
+.dot.waiting{background:#9aa3b2;animation:breathe 2.6s infinite}
+.dot.warning{background:var(--yellow);animation:pulse 1s infinite}
+.dot.danger{background:var(--red);animation:pulse .7s infinite}
+@keyframes bounceDot{from{transform:translateY(0)}to{transform:translateY(-5px)}}
+@keyframes breathe{0%,100%{opacity:.45;transform:scale(.85)}50%{opacity:1;transform:scale(1.05)}}
+.critter[data-status="working"] .body{animation:hop 1.15s ease-in-out infinite}
+.critter[data-status="waiting"] .body{animation:sway 3.4s ease-in-out infinite}
+.critter[data-status="warning"] .body{animation:wobble 1.8s ease-in-out infinite}
+@keyframes hop{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+@keyframes sway{0%,100%{transform:rotate(-1.6deg)}50%{transform:rotate(1.6deg)}}
+@keyframes wobble{0%,100%{transform:rotate(0)}25%{transform:rotate(-2.4deg)}75%{transform:rotate(2.4deg)}}
+.legend{position:absolute;left:16px;bottom:14px;z-index:6;display:flex;gap:12px;flex-wrap:wrap;
+  background:rgba(255,253,248,.92);border:1px solid var(--line);border-radius:999px;padding:7px 14px;font-size:12px;font-weight:700}
+.legend i{width:10px;height:10px;border-radius:50%;display:inline-block;margin-right:5px}
+.hint{position:absolute;right:16px;bottom:14px;z-index:6;font-size:12px;font-weight:800;color:var(--muted);
+  background:rgba(255,253,248,.92);border:1px solid var(--line);border-radius:999px;padding:7px 14px}
+/* ---------- bottom panels ---------- */
+.panels{display:grid;grid-template-columns:1.25fr 1.6fr 1fr;gap:14px;margin-top:16px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:16px 18px;box-shadow:0 6px 18px rgba(20,33,61,.05)}
+.panel h2{font-size:15px;margin:0 0 12px;letter-spacing:-.01em}
+.panel h2 .en{color:var(--muted);font-size:11px;letter-spacing:.1em;margin-left:6px}
+.event{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-top:1px dashed var(--line)}
+.event:first-of-type{border-top:0;padding-top:2px}
+.event .badge{flex:0 0 auto;min-width:56px;text-align:center;font-weight:900;font-size:13px;color:#fff;
+  background:var(--navy);border-radius:12px;padding:7px 6px}
+.event .badge.today{background:var(--red)}.event .badge.soon{background:var(--coral)}.event .badge.na{background:#9aa3b2}
+.event b{font-size:14px}.event .meta{font-size:12.5px;color:var(--muted);line-height:1.5;margin-top:2px}
+.cat{margin-bottom:12px}.cat:last-child{margin-bottom:0}
+.cat .chead{display:flex;align-items:center;gap:8px;font-weight:900;font-size:13.5px;margin-bottom:5px}
+.cat .chead i{width:11px;height:11px;border-radius:3px}
+.cat .chead .perf{margin-left:auto;font-size:11.5px;color:var(--muted);font-weight:700}
+.cat ul{margin:0;padding-left:17px;font-size:12.5px;color:#3d475c;line-height:1.65}
+.cat li .note{color:var(--muted)}
+.cron{display:flex;gap:10px;align-items:center;padding:6.5px 0;border-top:1px dashed var(--line);font-size:13px}
+.cron:first-of-type{border-top:0}
+.cron time{font-weight:900;background:#eef6f3;color:#0f766e;border-radius:8px;padding:3px 9px;min-width:74px;text-align:center;font-size:12.5px}
+.next-actions{margin:0;padding-left:18px;font-size:13px;line-height:1.75;color:#3d475c}
+.foot{margin-top:16px;font-size:12px;color:var(--muted);line-height:1.7}
+/* ---------- drawer ---------- */
+.scrim{position:fixed;inset:0;background:rgba(20,33,61,.42);opacity:0;pointer-events:none;transition:opacity .25s;z-index:40}
+.scrim.open{opacity:1;pointer-events:auto}
+.drawer{position:fixed;top:0;right:0;height:100dvh;width:min(400px,92vw);background:var(--card);z-index:50;
+  transform:translateX(105%);transition:transform .32s cubic-bezier(.2,.9,.25,1);box-shadow:-20px 0 50px rgba(20,33,61,.25);
+  padding:22px;overflow-y:auto}
+.drawer.open{transform:none}
+.drawer .close{position:absolute;top:16px;right:16px;width:38px;height:38px;border-radius:50%;border:1px solid var(--line);
+  background:#fff;font-size:17px;font-weight:900}
+.drawer .avatar{width:118px;margin:6px auto 4px;text-align:center;position:relative}
+.drawer h2{margin:8px 0 2px;font-size:22px;text-align:center;letter-spacing:-.02em}
+.drawer .zone-name{text-align:center;color:var(--muted);font-size:12.5px;font-weight:800}
+.status-pill{display:table;margin:12px auto 4px;font-weight:900;font-size:12.5px;border-radius:999px;padding:5px 14px}
+.status-pill.working{background:#dcfce7;color:#15803d}.status-pill.waiting{background:#eef1f6;color:#5b6577}
+.status-pill.warning{background:#fef3c7;color:#b45309}.status-pill.danger{background:#ffe4e6;color:var(--red)}
+.dl{margin-top:16px}
+.dl .row{border-top:1px dashed var(--line);padding:11px 0}
+.dl dt{font-size:11px;font-weight:900;letter-spacing:.08em;color:var(--muted);text-transform:uppercase;margin-bottom:4px}
+.dl dd{margin:0;font-size:14px;line-height:1.6;word-break:break-word}
+.dl dd code{background:#f1ead9;border-radius:6px;padding:2px 7px;font-size:12px;word-break:break-all}
+.fail{margin:14px 0;background:#fff1f2;border:1px solid #fecdd3;color:#9f1239;border-radius:14px;padding:12px 15px;font-size:13.5px;font-weight:700}
+/* ---------- responsive ---------- */
+@media(max-width:1080px){.kpi-strip{grid-template-columns:repeat(3,1fr)}.panels{grid-template-columns:1fr 1fr}
+ .window{display:none}.stage{height:620px}}
+@media(max-width:640px){
+ .wrap{padding:14px 12px 32px}.topbar h1{font-size:21px}.logo{width:44px;height:44px;font-size:23px}
+ .updated{display:none}.kpi-strip{grid-template-columns:repeat(2,1fr);gap:9px}
+ .kpi{padding:11px 12px}.kpi .v{font-size:20px}
+ .stage{height:940px;border-radius:22px}
+ .flow,.flow-label{display:none}
+ .wall-sign{top:14px;width:94%}.wall-sign .sign{font-size:14px;padding:8px 16px}
+ .floor-wrap{width:760px;height:520px;bottom:-70px}
+ .zone{width:96%;left:2%;right:auto}
+ .zone-A{top:102px}.zone-B{top:302px}.zone-C{top:502px;bottom:auto}.zone-D{top:702px;bottom:auto}
+ .zone-C .crew,.zone-D .crew{gap:44px}
+ .critter{width:76px}.critter svg{width:70px;height:auto}
+ .critter{width:84px}.critter .name{font-size:9px;padding:3px 5px;max-width:86px;white-space:normal;line-height:1.25;border-radius:10px;overflow:visible;text-overflow:clip;word-break:keep-all}
+ .critter .prop{bottom:38px}
+ .critter .prop{width:27px;height:27px;font-size:14px;right:0;bottom:12px}
+ .zone .zlabel{font-size:11px;padding:4px 9px}
+ .zone .rug{height:86px;bottom:-10px}
+ .legend{left:10px;bottom:10px;gap:8px;font-size:11px;padding:6px 11px}
+ .hint{display:none}.panels{grid-template-columns:1fr}
+ .flow-label{font-size:10px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="topbar">
+    <div class="logo" aria-hidden="true">🏃</div>
+    <div>
+      <h1>조런<span class="pick">픽</span> 3D 운영 오피스</h1>
+      <div class="sub" id="accountLine">러닝대회 정보 계정 운영 현황 · 데이터 불러오는 중…</div>
+    </div>
+    <div class="spacer"></div>
+    <div class="updated" id="updatedLine"></div>
+    <div class="signal" id="signal"><span class="lamp"></span><b id="signalText">…</b><span>전체 신호등</span></div>
+  </header>
+
+  <div id="failBox"></div>
+  <section class="kpi-strip" id="kpiStrip" aria-label="핵심 지표"></section>
+
+  <main class="stage is3d" id="stage" aria-label="3D 운영 오피스">
+    <div class="window l"></div><div class="window r"></div>
+    <div class="wall-sign">
+      <span class="sign">JORUN<em>_PICK</em> OPS OFFICE</span>
+      <div class="tag">정보·속보 → 기획·편집 → 제작·검수 → 배포·성장</div>
+    </div>
+    <div class="floor-wrap"><div class="floor"><div class="track"></div></div></div>
+    <svg class="flow" viewBox="0 0 1000 660" preserveAspectRatio="none" aria-hidden="true">
+      <defs>
+        <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+          <path d="M0 0L10 5L0 10z" fill="#f97316" stroke="none"></path></marker>
+        <marker id="arrR" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+          <path d="M0 0L10 5L0 10z" fill="#e11d48" stroke="none"></path></marker>
+      </defs>
+      <!-- A -> B -->
+      <path class="glow" d="M430 235 C 480 205, 520 205, 565 235"/>
+      <path class="line" d="M430 235 C 480 205, 520 205, 565 235" marker-end="url(#arr)"/>
+      <!-- B -> C -->
+      <path class="glow" d="M800 330 C 845 395, 845 440, 805 492"/>
+      <path class="line" d="M800 330 C 845 395, 845 440, 805 492" marker-end="url(#arr)"/>
+      <!-- C -> D -->
+      <path class="glow" d="M565 545 C 515 575, 480 575, 432 545"/>
+      <path class="line" d="M565 545 C 515 575, 480 575, 432 545" marker-end="url(#arr)"/>
+      <!-- QA reject: C -> B (red dashed, up the middle) -->
+      <path class="reject" d="M655 500 C 600 420, 600 350, 648 292" marker-end="url(#arrR)"/>
+    </svg>
+    <span class="flow-label go" style="left:46.5%;top:29%">스카우트 전달 →</span>
+    <span class="flow-label go" style="right:4%;top:58%">제작 의뢰 ↓</span>
+    <span class="flow-label go" style="left:44%;bottom:9%">← QA 통과 · 발행</span>
+    <span class="flow-label no" style="left:56.5%;top:56%">↩ 반려 · 재렌더</span>
+    <div id="zones"></div>
+    <div class="legend">
+      <span><i style="background:#22c55e"></i>작업 중</span>
+      <span><i style="background:#9aa3b2"></i>대기</span>
+      <span><i style="background:#f5b301"></i>경고</span>
+      <span><i style="background:#e11d48"></i>위험</span>
+    </div>
+    <div class="hint">크리터를 눌러 업무 카드 열기 👆</div>
+  </main>
+
+  <section class="panels">
+    <div class="panel"><h2>다가오는 대회<span class="en">UPCOMING</span></h2><div id="events"></div></div>
+    <div class="panel"><h2>카테고리 레이더<span class="en">CATEGORY LISTS</span></h2><div id="cats"></div></div>
+    <div>
+      <div class="panel" style="margin-bottom:14px"><h2>오늘의 크론<span class="en">CRON KST</span></h2><div id="crons"></div></div>
+      <div class="panel"><h2>다음 액션<span class="en">NEXT</span></h2><ol class="next-actions" id="nextActions"></ol></div>
+    </div>
+  </section>
+  <p class="foot" id="foot"></p>
+</div>
+
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer" aria-label="에이전트 업무 카드">
+  <button class="close" id="drawerClose" aria-label="닫기">✕</button>
+  <div id="drawerBody"></div>
+</aside>
+
+<script>
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const NA='<span class="unknown">미확인</span>';
+const val=v=>(v===null||v===undefined||v==="")?NA:esc(v);
+const STATUS={working:"작업 중",waiting:"대기",warning:"경고",danger:"위험"};
+const SKIN=["#ffd9b8","#f7c59f","#ffe3c2","#eebd93"];
+const HAIR=["#3b2f2f","#5b3a29","#22304d","#7a4a21","#402e32","#2f4858"];
+
+/* cute 2-head critter SVG; variant by index */
+function critterSVG(a,i,size){
+  const skin=SKIN[i%SKIN.length], hair=HAIR[i%HAIR.length], c=a.color;
+  const ear = i%3===0
+    ? `<circle cx="26" cy="30" r="11" fill="${hair}"/><circle cx="74" cy="30" r="11" fill="${hair}"/><circle cx="26" cy="30" r="5" fill="${skin}"/><circle cx="74" cy="30" r="5" fill="${skin}"/>`
+    : i%3===1
+    ? `<path d="M28 26 Q50 2 72 26 L72 34 Q50 20 28 34Z" fill="${hair}"/><circle cx="50" cy="12" r="7" fill="${hair}"/>`
+    : `<path d="M24 34 Q22 8 50 8 Q78 8 76 34 Q64 20 50 22 Q36 20 24 34Z" fill="${hair}"/>`;
+  const cap = a.id==="publisher"||a.id==="radar"
+    ? `<path d="M24 30 Q50 6 76 30 L76 34 L24 34Z" fill="${c}"/><rect x="58" y="30" width="26" height="6" rx="3" fill="${c}"/>` : ear;
+  return `<svg width="${size}" height="${size*1.18}" viewBox="0 0 100 118" role="img" aria-label="${esc(a.name)}">
+    <rect x="34" y="100" width="12" height="12" rx="5" fill="${c}"/><rect x="54" y="100" width="12" height="12" rx="5" fill="${c}"/>
+    <path d="M28 108 Q28 66 50 64 Q72 66 72 108 Q50 114 28 108Z" fill="${c}"/>
+    <path d="M40 68 Q50 76 60 68 L60 82 Q50 88 40 82Z" fill="rgba(255,255,255,.9)"/>
+    <circle cx="50" cy="80" r="4.5" fill="${c}"/>
+    <path d="M29 78 Q16 88 20 98" stroke="${skin}" stroke-width="9" fill="none" stroke-linecap="round"/>
+    <path d="M71 78 Q84 88 80 98" stroke="${skin}" stroke-width="9" fill="none" stroke-linecap="round"/>
+    <circle cx="50" cy="40" r="27" fill="${skin}"/>${cap}
+    <circle cx="40" cy="42" r="3.4" fill="#22304d"/><circle cx="60" cy="42" r="3.4" fill="#22304d"/>
+    <circle cx="41.2" cy="40.8" r="1.2" fill="#fff"/><circle cx="61.2" cy="40.8" r="1.2" fill="#fff"/>
+    <path d="M44 51 Q50 56 56 51" stroke="#b5654d" stroke-width="2.6" fill="none" stroke-linecap="round"/>
+    <ellipse cx="33" cy="50" rx="5" ry="3.4" fill="rgba(255,120,110,.55)"/>
+    <ellipse cx="67" cy="50" rx="5" ry="3.4" fill="rgba(255,120,110,.55)"/>
+  </svg>`;
+}
+
+let DATA=null, AGENTS={};
+function datePart(iso){const m=String(iso).match(/(\d{4})-(\d{2})-(\d{2})/);return m?Date.UTC(+m[1],+m[2]-1,+m[3]):null}
+function dday(iso,base){
+  const d=datePart(iso), b=datePart(base);
+  if(d===null||b===null) return null;
+  return Math.round((d-b)/864e5);
+}
+function ddayLabel(dd){return dd===null?"미확인":dd===0?"D-DAY":dd>0?"D-"+dd:"D+"+(-dd)}
+function fmtDate(iso){ /* KST wall-clock as written in source, no TZ shift */
+  if(!iso) return "미확인";
+  const m=String(iso).match(/(\d{4}-\d{2}-\d{2})(?:T(\d{2}:\d{2}))?/);
+  return m?m[1]+(m[2]?" "+m[2]:""):"미확인";
+}
+
+function render(d){
+  DATA=d;
+  const base=d.updated_at||new Date().toISOString();
+  $("#accountLine").textContent=`${d.account||"미확인"} · 러닝대회 정보 계정 운영 현황`;
+  $("#updatedLine").innerHTML=`데이터 기준<br><b>${esc(fmtDate(base))} KST</b>`;
+  const sig=(d.overall_status||"미확인").toUpperCase();
+  $("#signalText").textContent=sig;
+  const lamp=$("#signal .lamp");
+  const lampColor={GREEN:"#22c55e",YELLOW:"#f5b301",RED:"#e11d48"}[sig]||"#9aa3b2";
+  lamp.style.background=lampColor;lamp.style.boxShadow=`0 0 0 4px ${lampColor}44,0 0 18px ${lampColor}`;
+
+  const ig=d.channels?.instagram||{}, th=d.channels?.threads||{}, qa=d.latest_qa||{}, pipe=d.pipeline||{};
+  const evs=[...(d.upcoming_events||[])].sort((x,y)=>(x.registration_closes_at||"9999").localeCompare(y.registration_closes_at||"9999"));
+  const next=evs.find(e=>e.registration_closes_at);
+  const ndd=next?dday(next.registration_closes_at,base):null;
+  const kpis=[
+    {k:"다음 마감",hot:true,v:next?`${esc(next.name)}<span class="dday ${ndd===0?"today":""}">${ddayLabel(ndd)}</span>`:NA,
+     d:next?`${esc(next.note||"접수 마감")} · ${esc(fmtDate(next.registration_closes_at))}`:"미확인"},
+    {k:"Instagram 팔로워",v:val(ig.followers),d:`${esc(ig.handle||"미확인")} · 측정 ${esc(ig.followers_measured_at||"미확인")}`},
+    {k:"Instagram 게시물",v:val(ig.posts),d:ig.latest_url?`최신 <a href="${esc(ig.latest_url)}" target="_blank" rel="noopener">${esc(fmtDate(ig.latest_published_at))} 릴스 ↗</a>`:"미확인"},
+    {k:"Threads",v:esc(th.handle||"미확인"),d:th.latest_url?`<a href="${esc(th.latest_url)}" target="_blank" rel="noopener">최신 게시 ↗</a> · ${esc(th.note||"")}`:"미확인"},
+    {k:"QA 점수",v:qa.score===null||qa.score===undefined?NA:esc(qa.score)+"<small> / 100</small>",
+     d:esc(qa.rejection_reason||"최근 QA 기록 미확인")},
+    {k:"파이프라인",v:`${val(pipe.scouted)}<small> 스카우트</small>`,
+     d:`오늘 발행 ${val(pipe.published_today)} · 승인 대기 ${val(pipe.awaiting_approval)} · QA 반려 재시도 ${val(pipe.qa_fail_retries)}`},
+  ];
+  $("#kpiStrip").innerHTML=kpis.map(x=>`<div class="kpi ${x.hot?"hot":""}"><div class="k">${x.k}</div><div class="v">${x.v}</div><div class="d">${x.d}</div></div>`).join("");
+
+  /* zones + critters */
+  const zones=d.zones||[], agents=d.agents||[];
+  agents.forEach(a=>AGENTS[a.id]=a);
+  $("#zones").innerHTML=zones.map(z=>{
+    const crew=agents.filter(a=>a.zone===z.id);
+    return `<section class="zone zone-${z.id}">
+      <span class="zlabel"><i style="background:${z.color}"></i>${z.id} · ${esc(z.name)}</span>
+      <div class="crew">${crew.map(a=>{
+        const i=agents.indexOf(a);
+        return `<button class="critter" data-id="${esc(a.id)}" data-status="${esc(a.status)}" aria-label="${esc(a.name)} 업무 카드 열기">
+          <span class="dot ${esc(a.status)}"></span>
+          <span class="body" style="animation-delay:${(i%5)*0.18}s">${critterSVG(a,i,88)}</span>
+          <span class="prop" title="${esc(a.job)}">${esc(a.prop)}</span>
+          <span class="shadow"></span><span class="name">${esc(a.name)}</span>
+        </button>`}).join("")}</div>
+      <div class="rug" style="background:linear-gradient(135deg,${z.color}33,${z.color}14);border-top:3px solid ${z.color}66"></div>
+    </section>`}).join("");
+  document.querySelectorAll(".critter").forEach(b=>b.addEventListener("click",()=>openDrawer(b.dataset.id)));
+
+  /* events */
+  $("#events").innerHTML=evs.length?evs.map(e=>{
+    const dd=dday(e.registration_closes_at,base);
+    const cls=dd===null?"na":dd===0?"today":dd<=7?"soon":"";
+    return `<div class="event"><div class="badge ${cls}">${ddayLabel(dd)}</div><div>
+      <b>${e.official_url?`<a href="${esc(e.official_url)}" target="_blank" rel="noopener">${esc(e.name)} ↗</a>`:esc(e.name)}</b>
+      <div class="meta">대회일 ${esc(e.race_date||"미확인")} · 마감 ${esc(fmtDate(e.registration_closes_at))}${e.note?`<br>${esc(e.note)}`:""}</div>
+    </div></div>`}).join(""):`<p class="meta">${NA}</p>`;
+
+  /* categories */
+  const CAT={free:["🆓 무료","#059669"],payback:["💸 페이백","#f97316"],novelty:["🎪 이색런","#db2777"],
+    challenge_virtual:["🏅 챌린지·버추얼","#7c3aed"],breaking_issue:["🚨 속보·이슈","#e11d48"],major_regional:["🏟️ 메이저·지역","#2563eb"]};
+  const lists=d.category_lists||{}, perf=d.category_performance||{};
+  $("#cats").innerHTML=Object.keys(CAT).filter(k=>lists[k]?.length||perf[k]).map(k=>{
+    const p=perf[k];
+    const perfTxt=p?(p.avg_views===null||p.avg_views===undefined?`성적 미확인${p.note?" · "+esc(p.note):""}`
+      :`평균 조회 ${p.avg_views} · 저장 ${p.avg_saves??"미확인"} · 공유 ${p.avg_shares??"미확인"}`):"";
+    return `<div class="cat"><div class="chead"><i style="background:${CAT[k][1]}"></i>${CAT[k][0]}
+      <span class="perf">${perfTxt}</span></div>
+      <ul>${(lists[k]||[]).map(it=>`<li>${it.official_url?`<a href="${esc(it.official_url)}" target="_blank" rel="noopener">${esc(it.name)} ↗</a>`:esc(it.name)}
+        ${it.race_date?` <span class="note">(${esc(it.race_date)})</span>`:""}
+        ${(it.note||it.status)?`<br><span class="note">${esc(it.note||it.status)}</span>`:""}</li>`).join("")||`<li class="note">등록된 대회 없음</li>`}</ul></div>`;
+  }).join("");
+
+  $("#crons").innerHTML=(d.crons||[]).map(c=>`<div class="cron"><time>${esc(c.time)}</time><span>${esc(c.label)}</span></div>`).join("")||NA;
+  $("#nextActions").innerHTML=(d.next_actions||[]).map(x=>`<li>${esc(x)}</li>`).join("")||`<li>${NA}</li>`;
+  $("#foot").innerHTML=`데이터 원본: <code>jorun_pick_scorecard.json</code> 실측값 그대로 반영 · 없는 값은 미확인으로 표시 (더미 숫자 없음)<br>
+    비공개 저장소: ${esc(d.private_repo_status||"미확인")}${d.claude_code_session_url?` · <a href="${esc(d.claude_code_session_url)}" target="_blank" rel="noopener">Claude Code 세션 ↗</a>`:""}`;
+
+  const q=new URLSearchParams(location.search).get("agent");
+  if(q&&AGENTS[q]) openDrawer(q);
+}
+
+function openDrawer(id){
+  const a=AGENTS[id]; if(!a) return;
+  const i=(DATA.agents||[]).indexOf(a);
+  const zone=(DATA.zones||[]).find(z=>z.id===a.zone);
+  $("#drawerBody").innerHTML=`
+    <div class="avatar"><span class="dot ${esc(a.status)}" style="position:absolute;top:4px;right:22px;width:17px;height:17px;border-radius:50%;border:3px solid #fff"></span>
+      ${critterSVG(a,i,104)}<div style="font-size:30px;margin-top:-34px;position:relative">${esc(a.prop)}</div></div>
+    <h2>${esc(a.name)}</h2>
+    <div class="zone-name">${esc(a.zone)}본부 · ${esc(zone?zone.name:"미확인")}</div>
+    <span class="status-pill ${esc(a.status)}">● ${esc(STATUS[a.status]||a.status)}</span>
+    <dl class="dl">
+      <div class="row"><dt>업무 한줄</dt><dd>${esc(a.job)}</dd></div>
+      <div class="row"><dt>최근 산출물</dt><dd>${esc(a.recent||"미확인")}</dd></div>
+      <div class="row"><dt>산출물 경로 / 출처</dt><dd><code>${esc(a.path||"미확인")}</code></dd></div>
+      <div class="row"><dt>다음 크론</dt><dd>⏰ ${esc(a.next_cron||"미확인")}</dd></div>
+      <div class="row"><dt>미완료 / 주의</dt><dd>${esc(a.todo||"미확인")}</dd></div>
+    </dl>`;
+  $("#drawer").classList.add("open"); $("#scrim").classList.add("open");
+}
+function closeDrawer(){$("#drawer").classList.remove("open");$("#scrim").classList.remove("open")}
+$("#drawerClose").addEventListener("click",closeDrawer);
+$("#scrim").addEventListener("click",closeDrawer);
+addEventListener("keydown",e=>{if(e.key==="Escape")closeDrawer()});
+
+fetch("ops_data.json",{cache:"no-store"})
+  .then(r=>{if(!r.ok)throw new Error(r.status);return r.json()})
+  .then(render)
+  .catch(err=>{
+    $("#signalText").textContent="미확인";
+    $("#accountLine").textContent="ops_data.json을 불러오지 못했습니다 — 모든 값 미확인";
+    $("#failBox").innerHTML=`<div class="fail">⚠️ 데이터 로드 실패 (${esc(err.message)}) — ops_data.json 위치를 확인하세요. 표시값은 전부 미확인입니다.</div>`;
+    $("#kpiStrip").innerHTML=["다음 마감","Instagram 팔로워","Instagram 게시물","Threads","QA 점수","파이프라인"]
+      .map(k=>`<div class="kpi"><div class="k">${k}</div><div class="v">${NA}</div><div class="d">데이터 없음</div></div>`).join("");
+    $("#events").innerHTML=$("#cats").innerHTML=$("#crons").innerHTML=NA;
+  });
+</script>
+</body>
+</html>
