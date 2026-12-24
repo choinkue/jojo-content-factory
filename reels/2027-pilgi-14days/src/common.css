@@ -1,0 +1,16 @@
+@font-face{font-family:P;font-weight:600;src:url(fonts/Pretendard-SemiBold.woff2)}
+@font-face{font-family:P;font-weight:700;src:url(fonts/Pretendard-Bold.woff2)}
+@font-face{font-family:P;font-weight:900;src:url(fonts/Pretendard-Black.woff2)}
+:root{--bg:#F7F6F2;--co:#1D6BFF;--ink:#15171C;--mute:#5E6370;--line:#D9D6CC;--tint:#E6EEFF}
+*{margin:0;padding:0;box-sizing:border-box;font-family:P;word-break:keep-all}
+html,body{width:1080px;overflow:hidden;background:var(--bg);color:var(--ink);font-weight:700;letter-spacing:-.02em}
+.abs{position:absolute}
+.co{color:var(--co)} .mute{color:var(--mute)} .blk{font-weight:900}
+.kicker{font-size:36px;font-weight:900;color:var(--co);letter-spacing:.02em;display:flex;align-items:center;gap:18px}
+.kicker:before{content:"";width:64px;height:8px;background:var(--co)}
+.h1{font-size:124px;line-height:1.08;font-weight:900;letter-spacing:-.045em}
+.h2{font-size:92px;line-height:1.12;font-weight:900;letter-spacing:-.04em}
+.sub{font-size:46px;line-height:1.42;color:var(--mute);font-weight:600}
+table{border-collapse:collapse;width:100%}
+td{border-bottom:2px solid var(--line);vertical-align:middle}
+.dots{display:flex;gap:9px}.dots i{width:22px;height:22px;border-radius:50%;background:var(--line)}.dots i.on{background:var(--co)}
