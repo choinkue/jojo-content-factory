@@ -3,8 +3,8 @@
     "title": "조조 컨텐츠 공장",
     "subtitle": "Jojo Content Factory — 블로그·계산기·자동화 봇·설치파일 통합 관제 포털",
     "version": "2.1.0",
-    "updatedAt": "2026-12-24T06:30:00+09:00",
-    "dataAsOf": "2026-12-24",
+    "updatedAt": "2026-12-28T14:25:00+09:00",
+    "dataAsOf": "2026-12-28",
     "author": "소라게 (@parkeunhye71)",
     "repo": "https://github.com/choinkue/jojo-content-factory",
     "pagesUrl": "https://choinkue.github.io/jojo-content-factory/",
@@ -91,11 +91,11 @@
     "asOf": "2026-12-21",
     "source": "12-21 21:00 일간 보고(work/report_1221_data.md) · GSC 실적 7일 12/13~19 · 28일 11/22~19 · 색인 12/18 갱신 · AdSenseReady 12-20 비로그인 전수 재스캔",
     "assets": {
-      "total": 35,
-      "live": 25,
+      "total": 36,
+      "live": 26,
       "auto": 7,
       "repo": 3,
-      "linksCheckedAt": "2026-12-23"
+      "linksCheckedAt": "2026-12-28"
     },
     "blogs": {
       "health-liver": {
@@ -182,6 +182,7 @@
     }
   },
   "changelog": [
+    { "date": "2026-12-28", "text": "ajo-hub(@a.jo_c 가민 AI·생체마스터 통합 허브) 등재 — v2 공개 배포 중 · v3 게이트·갤러리 개편은 로컬 진행(배포 전) · 생체마스터 3D 오피스 라이브 링크 연결", "id": "ajo-hub" },
     { "date": "2026-12-24", "text": "공모전 스튜디오 v3 P0 고도화 — 무인증 한국 수집기 5곳(씽굿·위비티·올콘·모두의 광장·소상공인24)·기제출 이력 자동 대조(submission_history.json)·2중 중복 제거·지원금/자격 필터·캘린더(.ics·구글 캘린더)·제출 완료 원클릭 · 실측 124건 피드 · E2E 346/346·UI 34/34", "id": "contest-studio-v3" },
     { "date": "2026-12-23", "text": "생체마스터 3D 운영 오피스 공개 — 크리터 에이전트 6마리 · EP1~EP5 파이프라인 · 90점 발행 허가제 · 남은 구멍 2건", "id": "saengche-ops-office" },
     { "date": "2026-12-22", "text": "공모전 스튜디오 v3 — 실데이터 29건 피드(GitHub Pages 원격 동기화)·제출완료/자격제한 표시·E2E 314/314·UI 27/27", "id": "contest-studio-v3" },
@@ -936,6 +937,34 @@
         { "label": "라이브 열기", "kind": "live", "url": "https://choinkue.github.io/jojo-content-factory/saengche-ops/" },
         { "label": "YouTube @saengchemaster", "kind": "live", "url": "https://www.youtube.com/@saengchemaster" },
         { "label": "GitHub 저장소", "kind": "github", "url": "https://github.com/choinkue/jojo-content-factory" }
+      ]
+    },
+    {
+      "id": "ajo-hub",
+      "category": "blog",
+      "status": "live",
+      "team": "jipge",
+      "emoji": "⌚",
+      "name": "ajo-hub — @a.jo_c 가민 AI·생체마스터 통합 허브",
+      "summary": "인스타 @a.jo_c 통합 링크 허브. 가민 기록을 연말 결산·GPS 아트·나이트런·주간 리포트로 바꾸는 프롬프트를 원클릭 복사하고, 생체마스터(2027 일정·66종목·체험판)까지 한 페이지에 모았습니다. v2 공개 중 · v3 게이트·갤러리 개편은 로컬 진행.",
+      "tags": ["ajo-hub", "@a.jo_c", "가민 AI", "생체마스터", "통합 링크 허브"],
+      "updated": "2026-12-28",
+      "pipeline": [
+        { "label": "트리거", "title": "@a.jo_c → ajo-hub 진입 · DM 직링크 해시", "desc": "인스타 @a.jo_c에서 연결하는 통합 허브. 예전 DM 직링크 해시(#garmin · #art · #night · #weekly · #gpx3d · #saengche)로 와도 해당 항목으로 바로 열림" },
+        { "label": "처리", "title": "01 가민 × AI LAB · 02 생체마스터 2트랙", "desc": "가민 AI는 열린 템플릿 4종(연말 결산 계기판 · THIS IS MY ART · 2026 NIGHT RUN · AI 주간 훈련 리포트)을 이미지 저장 → 프롬프트 복사(한글+English) → ChatGPT/Gemini 붙여넣기 3칸으로 안내하고 GPX 3D 코스 비행은 다음 공개(SOON). 생체마스터는 2027 일정·66종목·무료 체험 vs 유료 세트·공고 알림 사전예약" },
+        { "label": "결과", "title": "가민 기록 → AI 이미지·주간 리포트", "desc": "가민 커넥트의 2026 연간 기록 4개(활동 횟수·총 거리·이동 시간·누적 상승)를 템플릿 숫자에 꽂아 AI에 붙여넣으면 연말 결산·GPS 아트·나이트런 포스터·주간 리포트 완성 · 하단에 조조라이프 블로그·@spo.master 연결" }
+      ],
+      "howTo": [
+        "라이브 열기 → choinkue.github.io/ajo-hub — 현재 공개 버전 v2(2026-12-27 배포 · HTTP 200)",
+        "가민 × AI: 연말 결산 계기판 · THIS IS MY ART · 2026 NIGHT RUN · AI 주간 훈련 리포트 4종 열림, GPX 3D 코스 비행은 COMING SOON",
+        "생체마스터: 2027 시험 일정(2026 기준 참고 · 1월 공고 예정) · 66종목 요약 · 무료 체험/유료 세트 구분 · 2027 공고 알림 사전예약 CTA",
+        "v3 개편(로컬 작업 · 배포 전): 첫 화면 2트랙 게이트(01 가민 × AI LAB / 02 생체마스터) → 가민 AI 큰 사진 카드 갤러리 → 사진 클릭 시 프롬프트·만드는 법으로 진입, 하단 조조라이프 직링크",
+        "규격: 전 요소 직각(radius 0) · #0A0A0B/#FF5A1F 다크 콕핏 · 금지어 0건 · 얼굴·개인 기록 비식별화 · 제휴 링크 미도입"
+      ],
+      "links": [
+        { "label": "라이브 열기", "kind": "live", "url": "https://choinkue.github.io/ajo-hub/" },
+        { "label": "GitHub 코드", "kind": "github", "url": "https://github.com/choinkue/ajo-hub" },
+        { "label": "인스타그램 @a.jo_c", "kind": "live", "url": "https://www.instagram.com/a.jo_c/" }
       ]
     }
   ]

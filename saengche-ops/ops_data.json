@@ -605,7 +605,8 @@
     "links": [
       { "label": "YouTube @saengchemaster", "handle": "생체마스터 | 2027 생활스포츠지도사 2급", "url": "https://www.youtube.com/@saengchemaster", "tint": "#FFE3E1", "ink": "#953D39", "tag": "유튜브" },
       { "label": "생체마스터 웹앱", "handle": "choinkue.github.io/saengche-master", "url": "https://choinkue.github.io/saengche-master/", "tint": "#DFF1FF", "ink": "#25618F", "tag": "웹앱" },
-      { "label": "인스타그램 @spo.master", "handle": "매일 1편 · 무료 정리본 DM", "url": "https://www.instagram.com/spo.master/", "tint": "#ECE4FF", "ink": "#54379A", "tag": "인스타" }
+      { "label": "인스타그램 @spo.master", "handle": "매일 1편 · 무료 정리본 DM", "url": "https://www.instagram.com/spo.master/", "tint": "#ECE4FF", "ink": "#54379A", "tag": "인스타" },
+      { "label": "ajo-hub · @a.jo_c 허브", "handle": "가민 AI·생체마스터 · v2 공개 중", "url": "https://choinkue.github.io/ajo-hub/", "tint": "#FFE9DE", "ink": "#B4471C", "tag": "허브" }
     ],
     "notes": [
       "노션 공개 상태: 보디·축구 200 / 필기·전형·추가 404 (2026-12-23 22:00 실렌더)",
