@@ -1,6 +1,6 @@
 # CLAUDE.md — 조조 컨텐츠 공장 (jojo-content-factory) 작업 지침
 
-> 이 저장소는 **운영자 님(소라게·집게)의 모든 블로그·계산기 위젯·자동화 봇·설치파일·운영 앱을 한 곳에 모은 통합 관제 포털**이다.
+> 이 저장소는 **운영자(소라게·집게)의 모든 블로그·계산기 위젯·자동화 봇·설치파일·운영 앱을 한 곳에 모은 통합 관제 포털**이다.
 > GitHub Pages: https://choinkue.github.io/jojo-content-factory/
 
 ## 절대 규칙
