@@ -3,7 +3,7 @@
   "updated_at": "2026-12-24T17:45:00+09:00",
   "verified_at": "2026-12-24",
   "source": "공모전·행정참여 레이더 + 12/22 실측(공고 원문·폼 HTTP 200 확인)",
-  "note": "URL HTTP 상태는 2026-12-22 KST 기준 실측값(url_status). 마감일·제출 방법·시상은 각 공고 원문 기준이며, 마감이 지난 응모 건은 already_submitted=true(제출 완료·발표 대기)로 표시해 중복 제출을 막는다. eligible=false는 공고 자격상 조인규 님이 지원할 수 없는 건이다.",
+  "note": "URL HTTP 상태는 2026-12-22 KST 기준 실측값(url_status). 마감일·제출 방법·시상은 각 공고 원문 기준이며, 마감이 지난 응모 건은 already_submitted=true(제출 완료·발표 대기)로 표시해 중복 제출을 막는다. eligible=false는 공고 자격상 운영자 님이 지원할 수 없는 건이다.",
   "contests": [
     {
       "id": "mofa-public-data-survey-2026",
@@ -19,7 +19,7 @@
         "무로그인",
         "14차"
       ],
-      "owner": "조인규",
+      "owner": "운영자",
       "source": "contest_radar",
       "method": "무로그인 구글폼",
       "prize": "모바일 기프티콘 50명 추첨",
@@ -34,7 +34,7 @@
       "eligibility": "전 국민 누구나",
       "already_submitted": true,
       "submitted_date": "2026-12-24",
-      "submission_name": "조인규",
+      "submission_name": "운영자",
       "url_status": 200,
       "verified_at": "2026-12-24",
       "kind": "설문",
@@ -57,7 +57,7 @@
         "무로그인",
         "14차"
       ],
-      "owner": "조인규",
+      "owner": "운영자",
       "source": "contest_radar",
       "method": "무로그인 구글폼 15문항 ('수도권 외 지역' 선택)",
       "prize": "커피쿠폰 50명 추첨",
@@ -72,7 +72,7 @@
       "eligibility": "전 국민 누구나",
       "already_submitted": true,
       "submitted_date": "2026-12-24",
-      "submission_name": "조인규",
+      "submission_name": "운영자",
       "url_status": 200,
       "verified_at": "2026-12-24",
       "kind": "설문",
@@ -95,7 +95,7 @@
         "무로그인",
         "14차"
       ],
-      "owner": "조인규",
+      "owner": "운영자",
       "source": "contest_radar",
       "method": "무로그인 구글폼 (체험 1개 + 소감 20자 이상)",
       "prize": "투썸플레이스 5,000원권 100명 추첨",
@@ -110,7 +110,7 @@
       "eligibility": "전 국민 누구나",
       "already_submitted": true,
       "submitted_date": "2026-12-24",
-      "submission_name": "조인규",
+      "submission_name": "운영자",
       "url_status": 200,
       "verified_at": "2026-12-24",
       "kind": "설문",
@@ -133,7 +133,7 @@
         "무로그인",
         "14차"
       ],
-      "owner": "조인규",
+      "owner": "운영자",
       "source": "contest_radar",
       "method": "무로그인 웹 투표 (정책 3개 선택)",
       "prize": "2만 원 상당 기프티콘 100명 추첨",
@@ -148,7 +148,7 @@
       "eligibility": "전 국민 누구나",
       "already_submitted": true,
       "submitted_date": "2026-12-24",
-      "submission_name": "조인규",
+      "submission_name": "운영자",
       "url_status": 200,
       "verified_at": "2026-12-24",
       "kind": "설문",
@@ -171,7 +171,7 @@
         "무로그인",
         "14차"
       ],
-      "owner": "조인규",
+      "owner": "운영자",
       "source": "contest_radar",
       "method": "무로그인 구글폼 ('동래구 외 거주' 선택)",
       "prize": "커피쿠폰 300명 추첨",
@@ -186,7 +186,7 @@
       "eligibility": "전 국민 ('동래구 외 거주' 선택 가능)",
       "already_submitted": true,
       "submitted_date": "2026-12-24",
-      "submission_name": "조인규",
+      "submission_name": "운영자",
       "url_status": 200,
       "verified_at": "2026-12-24",
       "kind": "설문",
@@ -209,7 +209,7 @@
         "포스터",
         "정책"
       ],
-      "owner": "조인규",
+      "owner": "운영자",
       "source": "contest_radar+web",
       "method": "이메일 kcjo@ksga.org (A0 포스터 PPT + 상세설명서 HWP + 개인정보 동의서 HWP)",
       "prize": "우수상 4팀 상금 50만 원 · 유관기관 명의 상장",
@@ -221,7 +221,7 @@
         "contest_radar+web"
       ],
       "eligible": false,
-      "eligibility": "접수일 기준 재학 중인 학·석·박사 학생만(개인 또는 3인 이하 팀) — 조인규 님 지원 불가",
+      "eligibility": "접수일 기준 재학 중인 학·석·박사 학생만(개인 또는 3인 이하 팀) — 운영자 님 지원 불가",
       "already_submitted": false,
       "submitted_date": null,
       "submission_name": "",
@@ -247,7 +247,7 @@
         "미디어아트",
         "아이디어"
       ],
-      "owner": "조인규",
+      "owner": "운영자",
       "source": "contest_radar+web",
       "method": "이메일 riyung@korea.kr 또는 등기우편(제주시청 관광진흥과). 제출 후 064-728-2753 전화로 접수 확인 필수",
       "prize": "총 200만 원 (최우수 100만 · 우수 50만 · 장려 2명 각 25만)",
@@ -262,7 +262,7 @@
       "eligibility": "제주들불축제에 관심 있는 국민 누구나",
       "already_submitted": true,
       "submitted_date": "2026-12-22",
-      "submission_name": "조인규",
+      "submission_name": "운영자",
       "url_status": 200,
       "verified_at": "2026-12-22",
       "kind": "공모전",
@@ -285,7 +285,7 @@
         "정책",
         "네이밍"
       ],
-      "owner": "조인규",
+      "owner": "운영자",
       "source": "contest_radar+web",
       "method": "네이버폼 (캠코 홈페이지·공식 SNS 공고문 QR코드)",
       "prize": "최우수 200만(1명) · 우수 20만(3명) · 참가상 커피쿠폰 100명 추첨",
@@ -323,7 +323,7 @@
         "부천",
         "네이밍"
       ],
-      "owner": "조인규",
+      "owner": "운영자",
       "source": "contest_radar+web",
       "method": "QR코드·링크 설문 참여(온라인 폼) — 부천시청·부천시립도서관 누리집 공모 안내 포스터",
       "prize": "",
@@ -365,7 +365,7 @@
         "에세이",
         "학생"
       ],
-      "owner": "조인규",
+      "owner": "운영자",
       "source": "contest_radar+web",
       "method": "온라인 신청서(Google Forms)로 팀 등록 — 에세이는 2027-01-04~01-29 별도 제출",
       "prize": "대상 브뤼셀 연수 전액 지원(항공·숙박·식비) · 우수상 태블릿 등 부상",
@@ -377,7 +377,7 @@
         "contest_radar+web"
       ],
       "eligible": false,
-      "eligibility": "국내 대학(원)생 3인 팀 + 지도교수 1명 (전공 무관) — 조인규 님 지원 불가",
+      "eligibility": "국내 대학(원)생 3인 팀 + 지도교수 1명 (전공 무관) — 운영자 님 지원 불가",
       "already_submitted": false,
       "submitted_date": null,
       "submission_name": "",
@@ -402,7 +402,7 @@
         "브랜드",
         "이메일"
       ],
-      "owner": "조인규",
+      "owner": "운영자",
       "source": "contest_radar+web",
       "method": "이메일 theh0302@naver.com (제목 [슬로건 공모] 이름 · 슬로건 20자 이내 + 설명 3줄 + 이름·연락처)",
       "prize": "대상 1명 5만 원",
@@ -439,7 +439,7 @@
         "아이디어",
         "제안서"
       ],
-      "owner": "조인규",
+      "owner": "운영자",
       "source": "contest_radar+web",
       "method": "공모전 홈페이지 온라인 접수(chest-contest.co.kr) — 제안서 A4 2매",
       "prize": "총 600만 원 (대상 200만·복지부 장관상 / 최우수 2건 각 100만 / 우수 4건 각 50만)",
@@ -477,7 +477,7 @@
         "LH",
         "정책"
       ],
-      "owner": "조인규",
+      "owner": "운영자",
       "source": "contest_radar+web",
       "method": "이메일 silby@lh.or.kr·civil21@lh.or.kr 동시 제출 + A0 판넬은 경기남부지역본부 방문(1/22 하루 접수)",
       "prize": "총 5억 원 (대상 2억·최우수/우수 각 1.5억) + 입상 4곳 참가비 각 1억",
@@ -489,7 +489,7 @@
         "contest_radar+web"
       ],
       "eligible": false,
-      "eligibility": "공고일(2026-12-14) 기준 건설엔지니어링업 등록 + 도시계획 분야 엔지니어링사업자·기술사사무소 등록 업체만 — 개인·조인규 님 지원 불가",
+      "eligibility": "공고일(2026-12-14) 기준 건설엔지니어링업 등록 + 도시계획 분야 엔지니어링사업자·기술사사무소 등록 업체만 — 개인·운영자 님 지원 불가",
       "already_submitted": false,
       "submitted_date": null,
       "submission_name": "",
@@ -515,12 +515,12 @@
         "국민추천제",
         "제출완료"
       ],
-      "owner": "조인규",
+      "owner": "운영자",
       "source": "contest_1222_1_mpm+contest_radar",
       "method": "네이버폼 (naver.me/GprML2S8 → form.naver.com/response/8KdmBcTRjYg, 비로그인)",
       "prize": "최우수작 2점 각 10만 원 · 우수작 3점 5만 원 · 추첨 165명 커피 쿠폰",
       "vote_weight": 0,
-      "note": "12/22 낮 5선 1번과 같은 공모(같은 공고 cntId=1931·같은 폼). 2026-12-06 20:36 조인규 명의 제출 완료(대표 '추천이 인사가 되는 나라', 부가 '국민이 추천한 인재가 공직에서 일합니다...'). 공고·폼에 1인 1회 제한 문구 없음. 추가 제출은 사용자 결정 — 중복 지양. 결과 2027년 1월 중.",
+      "note": "12/22 낮 5선 1번과 같은 공모(같은 공고 cntId=1931·같은 폼). 2026-12-06 20:36 운영자 명의 제출 완료(대표 '추천이 인사가 되는 나라', 부가 '국민이 추천한 인재가 공직에서 일합니다...'). 공고·폼에 1인 1회 제한 문구 없음. 추가 제출은 사용자 결정 — 중복 지양. 결과 2027년 1월 중.",
       "status": "submitted",
       "result": "pending",
       "sources": [
@@ -531,7 +531,7 @@
       "eligibility": "국민 누구나",
       "already_submitted": true,
       "submitted_date": "2026-12-06",
-      "submission_name": "조인규",
+      "submission_name": "운영자",
       "url_status": 200,
       "verified_at": "2026-12-22",
       "kind": "공모전",
@@ -557,7 +557,7 @@
         "웹서비스",
         "숏폼"
       ],
-      "owner": "조인규",
+      "owner": "운영자",
       "source": "contest_1222_2_cheotseon",
       "method": "웹폼·공개 API (https://cheotseon.com/expo#apply, 비로그인·출품비 0원)",
       "prize": "총 20만 원 (1등 10만·2등 6만·3등 4만), 발표 후 7일 이내 계좌 지급",
@@ -594,7 +594,7 @@
         "AI이미지",
         "한중일"
       ],
-      "owner": "조인규",
+      "owner": "운영자",
       "source": "contest_1222_3_tcs",
       "method": "이메일 prteam@tcs-asia.org 또는 공개 SNS 업로드(필수 해시태그) + MS Forms 참가 등록 https://forms.cloud.microsoft/r/zVtCrVLXNz",
       "prize": "일반: 대상 USD 500·최우수 3명 각 USD 250·우수 4명 각 USD 100 / AI: 특별상 3명 각 USD 80 / 추첨 20명 USD 15",
@@ -632,7 +632,7 @@
         "남이섬",
         "SNS"
       ],
-      "owner": "조인규",
+      "owner": "운영자",
       "source": "contest_1222_4_namisum",
       "method": "개인 SNS 전체 공개 업로드 + 필수 해시태그(#남이섬 #남이섬AI영상공모전 #남이섬겨울) + Moaform 신청서 https://moaform.com/q/HK3IDd",
       "prize": "대상: 호텔정관루 2인 숙박·나미나리안 여권 2매·짚와이어 등 (현금 상금 없음, 총 9팀)",
@@ -674,12 +674,12 @@
         "블로그",
         "경남"
       ],
-      "owner": "조인규",
+      "owner": "운영자",
       "source": "contest_1222_5_gyeongnam",
       "method": "경남바로서비스 온라인 접수 — 로그인 필수(경남도청·경남도민카드·네이버·카카오 중 택1)",
       "prize": "원고료: 숏폼 10만/건(월 1회)·사진 3만/건·블로그 5만/건 + 우수 활동자 도지사 표창",
       "vote_weight": 0,
-      "note": "마감 2026-12-31 23:59. 모집 30명(블로그 20·사진 5·숏폼 5). 활동 2027년 1~12월. 부문 택1·중복 지원 불가. 로그인 필요로 자동 접수 불가 — 조인규/집게 측 로그인 필요. 거주지 제한 없음(경남 거주·경력 우대).",
+      "note": "마감 2026-12-31 23:59. 모집 30명(블로그 20·사진 5·숏폼 5). 활동 2027년 1~12월. 부문 택1·중복 지원 불가. 로그인 필요로 자동 접수 불가 — 운영자/집게 측 로그인 필요. 거주지 제한 없음(경남 거주·경력 우대).",
       "status": "open",
       "result": "",
       "sources": [
@@ -712,7 +712,7 @@
         "숏폼",
         "포스터"
       ],
-      "owner": "조인규",
+      "owner": "운영자",
       "source": "contest_radar+web",
       "method": "공모전 누리집 온라인 접수 (www.국가유산재난안전공모전.com)",
       "prize": "총 1,000만 원 (동영상 최우수 200만·포스터 최우수 170만, 장관상 12점)",
@@ -749,7 +749,7 @@
         "명칭",
         "종로구의회"
       ],
-      "owner": "조인규",
+      "owner": "운영자",
       "source": "contest_radar+web",
       "method": "이메일·우편·방문 (캐릭터 기본형 1종 + 응용형 5종 + 명칭 + 신청서류)",
       "prize": "대상 150만·최우수 50만·우수 2명 각 25만 (+참가상 커피쿠폰 50명)",
@@ -787,7 +787,7 @@
         "정책",
         "국민생각함"
       ],
-      "owner": "조인규",
+      "owner": "운영자",
       "source": "contest_radar+web",
       "method": "국민생각함 온라인 접수 (공모 양식 내려받아 작성 후 '참여하기' 첨부 제출)",
       "prize": "총 450만 원 (기후부장관상 3명 각 80만·환경공단 이사장상 3명 각 50만·포장재공제조합 이사장상 3명 각 20만)",
@@ -825,7 +825,7 @@
         "영상",
         "유튜브"
       ],
-      "owner": "조인규",
+      "owner": "운영자",
       "source": "contest_radar+web",
       "method": "본인 유튜브 '일부 공개' 업로드 후 공모전 홈페이지 신청서에 영상 URL 제출",
       "prize": "총 2,300만 원 (대상 300만·최우수 5명 각 200만·우수 10명 각 100만)",
@@ -863,7 +863,7 @@
         "숏폼",
         "스마트폰"
       ],
-      "owner": "조인규",
+      "owner": "운영자",
       "source": "contest_radar+web",
       "method": "이메일 sm12-@naver.com (표어 10자 이내 / 예방 캠페인 아이디어 A4 1장 / 숏폼 30~60초 등)",
       "prize": "대상 1명(팀)·최우수 3·우수 5·창작상 5·실천의지상 5·특별상 5 (총 24팀)",
@@ -878,7 +878,7 @@
       "eligibility": "유아부·학생부·학교 밖 청소년부·일반부 (누구나)",
       "already_submitted": true,
       "submitted_date": "2026-12-23",
-      "submission_name": "조인규",
+      "submission_name": "운영자",
       "url_status": 200,
       "verified_at": "2026-12-22",
       "kind": "공모전",
@@ -901,7 +901,7 @@
         "슬로건",
         "제출완료"
       ],
-      "owner": "조인규",
+      "owner": "운영자",
       "source": "contest_radar",
       "method": "구글폼 슬로건 이미지 파일 제출 (손글씨·디지털 그래픽 자유)",
       "prize": "우수작 50명 문화상품권 1만 원권",
@@ -916,7 +916,7 @@
       "eligibility": "전 국민 누구나",
       "already_submitted": true,
       "submitted_date": "2026-12-08",
-      "submission_name": "조인규",
+      "submission_name": "운영자",
       "url_status": 200,
       "verified_at": "2026-12-22",
       "kind": "공모전",
@@ -939,7 +939,7 @@
         "해경",
         "제출완료"
       ],
-      "owner": "조인규",
+      "owner": "운영자",
       "source": "contest_radar",
       "method": "이메일 jinjin0525@naver.com",
       "prize": "총 4점 · 120만 원 상당 부상품 + 해양경찰청장 상장",
@@ -954,7 +954,7 @@
       "eligibility": "대한민국 국민 누구나 (개인 또는 3인 이내 팀)",
       "already_submitted": true,
       "submitted_date": "2026-12-08",
-      "submission_name": "조인규",
+      "submission_name": "운영자",
       "url_status": 200,
       "verified_at": "2026-12-22",
       "kind": "공모전",
@@ -977,7 +977,7 @@
         "도로교통",
         "제출완료"
       ],
-      "owner": "조인규",
+      "owner": "운영자",
       "source": "contest_radar",
       "method": "이메일 cne4813@koroad.or.kr (제안서 양식)",
       "prize": "1건 20만 원 · 이사장상",
@@ -992,7 +992,7 @@
       "eligibility": "국민 누구나 (개인 또는 4인 이하 팀)",
       "already_submitted": true,
       "submitted_date": "2026-12-03",
-      "submission_name": "조인규",
+      "submission_name": "운영자",
       "url_status": 200,
       "verified_at": "2026-12-22",
       "kind": "공모전",
@@ -1015,7 +1015,7 @@
         "숏폼",
         "제출완료"
       ],
-      "owner": "조인규",
+      "owner": "운영자",
       "source": "contest_radar",
       "method": "충남 contest.do 온라인 비회원 접수 (접수번호 24585)",
       "prize": "총 600만 원 (숏폼 대상 200만·포스터 대상 100만)",
@@ -1030,7 +1030,7 @@
       "eligibility": "전 국민 (개인 또는 2인 이내 팀)",
       "already_submitted": true,
       "submitted_date": "2026-12-08",
-      "submission_name": "조인규",
+      "submission_name": "운영자",
       "url_status": 200,
       "verified_at": "2026-12-22",
       "kind": "공모전",
@@ -1053,12 +1053,12 @@
         "네이밍",
         "제출완료"
       ],
-      "owner": "조인규",
+      "owner": "운영자",
       "source": "contest_radar",
       "method": "구글폼 (forms.gle/zHRPDtHNErCq7BzA7)",
       "prize": "우수제안 10명 각 5만 원 · 참가상 100명 각 5천 원 (커피 기프티콘)",
       "vote_weight": 0,
-      "note": "「Korea Food Bridge / KFB」 12/06 18:14 제출. 12/15 결과 발표 — 우수상 10명·참가상 100명 명단에 조인규(연락처 끝 5281) 없음 → 미선정 확인(12/22 재확인).",
+      "note": "「Korea Food Bridge / KFB」 12/06 18:14 제출. 12/15 결과 발표 — 우수상 10명·참가상 100명 명단에 운영자 이름 없음 → 미선정 확인(12/22 재확인).",
       "status": "not_selected",
       "result": "not_selected",
       "sources": [
@@ -1068,7 +1068,7 @@
       "eligibility": "대한민국 국민 누구나 (1인 1건)",
       "already_submitted": true,
       "submitted_date": "2026-12-06",
-      "submission_name": "조인규",
+      "submission_name": "운영자",
       "url_status": 200,
       "verified_at": "2026-12-22",
       "kind": "공모전",
@@ -1091,7 +1091,7 @@
         "영월",
         "제출완료"
       ],
-      "owner": "조인규",
+      "owner": "운영자",
       "source": "contest_radar",
       "method": "네이버폼 비로그인 (naver.me/IgMEFdHJ)",
       "prize": "총 200만 원 (대상 100만·최우수 50만·우수 30만·장려 2명 각 10만)",
@@ -1106,7 +1106,7 @@
       "eligibility": "단종문화제에 관심 있는 국민 누구나 (1인 1건)",
       "already_submitted": true,
       "submitted_date": "2026-12-08",
-      "submission_name": "조인규",
+      "submission_name": "운영자",
       "url_status": 200,
       "verified_at": "2026-12-22",
       "kind": "공모전",
@@ -1129,7 +1129,7 @@
         "분재정원",
         "제출완료"
       ],
-      "owner": "조인규",
+      "owner": "운영자",
       "source": "contest_radar",
       "method": "이메일 jinsb0319@korea.kr (제안서 1부, 제목 '1004섬 분재정원 새 이름 공모-제안자 성명')",
       "prize": "총 190만 원 (최우수 100만·우수 50만·장려 2명 각 20만) — 1004섬신안 상품권",
@@ -1144,7 +1144,7 @@
       "eligibility": "전 국민 (1인 1건)",
       "already_submitted": true,
       "submitted_date": "2026-12-06",
-      "submission_name": "조인규",
+      "submission_name": "운영자",
       "url_status": 200,
       "verified_at": "2026-12-22",
       "kind": "공모전",
@@ -1168,7 +1168,7 @@
         "아이디어",
         "제출완료"
       ],
-      "owner": "조인규",
+      "owner": "운영자",
       "source": "contest_radar",
       "method": "구글폼 온라인 접수 (상시 접수)",
       "prize": "총 310만 원 (최우수 100만·우수 3명 각 50만·장려 6명 각 10만)",
@@ -1183,7 +1183,7 @@
       "eligibility": "대한민국 국민이면 누구나",
       "already_submitted": true,
       "submitted_date": "2026-12-06",
-      "submission_name": "조인규",
+      "submission_name": "운영자",
       "url_status": 200,
       "verified_at": "2026-12-22",
       "kind": "공모전",
@@ -1206,7 +1206,7 @@
         "생활안전",
         "제출완료"
       ],
-      "owner": "조인규",
+      "owner": "운영자",
       "source": "contest_radar",
       "method": "smartcity-ai.kr 온라인 접수 (접수번호 AI26-I-3105)",
       "prize": "대상 100만 원",
@@ -1221,7 +1221,7 @@
       "eligibility": "국민 누구나",
       "already_submitted": true,
       "submitted_date": "2026-12-08",
-      "submission_name": "조인규",
+      "submission_name": "운영자",
       "url_status": 200,
       "verified_at": "2026-12-22",
       "kind": "공모전",
@@ -1245,7 +1245,7 @@
         "한전KPS",
         "제출완료"
       ],
-      "owner": "조인규",
+      "owner": "운영자",
       "source": "contest_radar",
       "method": "네이버폼 (form.naver.com/response/C0grjmTXx4W)",
       "prize": "최우수 1팀 100만·우수 1팀 100만·장려 1팀 100만",
@@ -1260,7 +1260,7 @@
       "eligibility": "대국민 개인 또는 팀 (중소기업·협력사·한전KPS 임직원 포함)",
       "already_submitted": true,
       "submitted_date": "2026-11-29",
-      "submission_name": "조인규",
+      "submission_name": "운영자",
       "url_status": 200,
       "verified_at": "2026-12-22",
       "kind": "공모전",
@@ -1284,7 +1284,7 @@
         "어촌",
         "제출완료"
       ],
-      "owner": "조인규",
+      "owner": "운영자",
       "source": "contest_radar",
       "method": "온라인 제출 forms.gle/NN2BdQRXVk4ngDHd9 (제안서 양식)",
       "prize": "대상 100만·금상 70만·은상 50만 (온누리상품권)",
@@ -1299,7 +1299,7 @@
       "eligibility": "국민 누구나 (개인 또는 3인 이내 팀, 분야별 1건·최대 3건)",
       "already_submitted": true,
       "submitted_date": "2026-11-29",
-      "submission_name": "조인규",
+      "submission_name": "운영자",
       "url_status": 200,
       "verified_at": "2026-12-22",
       "kind": "공모전",
@@ -1321,7 +1321,7 @@
         "씽굿공모전",
         "공모전"
       ],
-      "owner": "조인규",
+      "owner": "운영자",
       "source": "thinkgood",
       "method": "이메일",
       "prize": "",
@@ -1363,7 +1363,7 @@
         "문학",
         "수기"
       ],
-      "owner": "조인규",
+      "owner": "운영자",
       "source": "thinkgood",
       "method": "홈페이지",
       "prize": "",
@@ -1405,7 +1405,7 @@
         "대회",
         "오디션"
       ],
-      "owner": "조인규",
+      "owner": "운영자",
       "source": "thinkgood",
       "method": "접수폼",
       "prize": "",
@@ -1446,7 +1446,7 @@
         "공모전",
         "미술"
       ],
-      "owner": "조인규",
+      "owner": "운영자",
       "source": "thinkgood",
       "method": "이메일, 홈페이지",
       "prize": "300만원",
@@ -1486,7 +1486,7 @@
         "씽굿공모전",
         "공모전"
       ],
-      "owner": "조인규",
+      "owner": "운영자",
       "source": "thinkgood",
       "method": "접수폼, 우편, 홈페이지",
       "prize": "40만원 상당",
@@ -1526,7 +1526,7 @@
         "공모전",
         "씽굿공모전"
       ],
-      "owner": "조인규",
+      "owner": "운영자",
       "source": "thinkgood",
       "method": "우편",
       "prize": "1천만원",
@@ -1566,7 +1566,7 @@
         "씽굿공모전",
         "공모전"
       ],
-      "owner": "조인규",
+      "owner": "운영자",
       "source": "thinkgood",
       "method": "접수폼",
       "prize": "100만원",
@@ -1610,7 +1610,7 @@
         "문학",
         "수기"
       ],
-      "owner": "조인규",
+      "owner": "운영자",
       "source": "thinkgood",
       "method": "홈페이지",
       "prize": "1천만원 미만",
@@ -1650,7 +1650,7 @@
         "공모전",
         "씽굿공모전"
       ],
-      "owner": "조인규",
+      "owner": "운영자",
       "source": "thinkgood",
       "method": "우편, 홈페이지",
       "prize": "2,000만원",
@@ -1692,7 +1692,7 @@
         "영상",
         "UCC"
       ],
-      "owner": "조인규",
+      "owner": "운영자",
       "source": "thinkgood",
       "method": "홈페이지",
       "prize": "",
@@ -1732,7 +1732,7 @@
         "공모전",
         "씽굿공모전"
       ],
-      "owner": "조인규",
+      "owner": "운영자",
       "source": "thinkgood",
       "method": "이메일",
       "prize": "50만원 상당 상품권",
@@ -1776,7 +1776,7 @@
         "문학",
         "수기"
       ],
-      "owner": "조인규",
+      "owner": "운영자",
       "source": "thinkgood",
       "method": "이메일",
       "prize": "500만원",
@@ -1818,7 +1818,7 @@
         "영상",
         "UCC"
       ],
-      "owner": "조인규",
+      "owner": "운영자",
       "source": "thinkgood",
       "method": "접수폼",
       "prize": "1,000만원",
@@ -1860,7 +1860,7 @@
         "공모전",
         "씽굿공모전"
       ],
-      "owner": "조인규",
+      "owner": "운영자",
       "source": "thinkgood",
       "method": "이메일",
       "prize": "3000000",
@@ -1900,7 +1900,7 @@
         "씽굿공모전",
         "공모전"
       ],
-      "owner": "조인규",
+      "owner": "운영자",
       "source": "thinkgood",
       "method": "우편, 홈페이지",
       "prize": "200만원",
@@ -1944,7 +1944,7 @@
         "탄소제로",
         "아이디어"
       ],
-      "owner": "조인규",
+      "owner": "운영자",
       "source": "thinkgood",
       "method": "이메일",
       "prize": "",
@@ -1984,7 +1984,7 @@
         "공모전",
         "씽굿공모전"
       ],
-      "owner": "조인규",
+      "owner": "운영자",
       "source": "thinkgood",
       "method": "이메일",
       "prize": "200만원",
@@ -2026,7 +2026,7 @@
         "문학",
         "에세이"
       ],
-      "owner": "조인규",
+      "owner": "운영자",
       "source": "thinkgood",
       "method": "접수폼",
       "prize": "50만 원",
@@ -2070,7 +2070,7 @@
         "사진",
         "영상"
       ],
-      "owner": "조인규",
+      "owner": "운영자",
       "source": "thinkgood",
       "method": "홈페이지",
       "prize": "",
@@ -2108,7 +2108,7 @@
       "tags": [
         "아이디어·창업·마케팅·네이밍"
       ],
-      "owner": "조인규",
+      "owner": "운영자",
       "source": "allcon",
       "method": "홈페이지 접수",
       "prize": "",
@@ -2147,7 +2147,7 @@
         "사진·영상",
         "과학·공학·학술"
       ],
-      "owner": "조인규",
+      "owner": "운영자",
       "source": "allcon",
       "method": "홈페이지 접수",
       "prize": "",
@@ -2185,7 +2185,7 @@
       "tags": [
         "기타(예체능, e스포츠 등)"
       ],
-      "owner": "조인규",
+      "owner": "운영자",
       "source": "allcon",
       "method": "홈페이지 접수",
       "prize": "",
@@ -2224,7 +2224,7 @@
         "아이디어·창업·마케팅·네이밍",
         "사진·영상"
       ],
-      "owner": "조인규",
+      "owner": "운영자",
       "source": "allcon",
       "method": "홈페이지 접수",
       "prize": "",
@@ -2265,7 +2265,7 @@
         "사진·영상",
         "기타(예체능, e스포츠 등)"
       ],
-      "owner": "조인규",
+      "owner": "운영자",
       "source": "allcon",
       "method": "홈페이지 접수",
       "prize": "",
@@ -2304,7 +2304,7 @@
         "디자인·그림·웹툰",
         "기타(예체능, e스포츠 등)"
       ],
-      "owner": "조인규",
+      "owner": "운영자",
       "source": "allcon",
       "method": "홈페이지 접수",
       "prize": "",
@@ -2342,7 +2342,7 @@
       "tags": [
         "사진·영상"
       ],
-      "owner": "조인규",
+      "owner": "운영자",
       "source": "allcon",
       "method": "홈페이지 접수",
       "prize": "",
@@ -2381,7 +2381,7 @@
         "아이디어·창업·마케팅·네이밍",
         "사진·영상"
       ],
-      "owner": "조인규",
+      "owner": "운영자",
       "source": "allcon",
       "method": "홈페이지 접수",
       "prize": "",
@@ -2419,7 +2419,7 @@
       "tags": [
         "디자인·그림·웹툰"
       ],
-      "owner": "조인규",
+      "owner": "운영자",
       "source": "allcon",
       "method": "홈페이지 접수",
       "prize": "",
@@ -2457,7 +2457,7 @@
       "tags": [
         "과학·공학·학술"
       ],
-      "owner": "조인규",
+      "owner": "운영자",
       "source": "allcon",
       "method": "홈페이지 접수",
       "prize": "",
@@ -2495,7 +2495,7 @@
       "tags": [
         "아이디어·창업·마케팅·네이밍"
       ],
-      "owner": "조인규",
+      "owner": "운영자",
       "source": "allcon",
       "method": "홈페이지 접수",
       "prize": "",
@@ -2533,7 +2533,7 @@
       "tags": [
         "기타(예체능, e스포츠 등)"
       ],
-      "owner": "조인규",
+      "owner": "운영자",
       "source": "allcon",
       "method": "홈페이지 접수",
       "prize": "",
@@ -2571,7 +2571,7 @@
       "tags": [
         "문학·학술"
       ],
-      "owner": "조인규",
+      "owner": "운영자",
       "source": "allcon",
       "method": "홈페이지 접수",
       "prize": "",
@@ -2610,7 +2610,7 @@
         "아이디어·창업·마케팅·네이밍",
         "사진·영상"
       ],
-      "owner": "조인규",
+      "owner": "운영자",
       "source": "allcon",
       "method": "홈페이지 접수",
       "prize": "",
@@ -2649,7 +2649,7 @@
         "문학·학술",
         "과학·공학·학술"
       ],
-      "owner": "조인규",
+      "owner": "운영자",
       "source": "allcon",
       "method": "홈페이지 접수",
       "prize": "",
@@ -2689,7 +2689,7 @@
         "디자인·그림·웹툰",
         "문학·학술"
       ],
-      "owner": "조인규",
+      "owner": "운영자",
       "source": "allcon",
       "method": "홈페이지 접수",
       "prize": "",
@@ -2728,7 +2728,7 @@
         "아이디어·창업·마케팅·네이밍",
         "디자인·그림·웹툰"
       ],
-      "owner": "조인규",
+      "owner": "운영자",
       "source": "allcon",
       "method": "홈페이지 접수",
       "prize": "",
@@ -2766,7 +2766,7 @@
       "tags": [
         "기타(예체능, e스포츠 등)"
       ],
-      "owner": "조인규",
+      "owner": "운영자",
       "source": "allcon",
       "method": "홈페이지 접수",
       "prize": "",
@@ -2804,7 +2804,7 @@
       "tags": [
         "아이디어·창업·마케팅·네이밍"
       ],
-      "owner": "조인규",
+      "owner": "운영자",
       "source": "allcon",
       "method": "홈페이지 접수",
       "prize": "",
@@ -2842,7 +2842,7 @@
       "tags": [
         "기타(예체능, e스포츠 등)"
       ],
-      "owner": "조인규",
+      "owner": "운영자",
       "source": "allcon",
       "method": "홈페이지 접수",
       "prize": "",
@@ -2880,7 +2880,7 @@
       "tags": [
         "아이디어·창업·마케팅·네이밍"
       ],
-      "owner": "조인규",
+      "owner": "운영자",
       "source": "allcon",
       "method": "홈페이지 접수",
       "prize": "",
@@ -2918,7 +2918,7 @@
       "tags": [
         "사진·영상"
       ],
-      "owner": "조인규",
+      "owner": "운영자",
       "source": "allcon",
       "method": "홈페이지 접수",
       "prize": "",
@@ -2956,7 +2956,7 @@
       "tags": [
         "기타(예체능, e스포츠 등)"
       ],
-      "owner": "조인규",
+      "owner": "운영자",
       "source": "allcon",
       "method": "홈페이지 접수",
       "prize": "",
@@ -2994,7 +2994,7 @@
       "tags": [
         "사진·영상"
       ],
-      "owner": "조인규",
+      "owner": "운영자",
       "source": "allcon",
       "method": "홈페이지 접수",
       "prize": "",
@@ -3033,7 +3033,7 @@
         "아이디어·창업·마케팅·네이밍",
         "사진·영상"
       ],
-      "owner": "조인규",
+      "owner": "운영자",
       "source": "allcon",
       "method": "홈페이지 접수",
       "prize": "",
@@ -3072,7 +3072,7 @@
         "모두의광장",
         "공모전"
       ],
-      "owner": "조인규",
+      "owner": "운영자",
       "source": "modu",
       "method": "모두의 광장 온라인 참여(로그인 필요)",
       "prize": "",
@@ -3111,7 +3111,7 @@
         "모두의광장",
         "공모전"
       ],
-      "owner": "조인규",
+      "owner": "운영자",
       "source": "modu",
       "method": "모두의 광장 온라인 참여(로그인 필요)",
       "prize": "",
@@ -3150,7 +3150,7 @@
         "모두의광장",
         "공모전"
       ],
-      "owner": "조인규",
+      "owner": "운영자",
       "source": "modu",
       "method": "모두의 광장 온라인 참여(로그인 필요)",
       "prize": "",
@@ -3189,7 +3189,7 @@
         "모두의광장",
         "설문"
       ],
-      "owner": "조인규",
+      "owner": "운영자",
       "source": "modu",
       "method": "모두의 광장 온라인 참여(로그인 필요)",
       "prize": "",
@@ -3228,7 +3228,7 @@
         "모두의광장",
         "설문"
       ],
-      "owner": "조인규",
+      "owner": "운영자",
       "source": "modu",
       "method": "모두의 광장 온라인 참여(로그인 필요)",
       "prize": "",
@@ -3267,7 +3267,7 @@
         "모두의광장",
         "설문"
       ],
-      "owner": "조인규",
+      "owner": "운영자",
       "source": "modu",
       "method": "모두의 광장 온라인 참여(로그인 필요)",
       "prize": "",
@@ -3306,7 +3306,7 @@
         "모두의광장",
         "설문"
       ],
-      "owner": "조인규",
+      "owner": "운영자",
       "source": "modu",
       "method": "모두의 광장 온라인 참여(로그인 필요)",
       "prize": "",
@@ -3345,7 +3345,7 @@
         "모두의광장",
         "설문"
       ],
-      "owner": "조인규",
+      "owner": "운영자",
       "source": "modu",
       "method": "모두의 광장 온라인 참여(로그인 필요)",
       "prize": "",
@@ -3384,7 +3384,7 @@
         "모두의광장",
         "설문"
       ],
-      "owner": "조인규",
+      "owner": "운영자",
       "source": "modu",
       "method": "모두의 광장 온라인 참여(로그인 필요)",
       "prize": "",
@@ -3423,7 +3423,7 @@
         "모두의광장",
         "정책제안"
       ],
-      "owner": "조인규",
+      "owner": "운영자",
       "source": "modu",
       "method": "모두의 광장 온라인 참여(로그인 필요)",
       "prize": "",
@@ -3462,7 +3462,7 @@
         "모두의광장",
         "정책제안"
       ],
-      "owner": "조인규",
+      "owner": "운영자",
       "source": "modu",
       "method": "모두의 광장 온라인 참여(로그인 필요)",
       "prize": "",
@@ -3501,7 +3501,7 @@
         "모두의광장",
         "정책제안"
       ],
-      "owner": "조인규",
+      "owner": "운영자",
       "source": "modu",
       "method": "모두의 광장 온라인 참여(로그인 필요)",
       "prize": "",
@@ -3540,7 +3540,7 @@
         "모두의광장",
         "정책제안"
       ],
-      "owner": "조인규",
+      "owner": "운영자",
       "source": "modu",
       "method": "모두의 광장 온라인 참여(로그인 필요)",
       "prize": "",
@@ -3579,7 +3579,7 @@
         "모두의광장",
         "정책제안"
       ],
-      "owner": "조인규",
+      "owner": "운영자",
       "source": "modu",
       "method": "모두의 광장 온라인 참여(로그인 필요)",
       "prize": "",
@@ -3618,7 +3618,7 @@
         "모두의광장",
         "정책제안"
       ],
-      "owner": "조인규",
+      "owner": "운영자",
       "source": "modu",
       "method": "모두의 광장 온라인 참여(로그인 필요)",
       "prize": "",
@@ -3657,7 +3657,7 @@
         "모두의광장",
         "정책제안"
       ],
-      "owner": "조인규",
+      "owner": "운영자",
       "source": "modu",
       "method": "모두의 광장 온라인 참여(로그인 필요)",
       "prize": "",
@@ -3702,7 +3702,7 @@
         "청양군",
         "창업공간"
       ],
-      "owner": "조인규",
+      "owner": "운영자",
       "source": "sbiz24",
       "method": "소상공인24 온라인 신청(로그인 필요)",
       "prize": "",
@@ -3747,7 +3747,7 @@
         "대전",
         "울산"
       ],
-      "owner": "조인규",
+      "owner": "운영자",
       "source": "sbiz24",
       "method": "소상공인24 온라인 신청(로그인 필요)",
       "prize": "",
@@ -3793,7 +3793,7 @@
         "하동군",
         "차"
       ],
-      "owner": "조인규",
+      "owner": "운영자",
       "source": "sbiz24",
       "method": "소상공인24 온라인 신청(로그인 필요)",
       "prize": "",
@@ -3838,7 +3838,7 @@
         "유제품",
         "해외박람회"
       ],
-      "owner": "조인규",
+      "owner": "운영자",
       "source": "sbiz24",
       "method": "소상공인24 온라인 신청(로그인 필요)",
       "prize": "",
@@ -3883,7 +3883,7 @@
         "인프라",
         "시설"
       ],
-      "owner": "조인규",
+      "owner": "운영자",
       "source": "sbiz24",
       "method": "소상공인24 온라인 신청(로그인 필요)",
       "prize": "",
@@ -3928,7 +3928,7 @@
         "동구",
         "임차비"
       ],
-      "owner": "조인규",
+      "owner": "운영자",
       "source": "sbiz24",
       "method": "소상공인24 온라인 신청(로그인 필요)",
       "prize": "",
@@ -3973,7 +3973,7 @@
         "대구광역시",
         "기초자치단체"
       ],
-      "owner": "조인규",
+      "owner": "운영자",
       "source": "sbiz24",
       "method": "소상공인24 온라인 신청(로그인 필요)",
       "prize": "",
@@ -4018,7 +4018,7 @@
         "항노화",
         "부스임차료"
       ],
-      "owner": "조인규",
+      "owner": "운영자",
       "source": "sbiz24",
       "method": "소상공인24 온라인 신청(로그인 필요)",
       "prize": "",
@@ -4063,7 +4063,7 @@
         "첨단바이오",
         "한국화학연구원"
       ],
-      "owner": "조인규",
+      "owner": "운영자",
       "source": "sbiz24",
       "method": "소상공인24 온라인 신청(로그인 필요)",
       "prize": "",
@@ -4108,7 +4108,7 @@
         "유모차",
         "고령자"
       ],
-      "owner": "조인규",
+      "owner": "운영자",
       "source": "sbiz24",
       "method": "소상공인24 온라인 신청(로그인 필요)",
       "prize": "",
@@ -4153,7 +4153,7 @@
         "동백전",
         "공공요금"
       ],
-      "owner": "조인규",
+      "owner": "운영자",
       "source": "sbiz24",
       "method": "소상공인24 온라인 신청(로그인 필요)",
       "prize": "",
@@ -4193,7 +4193,7 @@
         "예체능/미술/음악",
         "기타"
       ],
-      "owner": "조인규",
+      "owner": "운영자",
       "source": "wevity",
       "method": "홈페이지 접수",
       "prize": "",
@@ -4234,7 +4234,7 @@
         "대외활동/서포터즈",
         "봉사활동"
       ],
-      "owner": "조인규",
+      "owner": "운영자",
       "source": "wevity",
       "method": "홈페이지 접수",
       "prize": "",
@@ -4275,7 +4275,7 @@
         "논문/리포트",
         "문학/글/시나리오"
       ],
-      "owner": "조인규",
+      "owner": "운영자",
       "source": "wevity",
       "method": "홈페이지 접수",
       "prize": "",
@@ -4315,7 +4315,7 @@
         "예체능/미술/음악",
         "기타"
       ],
-      "owner": "조인규",
+      "owner": "운영자",
       "source": "wevity",
       "method": "홈페이지 접수",
       "prize": "",
@@ -4356,7 +4356,7 @@
         "논문/리포트",
         "문학/글/시나리오"
       ],
-      "owner": "조인규",
+      "owner": "운영자",
       "source": "wevity",
       "method": "홈페이지 접수",
       "prize": "",
@@ -4397,7 +4397,7 @@
         "웹/모바일/IT",
         "예체능/미술/음악"
       ],
-      "owner": "조인규",
+      "owner": "운영자",
       "source": "wevity",
       "method": "홈페이지 접수",
       "prize": "",
@@ -4437,7 +4437,7 @@
         "예체능/미술/음악",
         "기타"
       ],
-      "owner": "조인규",
+      "owner": "운영자",
       "source": "wevity",
       "method": "홈페이지 접수",
       "prize": "",
@@ -4477,7 +4477,7 @@
         "예체능/미술/음악",
         "기타"
       ],
-      "owner": "조인규",
+      "owner": "운영자",
       "source": "wevity",
       "method": "홈페이지 접수",
       "prize": "",
@@ -4518,7 +4518,7 @@
         "예체능/미술/음악",
         "취업/창업"
       ],
-      "owner": "조인규",
+      "owner": "운영자",
       "source": "wevity",
       "method": "홈페이지 접수",
       "prize": "",
@@ -4559,7 +4559,7 @@
         "웹/모바일/IT",
         "게임/소프트웨어"
       ],
-      "owner": "조인규",
+      "owner": "운영자",
       "source": "wevity",
       "method": "홈페이지 접수",
       "prize": "",
@@ -4600,7 +4600,7 @@
         "웹/모바일/IT",
         "게임/소프트웨어"
       ],
-      "owner": "조인규",
+      "owner": "운영자",
       "source": "wevity",
       "method": "홈페이지 접수",
       "prize": "",
@@ -4641,7 +4641,7 @@
         "웹/모바일/IT",
         "예체능/미술/음악"
       ],
-      "owner": "조인규",
+      "owner": "운영자",
       "source": "wevity",
       "method": "홈페이지 접수",
       "prize": "",
@@ -4682,7 +4682,7 @@
         "과학/공학",
         "예체능/미술/음악"
       ],
-      "owner": "조인규",
+      "owner": "운영자",
       "source": "wevity",
       "method": "홈페이지 접수",
       "prize": "",
@@ -4720,7 +4720,7 @@
       "tags": [
         "봉사활동"
       ],
-      "owner": "조인규",
+      "owner": "운영자",
       "source": "wevity",
       "method": "홈페이지 접수",
       "prize": "",
@@ -4758,7 +4758,7 @@
       "tags": [
         "대외활동/서포터즈"
       ],
-      "owner": "조인규",
+      "owner": "운영자",
       "source": "wevity",
       "method": "홈페이지 접수",
       "prize": "",
@@ -4796,7 +4796,7 @@
       "tags": [
         "예체능/미술/음악"
       ],
-      "owner": "조인규",
+      "owner": "운영자",
       "source": "wevity",
       "method": "홈페이지 접수",
       "prize": "",
@@ -4834,7 +4834,7 @@
       "tags": [
         "대외활동/서포터즈"
       ],
-      "owner": "조인규",
+      "owner": "운영자",
       "source": "wevity",
       "method": "홈페이지 접수",
       "prize": "",
@@ -4872,7 +4872,7 @@
       "tags": [
         "대외활동/서포터즈"
       ],
-      "owner": "조인규",
+      "owner": "운영자",
       "source": "wevity",
       "method": "홈페이지 접수",
       "prize": "",
@@ -4910,7 +4910,7 @@
       "tags": [
         "대외활동/서포터즈"
       ],
-      "owner": "조인규",
+      "owner": "운영자",
       "source": "wevity",
       "method": "홈페이지 접수",
       "prize": "",
@@ -4948,7 +4948,7 @@
       "tags": [
         "봉사활동"
       ],
-      "owner": "조인규",
+      "owner": "운영자",
       "source": "wevity",
       "method": "홈페이지 접수",
       "prize": "",
@@ -4986,7 +4986,7 @@
       "tags": [
         "예체능/미술/음악"
       ],
-      "owner": "조인규",
+      "owner": "운영자",
       "source": "wevity",
       "method": "홈페이지 접수",
       "prize": "",
@@ -5024,7 +5024,7 @@
       "tags": [
         "대외활동/서포터즈"
       ],
-      "owner": "조인규",
+      "owner": "운영자",
       "source": "wevity",
       "method": "홈페이지 접수",
       "prize": "",
@@ -5062,7 +5062,7 @@
       "tags": [
         "대외활동/서포터즈"
       ],
-      "owner": "조인규",
+      "owner": "운영자",
       "source": "wevity",
       "method": "홈페이지 접수",
       "prize": "",
@@ -5100,7 +5100,7 @@
       "tags": [
         "대외활동/서포터즈"
       ],
-      "owner": "조인규",
+      "owner": "운영자",
       "source": "wevity",
       "method": "홈페이지 접수",
       "prize": "",

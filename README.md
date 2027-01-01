@@ -1,6 +1,6 @@
 # 🏭 조조 컨텐츠 공장 — Jojo Content Factory (5D Portal v2)
 
-조인규 님의 **모든 블로그·계산기 위젯·자동화 봇·설치파일·운영 앱을 한 곳에서 원클릭으로 여는 통합 관제 포털**입니다.
+운영자의 **모든 블로그·계산기 위젯·자동화 봇·설치파일·운영 앱을 한 곳에서 원클릭으로 여는 통합 관제 포털**입니다.
 
 - **Live (GitHub Pages)**: https://choinkue.github.io/jojo-content-factory/
 - **데이터**: `factory_data.json` 하나만 수정하면 포털에 자동 반영
