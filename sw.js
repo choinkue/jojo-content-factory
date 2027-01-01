@@ -1,8 +1,9 @@
-/* 조조 컨텐츠 공장 — Service Worker v2 (offline shell + network-first data) */
-var CACHE = "jojo-factory-v2";
+/* 조조 컨텐츠 공장 — Service Worker v3 (offline shell + network-first navigation) */
+var CACHE = "jojo-factory-v3-20270101";
 var SHELL = [
   "./",
   "./index.html",
+  "./portal.html",
   "./assets/styles.css",
   "./assets/qr.js",
   "./assets/app.js",
@@ -44,7 +45,7 @@ self.addEventListener("fetch", function (event) {
   var url = new URL(req.url);
   if (url.origin !== self.location.origin) return;
 
-  // data + navigation: network-first, fall back to cache
+  // navigation + data: network-first, fall back to cache (so a new deploy shows on the first open)
   if (req.mode === "navigate" || /factory_data\.json$/.test(url.pathname)) {
     event.respondWith(
       fetch(req).then(function (res) {

@@ -1,288 +1,413 @@
 <!doctype html>
 <html lang="ko">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>조조 컨텐츠 공장 — Jojo Content Factory</title>
-  <meta name="description" content="조조 컨텐츠 공장(Jojo Content Factory) — 티스토리 2블로그·계산기 위젯·수익화 자동화 봇·설치파일·운영 앱을 한 곳에서 원클릭으로 여는 5D 통합 관제 포털.">
-  <meta name="color-scheme" content="dark">
-  <meta name="theme-color" content="#0a1024">
-  <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <meta name="apple-mobile-web-app-title" content="조조공장">
-  <meta name="application-name" content="조조공장">
-  <meta name="format-detection" content="telephone=no">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#F2EEE4">
+<title>조조 컨텐츠 공장 v3 — 통합 대시보드</title>
+<meta name="description" content="조조 컨텐츠 공장 v3 — 블로그 · 릴스·인스타 · 생체마스터 · 품질분임조 · 공모전·설문·도구 · 가족·현장 6대 탭 통합 대시보드. 라이브 링크와 비공개·준비 중 항목을 한눈에.">
+<meta name="application-name" content="조조공장">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="조조공장">
+<meta name="format-detection" content="telephone=no">
+<meta property="og:title" content="조조 컨텐츠 공장 v3 — 통합 대시보드">
+<meta property="og:description" content="6대 탭으로 정리한 조조 컨텐츠 공장 통합 대시보드 — 라이브 링크 41 · 비공개·준비 중 9">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://choinkue.github.io/jojo-content-factory/">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/svg+xml" href="icons/icon.svg">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="icons/icon-180.png">
+<style>
+*,*::before,*::after{box-sizing:border-box;border-radius:0 !important;}
+html{-webkit-text-size-adjust:100%;}
+html,body{margin:0;padding:0;background:#F2EEE4;color:#121212;}
+body{font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic","Segoe UI",Arial,sans-serif;font-size:16px;line-height:1.5;-webkit-font-smoothing:antialiased;}
+.wrap{max-width:1400px;margin:0 auto;padding:0 20px 36px;}
+a[href]{min-height:44px;min-width:44px;display:inline-flex;align-items:center;}
+button,input,select{font:inherit;min-height:44px;min-width:44px;}
 
-  <meta property="og:title" content="조조 컨텐츠 공장 — Jojo Content Factory">
-  <meta property="og:description" content="블로그·계산기·자동화 봇·설치파일을 한 곳에서 — 원클릭 통합 관제 포털">
-  <meta property="og:type" content="website">
+/* masthead */
+.mast{padding:14px 0 12px;border-bottom:4px solid #121212;}
+.mast-top{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 16px;font-size:12px;font-weight:800;letter-spacing:.06em;color:#3A3833;}
+.mast-top b{color:#121212;}
+.mast h1{font-size:clamp(30px,5vw,52px);line-height:1.06;letter-spacing:-.02em;font-weight:900;margin:8px 0 6px;word-break:keep-all;}
+.h1-v3{display:inline-block;background:#121212;color:#FFFDF8;padding:0 8px;margin-left:4px;}
+.lede{margin:0 0 10px;max-width:1060px;font-size:15px;font-weight:600;color:#3A3833;word-break:keep-all;}
+.mast-links{display:flex;flex-wrap:wrap;gap:8px;}
+.cta{display:inline-flex;align-items:center;min-height:44px;padding:0 12px;border:2px solid #121212;background:#FFFDF8;color:#121212;font-size:14px;font-weight:800;text-decoration:none;overflow-wrap:anywhere;}
+.cta:hover{background:#121212;color:#FFFDF8;}
 
-  <link rel="manifest" href="manifest.webmanifest">
-  <link rel="icon" type="image/svg+xml" href="icons/icon.svg">
-  <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
-  <link rel="apple-touch-icon" sizes="180x180" href="icons/icon-180.png">
-  <link rel="stylesheet" href="assets/styles.css">
+/* kpi band */
+.kpis{display:grid;grid-template-columns:repeat(6,1fr);border-bottom:2px solid #121212;}
+.kpi{padding:10px 10px 8px 2px;border-right:1px solid #A39C8C;min-width:0;}
+.kpi:last-child{border-right:0;}
+.kpi b{display:block;font-size:clamp(24px,3vw,34px);line-height:1.05;font-weight:900;}
+.kpi span{display:block;font-size:12px;font-weight:800;letter-spacing:.01em;color:#3A3833;word-break:keep-all;}
+
+/* tabs */
+.tabbar{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;padding:12px 0 8px;}
+.tab{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:2px;min-height:58px;padding:6px 10px;border:2px solid #121212;background:#FFFDF8;color:#121212;font-size:15px;font-weight:900;line-height:1.2;text-align:left;cursor:pointer;}
+.tab .tn{font-size:12px;font-weight:800;letter-spacing:.06em;}
+.tab[aria-selected="true"]{background:#121212;color:#FFFDF8;}
+.tab:focus-visible{outline:3px solid #0A3D7A;outline-offset:2px;}
+
+/* legend */
+.legend{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:4px 14px;padding:8px 0;border-top:2px solid #121212;border-bottom:1px solid #121212;}
+.leg{display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-size:13px;font-weight:600;color:#3A3833;min-width:0;}
+
+/* badges */
+.badge{display:inline-block;font-size:12px;font-weight:800;line-height:1.3;padding:3px 6px;letter-spacing:-.01em;white-space:normal;max-width:100%;}
+.badge-live{background:#0B5A2C;color:#FFFFFF;}
+.badge-soon{background:#5A3E00;color:#FFFFFF;}
+
+/* toolbar */
+.toolbar{display:flex;flex-wrap:wrap;align-items:flex-end;gap:10px 12px;padding:12px 0 6px;}
+.field{display:flex;flex-direction:column;gap:3px;min-width:0;flex:1 1 260px;max-width:100%;}
+.field.select-field{flex:0 1 260px;}
+.field label{font-size:12px;font-weight:800;letter-spacing:.02em;color:#121212;}
+.field input[type="search"]{width:100%;height:48px;border:2px solid #121212;background:#FFFDF8;color:#121212;font-size:16px;padding:0 10px;-webkit-appearance:none;appearance:none;}
+.field input[type="search"]::placeholder{color:#57534A;opacity:1;}
+.field select{width:100%;height:48px;border:2px solid #121212;background:#FFFDF8;color:#121212;font-size:15px;font-weight:700;padding:0 8px;}
+.btn-reset{height:48px;border:2px solid #121212;background:#FFFDF8;color:#121212;font-size:14px;font-weight:800;padding:0 14px;cursor:pointer;white-space:nowrap;}
+.btn-reset:hover{background:#121212;color:#FFFDF8;}
+#count{flex:1 1 100%;margin:0;font-size:14px;font-weight:800;color:#121212;}
+
+/* panels + cards */
+.panel{padding:6px 0 0;}
+.panel[hidden]{display:none;}
+.panel-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;border-bottom:2px solid #121212;padding:8px 0;margin-bottom:12px;}
+.pnum{display:inline-block;background:#8A1C12;color:#FFFFFF;font-size:13px;font-weight:900;padding:2px 7px;letter-spacing:.04em;}
+.panel-head h2{margin:0;font-size:clamp(22px,3.2vw,32px);font-weight:900;letter-spacing:-.02em;line-height:1.15;}
+.panel-head .pdesc{margin:0;flex:1 1 100%;font-size:14px;font-weight:600;color:#3A3833;word-break:keep-all;}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:14px;align-items:start;}
+.card{display:flex;flex-direction:column;gap:8px;min-width:0;border:2px solid #121212;background:#FFFDF8;padding:12px 12px 10px;}
+.card.is-hidden{display:none;}
+.card-top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:4px 8px;border-bottom:1px solid #121212;padding-bottom:6px;}
+.card-id{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;font-weight:800;letter-spacing:.04em;}
+.card-state{font-size:12px;font-weight:800;color:#3A3833;}
+.card h3{margin:0;font-size:20px;font-weight:900;line-height:1.22;letter-spacing:-.01em;word-break:keep-all;}
+.csub{margin:0;font-size:13px;font-weight:800;color:#8A1C12;word-break:keep-all;}
+.cdesc{margin:0;font-size:14px;line-height:1.55;color:#3A3833;word-break:keep-all;}
+.links{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;}
+.linkrow{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;padding:5px 0;border-top:1px dashed #A39C8C;min-width:0;}
+.linkrow:first-child{border-top:1px solid #121212;}
+.a-link{display:inline-flex;flex-wrap:wrap;align-items:center;gap:4px 6px;min-height:44px;min-width:44px;max-width:100%;flex:1 1 140px;color:#0A3D7A;font-size:14px;font-weight:700;text-decoration:underline;text-underline-offset:3px;overflow-wrap:anywhere;word-break:break-word;}
+.alabel{min-width:0;overflow-wrap:anywhere;}
+.soon-text{flex:1 1 140px;min-width:0;font-size:14px;font-weight:700;color:#3A3833;overflow-wrap:anywhere;}
+.empty{margin:10px 0;padding:14px;border:2px dashed #121212;font-size:14px;font-weight:700;color:#3A3833;}
+
+/* foot */
+.foot{margin-top:28px;border-top:4px solid #121212;padding-top:10px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 16px;font-size:12px;font-weight:700;color:#3A3833;}
+.foot-links{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;}
+.foot-links a{color:#0A3D7A;}
+
+@media (max-width:1100px){
+  .tabbar{grid-template-columns:repeat(3,1fr);}
+}
+@media (max-width:1000px){
+  .kpis{grid-template-columns:repeat(3,1fr);}
+  .kpi{border-right:0;}
+}
+@media (max-width:600px){
+  .wrap{padding:0 14px 26px;}
+  .mast{padding:10px 0 8px;}
+  .mast-top{font-size:12px;gap:1px 10px;}
+  .mast h1{font-size:26px;margin:5px 0 4px;}
+  .lede{font-size:13px;line-height:1.45;margin-bottom:8px;}
+  .cta{font-size:12.5px;padding:0 9px;}
+  .kpis{grid-template-columns:repeat(3,1fr);}
+  .kpi{padding:7px 8px 5px 2px;}
+  .kpi b{font-size:22px;}
+  .tabbar{grid-template-columns:repeat(3,1fr);gap:6px;padding:8px 0 6px;}
+  .tab{min-height:48px;font-size:13px;padding:4px 8px;}
+  .legend{padding:6px 0;gap:2px 10px;}
+  .leg{font-size:12px;}
+  .toolbar{padding:8px 0 4px;gap:8px 10px;}
+  .field, .field.select-field{flex:1 1 100%;}
+  .field.select-field{flex:1 1 190px;}
+  .btn-reset{flex:0 0 auto;padding:0 12px;}
+  #count{font-size:13px;}
+  .card{padding:10px 10px 8px;}
+  .card h3{font-size:18px;}
+  .cards{gap:10px;}
+}
+</style>
 </head>
 <body>
-  <canvas id="space" aria-hidden="true"></canvas>
-  <div class="aurora aurora-a" aria-hidden="true"></div>
-  <div class="aurora aurora-b" aria-hidden="true"></div>
-  <div class="aurora aurora-c" aria-hidden="true"></div>
-  <div class="bg-grid" aria-hidden="true"></div>
+<div class="wrap">
 
-  <header class="topbar">
-    <div class="brand">
-      <div class="brand-mark" aria-hidden="true">
-        <svg viewBox="0 0 48 48" width="34" height="34">
-          <defs>
-            <linearGradient id="bmBg" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0" stop-color="#18235a"/><stop offset="1" stop-color="#0a1024"/>
-            </linearGradient>
-            <linearGradient id="bmBolt" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0" stop-color="#ffe29a"/><stop offset="1" stop-color="#ffb84d"/>
-            </linearGradient>
-          </defs>
-          <rect x="1.5" y="1.5" width="45" height="45" rx="14" fill="url(#bmBg)" stroke="rgba(46,230,197,.55)" stroke-width="1.4"/>
-          <circle cx="24" cy="24" r="15" fill="none" stroke="rgba(46,230,197,.35)" stroke-width="1.2" stroke-dasharray="3 4"/>
-          <path d="M26.5 9.5 L14 26.5 h8.2 L19.5 38.5 L34 21.5 h-8.4 Z" fill="url(#bmBolt)" stroke="#fff4d6" stroke-width=".7" stroke-linejoin="round"/>
-        </svg>
-      </div>
-      <div class="brand-text">
-        <p class="eyebrow">JOJO CONTENT FACTORY</p>
-        <h1>조조 컨텐츠 공장</h1>
-      </div>
+  <header class="mast">
+    <div class="mast-top">
+      <span><b>JOJO CONTENT FACTORY</b> · 6대 탭 통합 대시보드</span>
+      <span>업데이트 <b>2027-01-01</b> · 라이브 링크 HTTP 200 실측</span>
     </div>
-    <div class="top-meta">
-      <span class="chip" id="updated-chip">업데이트 —</span>
-      <button class="chip chip-qr" id="qr-top-btn" type="button" aria-label="포털 QR 코드 보기" title="포털 QR 코드 보기">▦ QR</button>
-      <a class="chip chip-link" id="repo-link" href="#" target="_blank" rel="noopener">GitHub ↗</a>
-      <button class="chip chip-install" id="install-btn" type="button" hidden>📲 홈 화면 추가</button>
+    <h1>조조 컨텐츠 공장 <span class="h1-v3">v3</span></h1>
+    <p class="lede">블로그 · 릴스·인스타 · 생체마스터 · 품질분임조 · 공모전·설문·도구 · 가족·현장 — 6개 탭으로 나눈 통합 대시보드. 카드마다 <b>[라이브 링크]</b> 와 <b>[비공개·준비 중]</b> 배지로 지금 열 수 있는지 먼저 보여준다.</p>
+    <div class="mast-links">
+      <a class="cta" href="./portal.html">전체 36개 프로젝트 포털 (v2) →</a>
+      <a class="cta" href="https://github.com/choinkue/jojo-content-factory" target="_blank" rel="noopener noreferrer">GitHub 저장소 ↗</a>
     </div>
   </header>
 
-  <main id="app">
-    <!-- 5D PORTAL HERO with original mascot -->
-    <section class="hero" aria-labelledby="hero-title">
-      <div class="portal" aria-hidden="true">
-        <div class="portal-3d">
-          <span class="ring ring-1"></span>
-          <span class="ring ring-2"></span>
-          <span class="ring ring-3"></span>
-          <span class="ring ring-4"></span>
-          <span class="ring ring-5"></span>
-          <span class="ring-core"></span>
-          <span class="portal-spark ps1"></span>
-          <span class="portal-spark ps2"></span>
-          <span class="portal-spark ps3"></span>
-          <span class="portal-spark ps4"></span>
-          <span class="portal-spark ps5"></span>
-        </div>
-      </div>
+  <section class="kpis" aria-label="요약 지표">
+    <div class="kpi"><b id="kpi-tabs">6</b><span>항목 탭</span></div>
+    <div class="kpi"><b id="kpi-cards">0</b><span>수록 카드</span></div>
+    <div class="kpi"><b id="kpi-live">0</b><span>라이브 링크</span></div>
+    <div class="kpi"><b id="kpi-github">0</b><span>GitHub 저장소</span></div>
+    <div class="kpi"><b id="kpi-soon">0</b><span>비공개·준비 중 카드</span></div>
+    <div class="kpi"><b id="kpi-broken">0</b><span>끊긴 링크</span></div>
+  </section>
 
-      <div class="hero-inner">
-        <div class="mascot-wrap" aria-hidden="true">
-          <div class="mascot-halo"></div>
-          <div class="mascot-float">
-            <svg class="mascot" viewBox="0 0 260 260" role="img" aria-label="공장 안전모를 쓴 조조공장 마스코트">
-              <defs>
-                <radialGradient id="mBody" cx="38%" cy="30%" r="80%">
-                  <stop offset="0" stop-color="#ffffff"/><stop offset=".55" stop-color="#f2f5ff"/><stop offset="1" stop-color="#cfd8f2"/>
-                </radialGradient>
-                <radialGradient id="mHead" cx="40%" cy="28%" r="82%">
-                  <stop offset="0" stop-color="#ffffff"/><stop offset=".6" stop-color="#f4f6ff"/><stop offset="1" stop-color="#d3dbf3"/>
-                </radialGradient>
-                <linearGradient id="mHelmet" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="0" stop-color="#2b3f8f"/><stop offset="1" stop-color="#111a44"/>
-                </linearGradient>
-                <linearGradient id="mGold" x1="0" y1="0" x2="1" y2="1">
-                  <stop offset="0" stop-color="#ffe6a8"/><stop offset=".55" stop-color="#ffc45c"/><stop offset="1" stop-color="#ff8f3d"/>
-                </linearGradient>
-                <linearGradient id="mMint" x1="0" y1="0" x2="1" y2="1">
-                  <stop offset="0" stop-color="#7ff7e2"/><stop offset="1" stop-color="#2b9bff"/>
-                </linearGradient>
-                <linearGradient id="mSteel" x1="0" y1="0" x2="1" y2="1">
-                  <stop offset="0" stop-color="#eef2ff"/><stop offset="1" stop-color="#8f9cc4"/>
-                </linearGradient>
-                <radialGradient id="mLamp" cx="50%" cy="50%" r="50%">
-                  <stop offset="0" stop-color="#c9fff4"/><stop offset="1" stop-color="#2ee6c5"/>
-                </radialGradient>
-              </defs>
+  <div class="tabbar" id="tabbar" role="tablist" aria-label="6대 항목 탭"></div>
 
-              <!-- ground shadow -->
-              <ellipse class="m-shadow" cx="130" cy="236" rx="58" ry="9" fill="#050812" opacity=".55"/>
-
-              <g class="mascot-body">
-                <!-- feet -->
-                <ellipse cx="108" cy="222" rx="17" ry="9" fill="url(#mBody)" stroke="rgba(26,34,56,.14)" stroke-width="1.5"/>
-                <ellipse cx="152" cy="222" rx="17" ry="9" fill="url(#mBody)" stroke="rgba(26,34,56,.14)" stroke-width="1.5"/>
-                <!-- body -->
-                <ellipse cx="130" cy="185" rx="46" ry="40" fill="url(#mBody)" stroke="rgba(26,34,56,.12)" stroke-width="1.5"/>
-                <!-- left arm -->
-                <ellipse cx="82" cy="184" rx="13" ry="18" fill="url(#mBody)" stroke="rgba(26,34,56,.12)" stroke-width="1.5" transform="rotate(18 82 184)"/>
-                <!-- right arm + wrench -->
-                <g class="m-wrench-arm">
-                  <ellipse cx="178" cy="182" rx="13" ry="18" fill="url(#mBody)" stroke="rgba(26,34,56,.12)" stroke-width="1.5" transform="rotate(-22 178 182)"/>
-                  <g transform="translate(190 172) rotate(30)">
-                    <rect x="-4.5" y="-26" width="9" height="50" rx="4.5" fill="url(#mSteel)" stroke="rgba(26,34,56,.25)" stroke-width="1.2"/>
-                    <circle cx="0" cy="-27" r="11" fill="url(#mSteel)" stroke="rgba(26,34,56,.25)" stroke-width="1.2"/>
-                    <rect x="-3.4" y="-37" width="6.8" height="13" rx="2" fill="#111a44"/>
-                  </g>
-                </g>
-                <!-- scarf / ribbon -->
-                <g class="m-scarf">
-                  <path d="M84 150 Q130 172 176 150 L180 163 Q130 187 80 163 Z" fill="url(#mMint)"/>
-                  <path class="m-ribbon" d="M96 168 Q78 186 70 204 L92 196 Q96 184 104 174 Z" fill="url(#mMint)" opacity=".92"/>
-                  <path d="M130 170 l-7 11 h6 l-3 11 11 -13 h-6 l4 -9 Z" fill="#0a1024" opacity=".5"/>
-                </g>
-                <!-- ears -->
-                <circle cx="76" cy="72" r="14" fill="url(#mHead)" stroke="rgba(26,34,56,.12)" stroke-width="1.5"/>
-                <circle cx="184" cy="72" r="14" fill="url(#mHead)" stroke="rgba(26,34,56,.12)" stroke-width="1.5"/>
-                <circle cx="76" cy="72" r="6" fill="#ffc2d4" opacity=".7"/>
-                <circle cx="184" cy="72" r="6" fill="#ffc2d4" opacity=".7"/>
-                <!-- head -->
-                <circle cx="130" cy="120" r="66" fill="url(#mHead)" stroke="rgba(26,34,56,.12)" stroke-width="1.5"/>
-                <!-- helmet -->
-                <path d="M68 108 Q68 42 130 40 Q192 42 192 108 Q130 94 68 108 Z" fill="url(#mHelmet)"/>
-                <path d="M64 104 Q130 88 196 104 L196 114 Q130 98 64 114 Z" fill="url(#mGold)"/>
-                <path d="M118 42 Q130 40 142 42 L140 48 Q130 46 120 48 Z" fill="rgba(255,255,255,.35)"/>
-                <!-- helmet bolt emblem -->
-                <g transform="translate(130 76) scale(.95)">
-                  <path d="M2.5 -20 L-11 2 L-1.5 2 L-5 20 L11 -4 L1.5 -4 Z" fill="url(#mGold)" stroke="#fff3d0" stroke-width=".8" stroke-linejoin="round"/>
-                </g>
-                <!-- helmet lamp -->
-                <circle class="m-lamp" cx="170" cy="86" r="5.5" fill="url(#mLamp)"/>
-                <circle cx="170" cy="86" r="10" fill="none" stroke="rgba(46,230,197,.35)" stroke-width="1.4"/>
-                <!-- face -->
-                <g class="m-eyes">
-                  <ellipse cx="104" cy="128" rx="7" ry="9.5" fill="#18203c"/>
-                  <ellipse cx="156" cy="128" rx="7" ry="9.5" fill="#18203c"/>
-                  <circle cx="101.5" cy="124" r="2.4" fill="#fff"/>
-                  <circle cx="153.5" cy="124" r="2.4" fill="#fff"/>
-                </g>
-                <ellipse cx="88" cy="146" rx="10" ry="5.5" fill="#ffb3c7" opacity=".6"/>
-                <ellipse cx="172" cy="146" rx="10" ry="5.5" fill="#ffb3c7" opacity=".6"/>
-                <path d="M118 144 q6 7 12 0 q6 7 12 0" fill="none" stroke="#18203c" stroke-width="3" stroke-linecap="round"/>
-                <!-- sparkle stars -->
-                <g class="m-sparkles" fill="#ffe29a">
-                  <path class="sp sp1" d="M40 78 l3 7 7 3 -7 3 -3 7 -3 -7 -7 -3 7 -3 Z"/>
-                  <path class="sp sp2" d="M224 112 l2.5 6 6 2.5 -6 2.5 -2.5 6 -2.5 -6 -6 -2.5 6 -2.5 Z"/>
-                  <path class="sp sp3" d="M52 172 l2 4.5 4.5 2 -4.5 2 -2 4.5 -2 -4.5 -4.5 -2 4.5 -2 Z"/>
-                  <path class="sp sp4" d="M216 190 l2 4.5 4.5 2 -4.5 2 -2 4.5 -2 -4.5 -4.5 -2 4.5 -2 Z"/>
-                </g>
-              </g>
-            </svg>
-          </div>
-        </div>
-
-        <div class="hero-copy">
-          <p class="eyebrow">5D CONTENT PORTAL · ALL-IN-ONE</p>
-          <h2 class="hero-title" id="hero-title">조조 컨텐츠 <span class="grad-text">공장</span></h2>
-          <p class="hero-sub">블로그 · 계산기 · 자동화 봇 · 설치파일을 한 곳에서<br class="br-d"> 누르면 바로 열리는 통합 관제 포털</p>
-          <div class="hero-actions">
-            <a class="mini-cta" href="#grid" data-jump="widget">🧮 계산기·위젯</a>
-            <a class="mini-cta" href="#grid" data-jump="bot">⚙️ 자동화·봇</a>
-            <a class="mini-cta" href="#grid" data-jump="blog">🎯 블로그·지휘소</a>
-          </div>
-        </div>
-      </div>
-      <div class="energy-stream" aria-hidden="true"><span></span><span></span><span></span></div>
-    </section>
-
-    <!-- 실시간 신호등 상태 배너 (히어로 바로 아래) -->
-    <section class="signals glass" id="signals" aria-label="실시간 상태 신호등">
-      <div class="sig-head">
-        <div class="sig-title-wrap">
-          <p class="sig-title">🚦 <strong>실시간 신호등</strong><span class="sig-time" id="sig-time">갱신 —</span></p>
-          <p class="sig-legend" aria-label="상태 표기">
-            <span class="sig-key sig-green"><i aria-hidden="true"></i>🟢 정상</span>
-            <span class="sig-key sig-yellow"><i aria-hidden="true"></i>🟡 대기</span>
-            <span class="sig-key sig-red"><i aria-hidden="true"></i>🔴 점검 필요</span>
-          </p>
-        </div>
-        <div class="sig-tools">
-          <button class="sig-btn" id="sig-refresh" type="button" aria-label="최신 데이터로 새로고침" title="최신 데이터로 새로고침">↻ 새로고침</button>
-          <button class="sig-btn" id="sig-qr" type="button" aria-label="이 포털 QR 코드 보기" title="이 포털 QR 코드 보기">▦ 포털 QR</button>
-        </div>
-      </div>
-      <div class="sig-scroll" id="sig-scroll" role="list" aria-live="polite"></div>
-      <div class="changelog" id="changelog" aria-label="최근 반영 내역"></div>
-    </section>
-
-    <!-- KPI -->
-    <section class="kpi" id="kpi" aria-label="공장 요약 지표"></section>
-
-    <!-- CONTROLS -->
-    <section class="controls glass" aria-label="검색 및 분류">
-      <div class="search-box">
-        <span class="search-ico" aria-hidden="true">⌕</span>
-        <input id="search" type="search" inputmode="search" autocomplete="off" placeholder="검색: 티스토리, 절세, 공모전, 쇼츠…" aria-label="프로젝트 검색">
-        <button class="search-clear" id="search-clear" type="button" aria-label="검색어 지우기" hidden>×</button>
-      </div>
-      <div class="tabs" id="tabs" role="tablist" aria-label="카테고리"></div>
-      <div class="teams" id="teams" role="group" aria-label="팀 필터"></div>
-    </section>
-
-    <div class="result-bar">
-      <p class="result-note" id="result-note" aria-live="polite"></p>
-      <button class="collapse-all" id="collapse-all" type="button" hidden>모두 접기</button>
-    </div>
-
-    <section class="grid" id="grid" aria-live="polite"></section>
-    <div class="empty glass" id="empty" hidden>
-      <p class="empty-ico">🛰️</p>
-      <p>검색 결과가 없습니다. 다른 키워드나 카테고리를 눌러 보세요.</p>
-    </div>
-
-    <footer class="footer">
-      <p>🏭 <strong>조조 컨텐츠 공장</strong> · 데이터 기준 <span id="foot-date">—</span> · 새 프로젝트는 <code>factory_data.json</code>에 항목 1개만 추가하면 자동 반영</p>
-      <p class="footer-links">
-        <a href="https://choinkue.github.io/tistory-command-center/" target="_blank" rel="noopener">3D 지휘소</a>
-        <span aria-hidden="true">·</span>
-        <a href="https://drive.google.com/drive/folders/1ShhfrjsJGRdiHsNzuGboO5R2VZq9-xiN" target="_blank" rel="noopener">드라이브 설치파일</a>
-        <span aria-hidden="true">·</span>
-        <a id="foot-repo" href="#" target="_blank" rel="noopener">GitHub 저장소</a>
-      </p>
-    </footer>
-  </main>
-
-  <!-- iOS / PWA install tip -->
-  <div class="tip-backdrop" id="tip-backdrop" hidden>
-    <div class="tip-sheet glass" role="dialog" aria-modal="true" aria-labelledby="tip-title">
-      <button class="tip-close" id="tip-close" type="button" aria-label="닫기">×</button>
-      <p class="eyebrow">INSTALL APP · HOME SCREEN</p>
-      <h3 id="tip-title">아이폰 홈 화면에 「조조공장」으로 딱 하나만 깔기</h3>
-      <ol class="tip-steps">
-        <li><span class="tip-n">1</span><span class="tip-text">Safari 하단의 <strong>공유</strong> 버튼(<span class="inline-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3m0 0L8 7m4-4l4 4"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg></span>)을 누릅니다.</span></li>
-        <li><span class="tip-n">2</span><span class="tip-text">목록에서 <strong>홈 화면에 추가</strong>를 선택합니다.</span></li>
-        <li><span class="tip-n">3</span><span class="tip-text">이름이 <strong>조조공장</strong>인지 확인하고 오른쪽 위 <strong>추가</strong>를 누릅니다.</span></li>
-      </ol>
-      <p class="tip-note">홈 화면 아이콘으로 열면 주소창 없는 전체 화면 앱처럼 동작합니다. Android Chrome은 자동으로 설치 버튼이 나타납니다.</p>
-      <button class="tip-ok" id="tip-ok" type="button">확인</button>
-    </div>
+  <div class="legend" aria-label="배지 안내">
+    <div class="leg"><span class="badge badge-live">[라이브 링크]</span><span>지금 바로 열리는 공개 URL · 2027-01-01 HTTP 200 실측</span></div>
+    <div class="leg"><span class="badge badge-soon">[비공개·준비 중]</span><span>공개 링크 없음 · 설명만 표시</span></div>
   </div>
 
-  <!-- QR 코드 모달 (오프라인 SVG · 외부 API 0) -->
-  <div class="qr-backdrop" id="qr-backdrop" hidden>
-    <div class="qr-modal glass" role="dialog" aria-modal="true" aria-labelledby="qr-title" aria-describedby="qr-url">
-      <button class="tip-close" id="qr-close" type="button" aria-label="닫기">×</button>
-      <p class="eyebrow">QR SHARE · OFFLINE SVG</p>
-      <h3 id="qr-title">QR 코드로 폰에서 바로 열기</h3>
-      <div class="qr-stage" id="qr-stage"></div>
-      <p class="qr-url" id="qr-url"></p>
-      <div class="qr-actions">
-        <button class="qr-copy" id="qr-copy" type="button">⧉ 링크 복사</button>
-        <a class="qr-open" id="qr-open" href="#" target="_blank" rel="noopener">바로 열기 ↗</a>
-      </div>
-      <p class="qr-note">외부 API 없이 브라우저 안에서 만든 오프라인 QR입니다. 카메라로 찍으면 바로 열립니다.</p>
+  <section class="toolbar" aria-label="검색과 필터">
+    <div class="field">
+      <label for="q">검색 (현재 탭)</label>
+      <input id="q" type="search" autocomplete="off" spellcheck="false" placeholder="검색: 블로그, 계산기, 공모전, 릴스…">
     </div>
-  </div>
+    <div class="field select-field">
+      <label for="kind">확인 방법 필터</label>
+      <select id="kind">
+        <option value="all">전체 확인 방법</option>
+        <option value="live">[라이브 링크]</option>
+        <option value="soon">[비공개·준비 중]</option>
+      </select>
+    </div>
+    <button type="button" id="reset" class="btn-reset">조건 초기화</button>
+    <p id="count" role="status" aria-live="polite"></p>
+  </section>
 
-  <div class="toast-wrap" aria-live="polite" aria-atomic="true">
-    <div class="toast" id="toast" role="status" hidden></div>
-  </div>
+  <main id="panels"></main>
 
-  <script src="assets/qr.js"></script>
-  <script src="assets/app.js"></script>
+  <footer class="foot">
+    <span>조조 컨텐츠 공장 v3 · 6대 탭 통합 대시보드 (단일 파일 · 외부 라이브러리 0)</span>
+    <span class="foot-links">
+      <a href="./portal.html">v2 전체 포털 (36개 프로젝트)</a>
+      <a href="https://github.com/choinkue/jojo-content-factory" target="_blank" rel="noopener noreferrer">GitHub</a>
+    </span>
+  </footer>
+
+</div>
+
+<script>
+window.__JOJO_V3_DATA__ = {"meta":{"title":"조조 컨텐츠 공장 v3 — 통합 대시보드","track":"v3","releasedAt":"2027-01-01","verifiedAt":"2027-01-01","brokenLinks":0,"source":"6대 탭 개편안 → 공개 배포판"},"tabs":[{"id":"blog","num":"01","label":"블로그","sub":"조조라이프 · 투자탐험가 · 내과 건강노트 · 4060 행정머니 · blog-studio","desc":"운영 중인 블로그 채널과 블로그 드라이브(B0→B8) 관제 보드를 모은 탭."},{"id":"reels","num":"02","label":"릴스·인스타","sub":"@a.jo_c · @jorun.pick · @spo.master · @jojo.__.life · ajo-hub","desc":"인스타그램 채널, 릴스 관제 보드, 통합 링크 허브를 모은 탭."},{"id":"saengche","num":"03","label":"생체마스터","sub":"3D 운영 오피스 · 합격 로드맵 웹앱 · 유튜브 · 전자책","desc":"생활스포츠지도사 2급 준비 서비스의 운영 오피스·웹앱·유튜브·전자책."},{"id":"qc","num":"04","label":"품질분임조","sub":"quality-circle-studio · 문집·심사석 A4 산출물","desc":"품질분임조 활동 문집과 심사 자료를 자동으로 조립·검수하는 스튜디오."},{"id":"contest","num":"05","label":"공모전·설문·도구","sub":"contests_feed · 계산기 허브 · 임베드 위젯 7종 · 공모전 패키지","desc":"공모전·지원사업 피드, 무료 계산기, 검증 도구를 모은 탭."},{"id":"family","num":"06","label":"가족·현장","sub":"초5·초2 학습 앱 · 현장 업무 대시보드","desc":"가족 학습 앱과 현장 업무 대시보드."}],"cards":[{"id":"B-01","tab":"blog","title":"조조라이프","sub":"네이버 블로그","state":"라이브 · HTTP 200","desc":"러닝·운동·건강 장비 경험을 정리하는 네이버 블로그. RSS 피드로 최신 글을 그대로 읽을 수 있다.","links":[{"kind":"live","label":"blog.naver.com/jojo__o","url":"https://blog.naver.com/jojo__o"},{"kind":"live","label":"RSS 피드 (jojo__o.xml)","url":"https://rss.blog.naver.com/jojo__o.xml"}]},{"id":"B-02","tab":"blog","title":"투자탐험가","sub":"티스토리 블로그","state":"라이브 · HTTP 200","desc":"투자·세금·연금을 실전 기준으로 정리하는 티스토리 블로그. 3D 지휘소에서 발행 현황까지 이어진다.","links":[{"kind":"live","label":"invest-join.tistory.com","url":"https://invest-join.tistory.com"},{"kind":"live","label":"3D 수익화 지휘소","url":"https://choinkue.github.io/tistory-command-center/"}]},{"id":"B-03","tab":"blog","title":"내과 건강노트","sub":"티스토리 블로그","state":"라이브 · HTTP 200","desc":"건강검진 수치·보험·의료비·질환 정보를 정리하는 티스토리 블로그.","links":[{"kind":"live","label":"health-liver.tistory.com","url":"https://health-liver.tistory.com"},{"kind":"live","label":"3D 수익화 지휘소","url":"https://choinkue.github.io/tistory-command-center/"}]},{"id":"B-04","tab":"blog","title":"4060 행정머니","sub":"네이버 블로그 · 유튜브 · 스레드 · 인포크링크","state":"라이브 · HTTP 200","desc":"4060 세대 눈높이의 행정·지원금·생활 정보 채널 묶음. 네이버 블로그를 중심으로 유튜브·스레드·인포크링크가 이어진다.","links":[{"kind":"live","label":"blog.naver.com/moneylab4050","url":"https://blog.naver.com/moneylab4050"},{"kind":"live","label":"유튜브 @moneylab4050","url":"https://www.youtube.com/@moneylab4050"},{"kind":"live","label":"스레드 @moneylab4050","url":"https://www.threads.com/@moneylab4050"},{"kind":"live","label":"인포크링크","url":"https://link.inpock.co.kr/moneylab4050"}]},{"id":"B-05","tab":"blog","title":"blog-studio — B0→B8 관제 보드","sub":"블로그 드라이브 연결 슬롯 (v4)","state":"비공개 · 준비 중","desc":"블로그 드라이브 B0→B8 9단계 규격(SSOT)과 관제 보드. 160px 썸네일 시뮬레이터, 실시간 원고 검수기(글자수·금지어·AI 티 패턴·~다 비율)를 포함한다.","links":[{"kind":"soon","text":"비공개 저장소에서 작업 중 · 공개 링크 없음"}]},{"id":"B-06","tab":"blog","title":"티스토리 수익화 지휘소 (3D)","sub":"운영 대시보드","state":"라이브 · HTTP 200","desc":"티스토리 2블로그의 발행·수익화 현황을 한 화면에 보는 3D 지휘소.","links":[{"kind":"live","label":"choinkue.github.io/tistory-command-center/","url":"https://choinkue.github.io/tistory-command-center/"},{"kind":"live","label":"GitHub 코드","url":"https://github.com/choinkue/tistory-command-center"}]},{"id":"R-01","tab":"reels","title":"@a.jo_c","sub":"인스타그램 · 릴스 채널","state":"라이브 · HTTP 200","desc":"가민 데이터·AI 활용 2트랙과 생체마스터를 잇는 인스타그램 채널. 프로필에서 ajo-hub로 이어진다.","links":[{"kind":"live","label":"instagram.com/a.jo_c/","url":"https://www.instagram.com/a.jo_c/"},{"kind":"live","label":"ajo-hub — 통합 링크 허브","url":"https://choinkue.github.io/ajo-hub/"}]},{"id":"R-02","tab":"reels","title":"@jorun.pick","sub":"인스타그램 · 러닝·마라톤 채널","state":"라이브 · HTTP 200","desc":"러닝·마라톤 대회 정보 채널. 2027 상반기 전국 마라톤 DB(96행)와 3D 운영 오피스(jorun-ops)로 이어진다.","links":[{"kind":"live","label":"instagram.com/jorun.pick/","url":"https://www.instagram.com/jorun.pick/"},{"kind":"live","label":"조런픽 운영 오피스 (3D)","url":"https://choinkue.github.io/jojo-content-factory/jorun-ops/"}]},{"id":"R-03","tab":"reels","title":"@spo.master","sub":"인스타그램 · 생체 2급 채널","state":"라이브 · HTTP 200","desc":"생활스포츠지도사 2급 준비 채널. 생체마스터 웹앱을 다룬 릴스 시리즈를 운영한다.","links":[{"kind":"live","label":"instagram.com/spo.master/","url":"https://www.instagram.com/spo.master/"}]},{"id":"R-04","tab":"reels","title":"@jojo.__.life","sub":"인스타그램 · 러닝·일상 채널","state":"라이브 · HTTP 200","desc":"조조라이프의 인스타그램 채널.","links":[{"kind":"live","label":"instagram.com/jojo.__.life/","url":"https://www.instagram.com/jojo.__.life/"}]},{"id":"R-05","tab":"reels","title":"ajo-hub","sub":"@a.jo_c 가민 AI·생체마스터 통합 허브","state":"라이브 · HTTP 200","desc":"가민 데이터 × AI 활용법 2트랙 랜딩과 R-GLOBE GPX 생성기를 담은 정적 링크 허브.","links":[{"kind":"live","label":"choinkue.github.io/ajo-hub/","url":"https://choinkue.github.io/ajo-hub/"},{"kind":"live","label":"GitHub 코드","url":"https://github.com/choinkue/ajo-hub"}]},{"id":"R-06","tab":"reels","title":"studio-board 관제 보드","sub":"릴스 공정 관제 보드 (5탭)","state":"비공개 · 준비 중","desc":"릴스별 게이트·봉인 상태를 보는 관제 보드. 비공개 저장소에서 개선 작업이 진행 중이며 공개 링크는 아직 없다.","links":[{"kind":"soon","text":"비공개 저장소에서 작업 중 · 공개 링크 없음"}]},{"id":"R-07","tab":"reels","title":"공개 릴스 납품물 (reels/)","sub":"jojo-content-factory / reels","state":"라이브 · main","desc":"본 저장소에 공개된 릴스 2편(2027-pilgi-14days · reel_02_chuga_exempt)의 영상·커버·대본·QA 리포트.","links":[{"kind":"live","label":"GitHub · jojo-content-factory/tree/main/reels","url":"https://github.com/choinkue/jojo-content-factory/tree/main/reels"}]},{"id":"S-01","tab":"saengche","title":"saengche-ops — 생체마스터 3D 운영 오피스","sub":"운영 대시보드","state":"라이브 · HTTP 200","desc":"생체마스터 운영 상태(점검·일일 갱신)를 3D 오피스로 보는 화면. 점검 결과가 매일 갱신된다.","links":[{"kind":"live","label":"choinkue.github.io/jojo-content-factory/saengche-ops/","url":"https://choinkue.github.io/jojo-content-factory/saengche-ops/"},{"kind":"live","label":"GitHub · saengche-ops/","url":"https://github.com/choinkue/jojo-content-factory/tree/main/saengche-ops"}]},{"id":"S-02","tab":"saengche","title":"생체마스터 웹앱","sub":"2027 생활스포츠지도사 2급 합격 로드맵","state":"라이브 · HTTP 200","desc":"7과목 30문항·66종목 조회·오답 복습·구술 랜덤·5과목 조합기까지 담은 무가입 베타 웹앱.","links":[{"kind":"live","label":"choinkue.github.io/saengche-master/","url":"https://choinkue.github.io/saengche-master/"},{"kind":"live","label":"GitHub 코드","url":"https://github.com/choinkue/saengche-master"}]},{"id":"S-03","tab":"saengche","title":"유튜브 @saengchemaster","sub":"유튜브 채널","state":"라이브 · HTTP 200","desc":"생체마스터 유튜브 채널.","links":[{"kind":"live","label":"youtube.com/@saengchemaster","url":"https://www.youtube.com/@saengchemaster"}]},{"id":"S-04","tab":"saengche","title":"크몽 전자책","sub":"「2주 단기합격 전략집」 CTA 슬롯","state":"준비 중 · 공개 URL 없음","desc":"웹앱 O/X 퀴즈 결과 뒤에 붙는 크몽 전자책 CTA 슬롯. 링크가 비어 있어 '준비 중'으로 표시되고, 링크를 넣으면 '크몽에서 보기' 버튼으로 자동 전환되는 구조다. 공개 URL은 아직 없다.","links":[{"kind":"soon","text":"준비 중 · 공개 URL 없음"}]},{"id":"Q-01","tab":"qc","title":"quality-circle-studio — 품질분임조 자동화 스튜디오","sub":"오프라인 정적 웹앱 · 0px 직각 · 데모 1건","state":"비공개 · 준비 중","desc":"분임조 활동 문집·발표 자료를 100% 오프라인에서 조립·검수하는 정적 웹앱. 참가 분야 4종 스위처, 입력 마법사 3단계, 2×5 참석자 그리드, 참석률 가점 계산기를 포함한다. 실명·회사명·사내 수치 없이 가상 데모 1건(위험지수 -39.5%)만 사용한다.","links":[{"kind":"soon","text":"비공개 저장소에서 작업 중 · 공개 링크 없음"}]},{"id":"Q-02","tab":"qc","title":"분임조 문집 · 심사석 A4 산출물","sub":"검증 산출물 (비식별 데모)","state":"비공개 · 로컬 산출물","desc":"품질분임조 문집 18p·심사석 A4 1장 등 검증 PDF. 모두 가상 데모 데이터로 만든 산출물이며 공개 링크는 없다.","links":[{"kind":"soon","text":"로컬 검증 PDF 3종 · 공개 링크 없음"}]},{"id":"C-01","tab":"contest","title":"공모전 자동 스튜디오 v3 — contests_feed","sub":"공모전·지원사업·설문 실데이터 피드","state":"라이브 · HTTP 200","desc":"공모전 스튜디오 v3가 갱신하는 공개 피드(129건). 공개 문서·피드의 실명·메일 비식별화가 반영됐다.","links":[{"kind":"live","label":"contests_feed.json (실데이터 피드)","url":"https://choinkue.github.io/jojo-content-factory/data/contests_feed.json"}]},{"id":"C-02","tab":"contest","title":"행정머니 무료 계산기 3종","sub":"오프라인 프로토타입","state":"비공개 · 로컬 프로토타입","desc":"2026년 귀속 연말정산 공제 체크 · 부가세 가산세 · 국민임대 총자산 자가진단 계산기. 외부 요청 0, 검산 54/54 PASS.","links":[{"kind":"soon","text":"로컬 프로토타입 3종 · 공개 링크 없음"}]},{"id":"C-03","tab":"contest","title":"계산기 허브 (calculator-hub)","sub":"4060 눈높이 계산기 8종","state":"라이브 · HTTP 200","desc":"투자·세금·노후자금 실수령액 계산기 8종. 회원가입·입력값 저장 없이 무료로 쓰며 광고·제휴 슬롯은 기본 꺼짐이다.","links":[{"kind":"live","label":"choinkue.github.io/calculator-hub/","url":"https://choinkue.github.io/calculator-hub/"},{"kind":"live","label":"GitHub 코드","url":"https://github.com/choinkue/calculator-hub"}]},{"id":"C-04","tab":"contest","title":"임베드 위젯 7종","sub":"계산기 허브 연동 독립 위젯","state":"라이브 · HTTP 200","desc":"계산기 허브와 블로그에 끼워 넣는 독립 위젯 7종. 각 저장소가 GitHub Pages로 라이브 중이다.","links":[{"kind":"live","label":"gold-tax-widget — 금 투자 세후 수익","url":"https://choinkue.github.io/gold-tax-widget/"},{"kind":"live","label":"tax-saver-widget — 연금저축·IRP·ISA 절세","url":"https://choinkue.github.io/tax-saver-widget/"},{"kind":"live","label":"us-stock-tax-widget — 해외주식 양도세","url":"https://choinkue.github.io/us-stock-tax-widget/"},{"kind":"live","label":"health-checkup-widget — 건강검진 5대 수치","url":"https://choinkue.github.io/health-checkup-widget/"},{"kind":"live","label":"medical-cost-widget — 실손·의료비 세액공제","url":"https://choinkue.github.io/medical-cost-widget/"},{"kind":"live","label":"hira-price-widget — 내과 비급여 시세","url":"https://choinkue.github.io/hira-price-widget/"},{"kind":"live","label":"nhis-refund-widget — 본인부담상한제 환급","url":"https://choinkue.github.io/nhis-refund-widget/"}]},{"id":"C-05","tab":"contest","title":"통합 QA 하네스","sub":"원클릭 CLI + HTML 리포트","state":"비공개 · 로컬 도구","desc":"금지어·글자수·FAQ·유사도·링크·Playwright 3해상도를 한 번에 검사하는 QA 하네스. SELFTEST 27/27 · real_pass 16/16 · 더미 결함 전수 적발.","links":[{"kind":"soon","text":"로컬 실행 도구 · 공개 링크 없음"}]},{"id":"C-06","tab":"contest","title":"4060 쇼츠 대본 허브","sub":"GitHub 저장소","state":"라이브 · HTTP 200","desc":"4060 쇼츠 대본을 모아 둔 저장소.","links":[{"kind":"live","label":"github.com/choinkue/4060_shorts_hub","url":"https://github.com/choinkue/4060_shorts_hub"}]},{"id":"C-07","tab":"contest","title":"2027년 1월 공모전·지원사업 패키지","sub":"마감 임박 29건 정리","state":"비공개 · 로컬 문서","desc":"2027-01-01~01-15 마감 공모전·지원사업·설문 29건(신규 20 · 기존 9)의 우선순위 목록과 1순위 제출 패키지.","links":[{"kind":"soon","text":"로컬 정리 문서 · 공개 링크 없음"}]},{"id":"C-08","tab":"contest","title":"조조공장 v2 포털 — 전체 36개 프로젝트","sub":"계산기·위젯·자동화 봇·운영 앱 전체 목록","state":"라이브 · 이전 화면","desc":"2026-12-28 기준 36개 자산(블로그·위젯·봇·앱)을 카드로 정리한 v2 포털. v3 6탭 대시보드에 없는 계산기·봇·앱 전체 목록은 여기서 연다.","links":[{"kind":"live","label":"전체 36개 프로젝트 포털 (v2.1)","url":"./portal.html"},{"kind":"live","label":"GitHub 코드","url":"https://github.com/choinkue/jojo-content-factory"}]},{"id":"F-01","tab":"family","title":"초5·초2 학습 앱","sub":"가족 학습 앱 · GitHub Pages","state":"라이브 · HTTP 200","desc":"초5·초2 두 아이의 공부를 돕는 학습 앱. 학기·방학 단원 퀴즈, 오답 챌린지, 100문항 보강과 접근성 패치까지 반영됐다.","links":[{"kind":"live","label":"choinkue.github.io/seola-quiz/","url":"https://choinkue.github.io/seola-quiz/"},{"kind":"live","label":"GitHub 코드","url":"https://github.com/choinkue/seola-quiz"}]},{"id":"F-02","tab":"family","title":"그린조 조장 현장 업무 대시보드 v1","sub":"오프라인 단일 HTML 슬롯 · localStorage","state":"비공개 · 로컬 도구","desc":"현장 업무용 단일 오프라인 HTML 대시보드. 공지 템플릿 10종·일일 체크리스트·인수인계 메모를 localStorage로 저장한다. 3해상도 12/12 셀·E2E 27/27 PASS.","links":[{"kind":"soon","text":"로컬 단일 HTML 도구 · 공개 링크 없음"}]}]};
+(function () {
+  'use strict';
+  var D = window.__JOJO_V3_DATA__;
+  if (!D) { return; }
+  var TABS = D.tabs;
+  var CARDS = D.cards;
+  var KIND = {
+    live: {label: '[라이브 링크]', cls: 'badge-live'},
+    soon: {label: '[비공개·준비 중]', cls: 'badge-soon'}
+  };
+  var TAB_LABEL = {};
+  TABS.forEach(function (t) { TAB_LABEL[t.id] = t.num + ' ' + t.label; });
+
+  function mk(tag, cls, txt) {
+    var e = document.createElement(tag);
+    if (cls) { e.className = cls; }
+    if (txt !== undefined && txt !== null) { e.textContent = txt; }
+    return e;
+  }
+
+  var tabbar = document.getElementById('tabbar');
+  var panels = document.getElementById('panels');
+
+  function buildCard(c) {
+    var art = document.createElement('article');
+    art.className = 'card';
+    art.id = 'card-' + c.id.replace(/[^A-Za-z0-9]/g, '');
+    art.dataset.card = c.id;
+    art.dataset.kinds = c.links.map(function (l) { return l.kind; }).filter(function (k, i, a) { return a.indexOf(k) === i; }).join(' ');
+    var hay = [c.id, c.title, c.sub, c.desc, c.state].concat(c.links.map(function (l) {
+      return [l.kind, l.label || '', l.text || '', l.url || ''].join(' ');
+    })).join(' ').toLowerCase();
+    art.dataset.search = hay;
+
+    var top = mk('div', 'card-top');
+    top.appendChild(mk('span', 'card-id', c.id));
+    top.appendChild(mk('span', 'card-state', c.state));
+    art.appendChild(top);
+    art.appendChild(mk('h3', null, c.title));
+    art.appendChild(mk('p', 'csub', c.sub));
+    art.appendChild(mk('p', 'cdesc', c.desc));
+
+    var ul = mk('ul', 'links');
+    c.links.forEach(function (l) {
+      var li = mk('li', 'linkrow');
+      var k = KIND[l.kind];
+      li.appendChild(mk('span', 'badge ' + k.cls, k.label));
+      if (l.kind === 'soon') {
+        li.appendChild(mk('span', 'soon-text', l.text || '공개 링크 없음'));
+      } else {
+        var a = document.createElement('a');
+        a.className = 'a-link';
+        a.href = l.url;
+        if (/^https?:/i.test(l.url)) {
+          a.target = '_blank';
+          a.rel = 'noopener noreferrer';
+        }
+        a.appendChild(mk('span', 'alabel', l.label || l.url));
+        li.appendChild(a);
+      }
+      ul.appendChild(li);
+    });
+    art.appendChild(ul);
+    return art;
+  }
+
+  TABS.forEach(function (t) {
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'tab';
+    b.id = 'tab-' + t.id;
+    b.setAttribute('role', 'tab');
+    b.setAttribute('aria-controls', 'panel-' + t.id);
+    b.setAttribute('aria-selected', 'false');
+    b.tabIndex = -1;
+    b.dataset.tab = t.id;
+    b.appendChild(mk('span', 'tn', t.num));
+    b.appendChild(mk('span', 'tl', t.label));
+    tabbar.appendChild(b);
+
+    var p = document.createElement('section');
+    p.className = 'panel';
+    p.id = 'panel-' + t.id;
+    p.setAttribute('role', 'tabpanel');
+    p.setAttribute('aria-labelledby', 'tab-' + t.id);
+    p.dataset.tab = t.id;
+    p.hidden = true;
+
+    var head = mk('div', 'panel-head');
+    head.appendChild(mk('span', 'pnum', t.num));
+    head.appendChild(mk('h2', null, t.label));
+    head.appendChild(mk('p', 'pdesc', t.desc));
+    p.appendChild(head);
+
+    var grid = mk('div', 'cards');
+    grid.id = 'grid-' + t.id;
+    CARDS.filter(function (c) { return c.tab === t.id; }).forEach(function (c) {
+      grid.appendChild(buildCard(c));
+    });
+    p.appendChild(grid);
+
+    var empty = mk('p', 'empty', '조건에 맞는 카드가 없습니다. 검색어나 확인 방법 필터를 지워 보세요.');
+    empty.setAttribute('data-empty', t.id);
+    empty.hidden = true;
+    p.appendChild(empty);
+
+    panels.appendChild(p);
+  });
+
+  var allLinks = CARDS.reduce(function (acc, c) { return acc.concat(c.links); }, []);
+  function countKind(k) { return allLinks.filter(function (l) { return l.kind === k; }).length; }
+  function countGithub() { return allLinks.filter(function (l) { return /^https:\/\/github\.com\//.test(l.url || ''); }).length; }
+  function countSoonCards() { return CARDS.filter(function (c) { return c.links.some(function (l) { return l.kind === 'soon'; }); }).length; }
+  document.getElementById('kpi-tabs').textContent = String(TABS.length);
+  document.getElementById('kpi-cards').textContent = String(CARDS.length);
+  document.getElementById('kpi-live').textContent = String(countKind('live'));
+  document.getElementById('kpi-github').textContent = String(countGithub());
+  document.getElementById('kpi-soon').textContent = String(countSoonCards());
+  document.getElementById('kpi-broken').textContent = String((D.meta && typeof D.meta.brokenLinks === 'number') ? D.meta.brokenLinks : 0);
+
+  var tabBtns = Array.prototype.slice.call(tabbar.querySelectorAll('[role="tab"]'));
+  var panelEls = Array.prototype.slice.call(panels.querySelectorAll('.panel'));
+  var qInput = document.getElementById('q');
+  var kindSel = document.getElementById('kind');
+  var resetBtn = document.getElementById('reset');
+  var countEl = document.getElementById('count');
+  var active = TABS[0].id;
+  var hash = (location.hash || '').replace(/^#/, '');
+  if (TABS.some(function (t) { return t.id === hash; })) { active = hash; }
+
+  function applyFilters() {
+    var q = qInput.value.trim().toLowerCase();
+    var kind = kindSel.value;
+    var panel = document.getElementById('panel-' + active);
+    var gridCards = panel.querySelectorAll('.card');
+    var total = gridCards.length;
+    var shown = 0;
+    Array.prototype.forEach.call(gridCards, function (card) {
+      var okQ = !q || card.dataset.search.indexOf(q) !== -1;
+      var kinds = ' ' + card.dataset.kinds + ' ';
+      var okK = (kind === 'all') || kinds.indexOf(' ' + kind + ' ') !== -1;
+      var vis = okQ && okK;
+      card.classList.toggle('is-hidden', !vis);
+      if (vis) { shown++; }
+    });
+    var empty = panel.querySelector('[data-empty]');
+    if (empty) { empty.hidden = shown !== 0; }
+    countEl.textContent = '표시 ' + shown + ' / ' + total + ' 카드 · ' + TAB_LABEL[active]
+      + (q ? ' · 검색어 "' + qInput.value.trim() + '"' : '')
+      + (kind !== 'all' ? ' · 필터 ' + KIND[kind].label : '');
+    return shown;
+  }
+
+  function selectTab(id, opts) {
+    opts = opts || {};
+    if (!panelEls.some(function (p) { return p.dataset.tab === id; })) { return; }
+    active = id;
+    tabBtns.forEach(function (b) {
+      var on = b.dataset.tab === id;
+      b.setAttribute('aria-selected', on ? 'true' : 'false');
+      b.tabIndex = on ? 0 : -1;
+    });
+    panelEls.forEach(function (p) { p.hidden = p.dataset.tab !== id; });
+    if (opts.focus) {
+      var btn = document.getElementById('tab-' + id);
+      if (btn) { btn.focus(); }
+    }
+    if (opts.hash) {
+      try { history.replaceState(null, '', '#' + id); } catch (e) { /* ignore */ }
+    }
+    applyFilters();
+  }
+
+  tabbar.addEventListener('click', function (e) {
+    var b = e.target && e.target.closest ? e.target.closest('[role="tab"]') : null;
+    if (b && b.dataset.tab) { selectTab(b.dataset.tab, {hash: true}); }
+  });
+  tabbar.addEventListener('keydown', function (e) {
+    var ids = TABS.map(function (t) { return t.id; });
+    var idx = ids.indexOf(active);
+    var next = -1;
+    if (e.key === 'ArrowRight') { next = (idx + 1) % TABS.length; }
+    else if (e.key === 'ArrowLeft') { next = (idx - 1 + TABS.length) % TABS.length; }
+    else if (e.key === 'Home') { next = 0; }
+    else if (e.key === 'End') { next = TABS.length - 1; }
+    if (next >= 0) {
+      e.preventDefault();
+      selectTab(TABS[next].id, {focus: true, hash: true});
+    }
+  });
+  qInput.addEventListener('input', applyFilters);
+  kindSel.addEventListener('change', applyFilters);
+  resetBtn.addEventListener('click', function () {
+    qInput.value = '';
+    kindSel.value = 'all';
+    applyFilters();
+    qInput.focus();
+  });
+
+  selectTab(active, {hash: false});
+
+  // PWA: 기존 홈 화면 아이콘(start_url ./) 그대로 새 화면 + 서비스워커 캐시 v3
+  if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1')) {
+    window.addEventListener('load', function () {
+      navigator.serviceWorker.register('./sw.js', { updateViaCache: 'none' }).catch(function () { /* optional */ });
+    });
+  }
+})();
+</script>
 </body>
 </html>

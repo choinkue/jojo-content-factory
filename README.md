@@ -1,13 +1,26 @@
-# 🏭 조조 컨텐츠 공장 — Jojo Content Factory (5D Portal v2)
+# 🏭 조조 컨텐츠 공장 — Jojo Content Factory (v3 통합 대시보드)
 
-운영자의 **모든 블로그·계산기 위젯·자동화 봇·설치파일·운영 앱을 한 곳에서 원클릭으로 여는 통합 관제 포털**입니다.
+운영자의 **블로그·릴스·생체마스터·품질분임조·공모전·가족 6대 탭을 한 화면에서 여는 통합 대시보드**입니다.
 
-- **Live (GitHub Pages)**: https://choinkue.github.io/jojo-content-factory/
-- **데이터**: `factory_data.json` 하나만 수정하면 포털에 자동 반영
-- **기술**: HTML + CSS(다크 글래스모피즘·CSS 3D 포털 링) + Vanilla JS(Canvas 3D 스타필드·틸트·오프라인 QR) — **외부 CDN·라이브러리 0**
-- **PWA**: iPhone 홈 화면에 「조조공장」 아이콘으로 설치(standalone · 오프라인 셸 · 캐시 v2)
+- **Live (GitHub Pages)**: https://choinkue.github.io/jojo-content-factory/ — 루트 `index.html` = **v3 6대 탭 대시보드** (2027-01-01~)
+- **v2 포털 (36개 프로젝트 전체 목록)**: https://choinkue.github.io/jojo-content-factory/portal.html — `factory_data.json` 하나만 수정하면 자동 반영
+- **기술**: HTML + Vanilla JS — v3 `index.html`은 CSS·JS·데이터를 모두 인라인으로 담은 단일 파일, **외부 CDN·라이브러리 0**
+- **PWA**: iPhone 홈 화면에 「조조공장」 아이콘으로 설치(standalone · 오프라인 셸 · 캐시 `jojo-factory-v3-20270101`). `manifest.webmanifest`의 `start_url`은 `./` 그대로 — 설치해 둔 아이콘이 새 v3 화면을 연다
 
-## 화면 구성
+## v3 통합 대시보드 (루트 `index.html`)
+
+| 영역 | 내용 |
+|---|---|
+| 상단 | 제목 · 업데이트 기준일 · `전체 36개 프로젝트 포털 (v2)` · `GitHub 저장소` 링크 |
+| KPI | 항목 탭 6 · 수록 카드 29 · 라이브 링크 41 · GitHub 저장소 9 · 비공개·준비 중 카드 9 · 끊긴 링크 0 |
+| 6대 탭 | `01 블로그` · `02 릴스·인스타` · `03 생체마스터` · `04 품질분임조` · `05 공모전·설문·도구` · `06 가족·현장` (클릭 또는 ←/→/Home/End, `#contest` 해시 딥링크) |
+| 배지 | `[라이브 링크]` 지금 열리는 공개 URL(HTTP 200 실측) · `[비공개·준비 중]` 공개 링크 없음(설명만) |
+| 검색·필터 | 현재 탭 안에서 제목·설명·링크 검색 + 확인 방법 필터 + 조건 초기화 |
+| 디자인 | 0px 직각 · 고대비(≥4.5:1) · 최소 글자 12px · 터치 영역 44px 이상 · 390px 모바일 우선 |
+
+> 카드 데이터의 원본은 작업 폴더의 `cards.json` + `template.html` → `build.py`로 `index.html`에 인라인된다. 공개 페이지에는 내부 경로·비공개 저장소 링크를 넣지 않는다.
+
+## v2 포털 화면 구성 (`portal.html`)
 
 | 영역 | 내용 |
 |---|---|
@@ -37,16 +50,17 @@
 
 ```
 jojo-content-factory/
-├── index.html               # 진입 마크업 · 인라인 마스코트 SVG · 신호등/QR/토스트 · PWA 메타
-├── assets/
+├── index.html               # v3 6대 탭 통합 대시보드 (단일 완결 · 인라인 데이터 · PWA 메타)
+├── portal.html              # v2 5D 포털 (36개 프로젝트 · 인라인 마스코트 SVG · 신호등/QR/토스트)
+├── assets/                  # v2 포털(portal.html) 전용
 │   ├── styles.css           # 다크 글래스 · 5D 포털 링 · 신호등/카드 v2 · 반응형(390px)
 │   ├── app.js               # 데이터 렌더러 · 검색/탭/팀/고정 · 신호등 · 복사·QR · 틸트 · 스타필드 · PWA
 │   └── qr.js                # 오프라인 QR 생성기 (순수 JS · SVG · 외부 API 0 · 버전 1~10)
 ├── factory_data.json        # ★ 유일한 데이터 소스 (meta · statuses · categories · teams · signals · metrics · changelog · projects)
 ├── SCHEMA.md                # 세 피클(소라게·집게·멍게성게) 자동 합류 규격
 ├── scripts/validate_factory.py  # factory_data.json 검증기 (표준 라이브러리)
-├── manifest.webmanifest     # PWA (조조공장 · standalone · #0a1024)
-├── sw.js                    # Service Worker (v2 셸 캐시 + 데이터 네트워크 우선)
+├── manifest.webmanifest     # PWA (조조공장 · standalone · start_url ./ · #F2EEE4)
+├── sw.js                    # Service Worker (jojo-factory-v3-20270101 셸 캐시 + 네트워크 우선)
 ├── icons/                   # icon.svg · 180/192/512/maskable-512 PNG
 ├── CLAUDE.md                # 새 프로젝트 추가·배포·디자인 지침
 └── _shots/                  # 로컬 검증 스크립트·스크린샷 (배포 제외)

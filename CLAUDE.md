@@ -3,6 +3,8 @@
 > 이 저장소는 **운영자(소라게·집게)의 모든 블로그·계산기 위젯·자동화 봇·설치파일·운영 앱을 한 곳에 모은 통합 관제 포털**이다.
 > GitHub Pages: https://choinkue.github.io/jojo-content-factory/
 
+> **현재 구성 (2027-01-01~)**: 루트 `index.html` = **v3 6대 탭 통합 대시보드**(단일 완결 파일, CSS·JS·카드 데이터 인라인). 기존 5D 포털 v2는 `portal.html`로 보존하며 `factory_data.json`·`assets/*`는 `portal.html`이 사용한다. PWA `start_url: ./`·아이콘·매니페스트 이름은 그대로다. 공개 페이지에는 실명·gmail·시크릿·`work/...` 로컬 경로·비공개 저장소 링크를 넣지 않는다.
+
 ## 절대 규칙
 
 1. **거짓·추측 URL 금지.** 모든 링크는 실제로 존재를 확인한 저장소·라이브 URL·드라이브 파일 ID만 넣는다. 확인 못 한 것은 넣지 않는다.
@@ -18,16 +20,19 @@
 | `factory_data.json` | ★ 유일한 데이터 소스 — `meta` · `statuses` · `categories` · **`teams`** · **`signals`** · **`metrics`** · **`changelog`** · `projects[]` |
 | `SCHEMA.md` | 세 피클(소라게·집게·멍게성게) 공용 데이터 규격 · 자동 합류 절차 |
 | `scripts/validate_factory.py` | `factory_data.json` 검증기 (표준 라이브러리, ERROR/WARN) |
-| `index.html` | 단일 진입 마크업 · 히어로(5D 포털 링) · 인라인 마스코트 SVG · **신호등/QR 모달/토스트** · PWA 메타 |
-| `assets/styles.css` | 다크 글래스모피즘 · CSS 3D 포털 링 · 마스코트 애니메이션 · 신호등/팀 배지/카드 v2 · 반응형(390px) · `prefers-reduced-motion` |
-| `assets/app.js` | 데이터 렌더러 · 검색/탭/**팀**/**고정** 필터 · 카드 펼침 · **복사 토스트·QR 모달** · 3D 틸트/시머 · Canvas 3D 스타필드 · PWA |
+| `index.html` | **v3 진입 화면** — 6대 탭 통합 대시보드(블로그·릴스·인스타·생체마스터·품질분임조·공모전·설문·도구·가족·현장) · KPI · 검색/필터 · PWA 메타 · SW 등록 (단일 완결) |
+| `portal.html` | v2 5D 포털 보존판 — 히어로(5D 포털 링) · 인라인 마스코트 SVG · **신호등/QR 모달/토스트** · 36개 프로젝트 |
+| `assets/styles.css` | (portal.html) 다크 글래스모피즘 · CSS 3D 포털 링 · 마스코트 애니메이션 · 신호등/팀 배지/카드 v2 · 반응형(390px) · `prefers-reduced-motion` |
+| `assets/app.js` | (portal.html) 데이터 렌더러 · 검색/탭/**팀**/**고정** 필터 · 카드 펼침 · **복사 토스트·QR 모달** · 3D 틸트/시머 · Canvas 3D 스타필드 · PWA |
 | `assets/qr.js` | 오프라인 QR 생성기 (순수 JS · SVG · Byte 모드 · ECC M · 버전 1~10 · 외부 API 0) |
 | `manifest.webmanifest` | PWA 매니페스트(`name: 조조 컨텐츠 공장`, `short_name: 조조공장`, `display: standalone`) |
-| `sw.js` | Service Worker — `jojo-factory-v2` 셸 캐시 + `factory_data.json` 네트워크 우선 |
+| `sw.js` | Service Worker — `jojo-factory-v3-20270101` 셸 캐시(네비게이션·`factory_data.json` 네트워크 우선 → 첫 열기부터 새 화면) |
 | `icons/icon.svg` · `icon-180.png` · `icon-192.png` · `icon-512.png` · `icon-maskable-512.png` | 공장 안전모 마스코트 아이콘 |
 | `_shots/` | 로컬 검증 스크립트·스크린샷 (배포 제외) |
 
-## 새 프로젝트 추가 방법 (항목 1개)
+## 새 프로젝트 추가 방법 (항목 1개) — v2 포털(`portal.html`)
+
+> v3 대시보드 카드([라이브 링크]/[비공개·준비 중])를 고칠 때는 작업 폴더의 `cards.json` → `build.py`로 `index.html`을 다시 만든다. `factory_data.json`과는 별개다.
 
 `factory_data.json`의 `projects` 배열 끝에 아래 형식으로 추가하고 `meta.updatedAt`·`metrics.assets`를 갱신한 뒤 `python3 scripts/validate_factory.py`를 통과시킨다. 전체 규격은 `SCHEMA.md`.
 
